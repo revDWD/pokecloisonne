@@ -1,0 +1,16 @@
+[
+  {"name": "registration_tray", "scad": "registration_tray.scad", "pattern_dependent": false, "defines": {}, "default": true, "group": "core", "what": "datum-corner tray for fill / cure"},
+  {"name": "tolerance_coupon", "scad": "tolerance_coupon.scad", "pattern_dependent": false, "defines": {}, "default": true, "group": "core", "what": "slot-clearance test print"},
+  {"name": "wire_set_jig", "scad": "wire_set_jig.scad", "pattern_dependent": true, "defines": {}, "default": true, "group": "core", "what": "groove fixture: forms, holds and transfers the wires"},
+  {"name": "frame_mandrels", "scad": "frame_mandrels.scad", "pattern_dependent": true, "defines": {}, "default": true, "group": "core", "what": "blocks the frame loops are wrapped round"},
+  {"name": "transfer_stamp", "scad": "transfer_stamp.scad", "pattern_dependent": true, "defines": {}, "default": true, "group": "optional", "what": "marks the pattern on the blank"},
+  {"name": "pin_jig", "scad": "pin_jig.scad", "pattern_dependent": true, "defines": {}, "default": true, "group": "optional", "what": "bending board, holes for steel pins"},
+  {"name": "pin_jig_printed_pins", "scad": "pin_jig.scad", "pattern_dependent": true, "defines": {"pin_mode": "printed"}, "default": true, "group": "optional", "what": "bending board, printed pins"},
+  {"name": "press_block", "scad": "press_block.scad", "pattern_dependent": false, "defines": {}, "default": true, "group": "core", "what": "61.5 x 86.9 x 10 block (foam face) pressed on the blank's back; the stack is banded to it and turned over"},
+  {"name": "glue_spreader", "scad": "glue_spreader.scad", "pattern_dependent": false, "defines": {}, "default": true, "group": "core", "what": "notched spreader: meters a 0.17 mm glue film (other edge 0.11 mm)"},
+  {"name": "transfer_coupon", "scad": "transfer_coupon.scad", "pattern_dependent": false, "defines": {}, "default": true, "group": "experiment", "what": "glue-transfer experiment: flat-floor field A, relieved-floor field B, mini mandrel (print two)"},
+  {"name": "wire_set_jig_front", "scad": "wire_set_jig.scad", "pattern_dependent": true, "defines": {"mirror_pattern": false}, "default": false, "group": "optional", "what": "fallback: FRONT-VIEW groove jig for the tape carrier"},
+  {"name": "wire_set_jig_clear", "scad": "wire_set_jig.scad", "pattern_dependent": true, "defines": {"frame_groove_mode": "clear"}, "default": false, "group": "optional", "what": "two-press build, second press: art grooves + clearance channels for frames already glued on"},
+  {"name": "registration_tray_tall", "scad": "registration_tray.scad", "pattern_dependent": false, "defines": {"tray_fence_h": 7.5}, "default": false, "group": "optional", "what": "fallback: tray with a tall datum fence for lowering the carrier"},
+  {"name": "carrier", "scad": "carrier.scad", "pattern_dependent": false, "defines": {}, "default": false, "group": "optional", "what": "fallback: 63.5 x 88.9 x 3 carrier plate (foam + low-tack tape on its face)"}
+]
