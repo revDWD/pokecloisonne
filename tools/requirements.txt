@@ -1,0 +1,7 @@
+numpy
+opencv-python
+scikit-image
+shapely>=2.0
+svgpathtools
+# optional: nicer three-panel preview.png (a plain OpenCV preview is written without it)
+matplotlib

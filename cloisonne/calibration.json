@@ -1,0 +1,26 @@
+{
+ "_comment": [
+  "Bench-time constants of the assembly estimate (cloisonne/scoring.py, assembly_score).",
+  "UNCALIBRATED: every number here is a guess. Time one real build, then tune them, e.g.",
+  "  python tools/cmp.py review patterns/NAME --timed-minutes 95 --save-calibration   (sets time_scale)",
+  "  python tools/cmp.py review patterns/NAME --calibrate-minutes-per-wire 0.8 --save-calibration",
+  "Keys starting with _ are comments and are ignored.",
+  "Real data point 1 (not used by any formula): a 21-wire, 471 mm pattern produced accurately formed wire,",
+  "with about half of the wires transferring on the first press of the Rev 1 flip transfer; the rest were",
+  "set by hand easily. No time was recorded. first_press_yield 0.5 is that observation; it only sets the",
+  "upper end of the hand-setting allowance in the bench-time range."
+ ],
+ "time_scale": 1.0,
+ "setup_minutes": 10.0,
+ "minutes_per_frame": 3.0,
+ "minutes_per_wire": 0.5,
+ "seconds_per_bend": 15.0,
+ "seconds_per_kink": 30.0,
+ "seconds_per_short_leg": 30.0,
+ "seconds_per_mm": 1.0,
+ "minutes_per_tweezers_wire": 1.0,
+ "minutes_per_hand_set_wire": 1.5,
+ "first_press_yield": 0.5,
+ "range_low": 0.8,
+ "range_high": 1.5
+}
