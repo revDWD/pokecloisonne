@@ -1,0 +1,58 @@
+CUT LIST - "demo"   (wire 0.28 mm thick; all lengths in mm)
+IDs match the numbers on preview.png / template_print.svg, <path id="wireN"> in master_pattern.svg and the
+0-based index in pattern_data.scad.
+formed = centre-line length.  cut = formed - 0.24 (= wire_t/2 + 0.1) for every end that butts a frame or wire.
+Closed loops: cut to the formed length, close the seam yourself. Cut slightly long and trim to the template.
+
+LOADING ORDER
+  step 1: frame loops, formed on the mandrels (formed length = centre-line; cut 2-3 mm long, trim at the joint).
+          OUTSIDE = over the outer faces of the wire (check with calipers); the mandrel is the INSIDE.
+          frame2 window formed length 166.0 mm   OUTSIDE 47.28 x 36.28 mm (1.861 x 1.428 in), outside corner r 0
+                        mandrel = inside of the loop 46.72 x 35.72 mm, corner r 0; centre-line 47 x 36 r 0; butt joint: top edge, mid-span
+          frame1 middle formed length 273.9 mm   OUTSIDE 56.06 x 81.46 mm (2.207 x 3.207 in), outside corner r 0
+                        mandrel = inside of the loop 55.50 x 80.90 mm, corner r 0; centre-line 55.778 x 81.178 r 0; butt joint: bottom edge, a quarter of the way from the left
+          (the outer loop is formed now too, but loaded LAST: see the last step)
+
+  step 2: wires that nothing else has to be in place for (through-wires, loops, free pieces)
+  load   ID      type          formed     cut   bends   start -> end                    near (x, y)
+     1   wire2   closed loop     24.4    24.4     5     seam                            (17.3, 73.8)
+     2   wire3   closed loop     22.0    22.0     0     seam                            (45.4, 72.3)
+     3   wire15  closed loop     14.9    14.9     8     seam                            (50.7, 61.2)
+     4   wire7   closed loop     12.7    12.7     4     seam                            (28.2, 70.8)
+     5   wire19  bent            46.6    46.1     0     frame -> frame                  (30.0, 53.4)
+     6   wire6   straight         9.4     9.4     0     free -> free                    (22.1, 70.2)   LEANS: bow slightly or hold with tweezers
+     7   wire12  bent             6.7     6.7     5     free -> free                    (38.2, 66.7)
+     8   wire0   straight         4.8     4.6     0     frame -> free                   (48.1, 78.7)   LEANS: bow slightly or hold with tweezers
+     9   wire5   straight         3.6     3.6     0     free -> free                    (39.4, 74.6)   LEANS: bow slightly or hold with tweezers
+    10   wire11  straight         3.5     3.5     0     free -> free                    (42.9, 66.2)   LEANS: bow slightly or hold with tweezers
+    11   wire8   straight         3.5     3.5     0     free -> free                    (51.3, 69.6)   LEANS: bow slightly or hold with tweezers
+
+  step 3: stems that butt against wires already placed (level 1)
+  load   ID      type          formed     cut   bends   start -> end                    near (x, y)
+    12   wire9   straight        14.1    13.6     0     wire19 -> wire7                 (26.0, 63.2)   LEANS: bow slightly or hold with tweezers
+    13   wire10  straight        14.1    13.6     0     wire7 -> wire19                 (30.7, 63.1)   LEANS: bow slightly or hold with tweezers
+    14   wire1   bent            13.7    13.3     1     wire7 -> wire7                  (28.3, 74.4)
+    15   wire20  straight        12.7    12.2     0     frame -> wire19                 (14.6, 53.6)   LEANS: bow slightly or hold with tweezers
+    16   wire22  bent            10.1     9.6     4     frame -> wire19                 (12.4, 49.8)
+    17   wire21  bent             9.6     9.1     0     wire19 -> frame                 (40.4, 49.3)
+    18   wire14  straight         9.4     9.2     0     wire19 -> free                  (34.7, 60.1)   LEANS: bow slightly or hold with tweezers
+
+  step 4: stems that butt against wires already placed (level 2)
+  load   ID      type          formed     cut   bends   start -> end                    near (x, y)
+    19   wire23  bent            16.1    15.6     6     wire21 -> frame                 (47.9, 49.0)
+    20   wire16  straight         5.1     4.6     0     wire9 -> wire10                 (28.4, 60.8)   LEANS: bow slightly or hold with tweezers
+    21   wire13  straight         4.0     3.6     0     wire9 -> wire10                 (28.4, 65.5)   LEANS: bow slightly or hold with tweezers
+    22   wire18  straight         3.9     3.6     0     wire14 -> free                  (36.6, 60.8)   LEANS: bow slightly or hold with tweezers
+    23   wire17  straight         3.7     3.2     0     wire10 -> wire14                (32.8, 60.8)   LEANS: bow slightly or hold with tweezers
+    24   wire4   straight         3.2     2.7     0     wire1 -> wire1                  (28.4, 75.4)   LEANS: bow slightly or hold with tweezers
+
+  last step: the outer (perimeter) loop. Its outer face lies on the blank edge: it has no groove wall
+          outside it and nothing butts against it, so it goes in after everything else.
+          frame0 outer  formed length 298.5 mm   OUTSIDE 63.50 x 88.90 mm (2.500 x 3.500 in), outside corner r 3.175
+                        mandrel = inside of the loop 62.94 x 88.34 mm, corner r 2.895; centre-line 63.22 x 88.62 r 3.035; butt joint: bottom edge, three quarters of the way from the left
+                        outside = the blank: outer face flush with the blank edge on all four sides
+
+TOTALS
+  art wire to cut : 265.6 mm in 24 pieces (formed length 272.0 mm)
+  frame wire      : 738.4 mm in 3 loops (outer 298.5, middle 273.9, window 166.0)
+  straight - will lean; add a slight bow or support with tweezers: 14 wires, 95.1 mm total

@@ -1,0 +1,130 @@
+MANUFACTURABILITY SUMMARY - "demo"   (heuristic scores, 0-100, built from the measurements below; formulas in manufacturing_report.md)
+  VERDICT: GO WITH CARE - transfer risk 45/100: expect to set about 11 of 24 wires by hand after the first press
+           also: 5 high-severity hotspot(s): H1 kink cluster; H2 short legs; H3 kink cluster
+  manufacturing         78  B   (higher = better)
+      because: transfer risk 45/100 (11 of 24 wires at 50 or more); forming effort 34/100 (hardest: wire15 54, wire7
+               52, wire12 45); 0.8 mm of wire runs parallel closer than min-gap 1.10
+  artistic fidelity     85  A   (higher = better)
+      because: 25 drawn feature(s) dropped or altered (short path x19, small cell x3, thin loop x2, gap x1); 95 % of
+               the drawn line kept, weighted by priority class (plain length: 82 %, 272 of 332 mm); 3 small cell(s)
+               opened into their neighbours (16 art cells left)
+  complexity            41  C   (higher = more complex)
+      because: 24 art wires; 272 mm of art wire; 33 bends
+  assembly difficulty   40  C   (higher = harder)   bench time 65-125 min, UNCALIBRATED estimate, cure time excluded
+      because: complexity 41/100; forming effort 34/100 (33 bends, 12 kinks, 15 short legs); transfer risk 45/100 (11
+               wires likely to need setting by hand, 8 tweezers-only)
+  HARDEST WIRES (fabrication difficulty 0-100; all 24 ranked in manufacturing_report.md)
+    wire15   54 hard      closed loop  14.9 mm  short legs between bends 15, small piece 10, kinks 8
+    wire7    52 hard      closed loop  12.7 mm  small piece 12, short legs between bends 11, kinks 10
+    wire12   45 hard      bent          6.7 mm  short legs between bends 14, small piece 11, transfer risk 7
+    wire2    42 hard      closed loop  24.4 mm  kinks 9, short legs between bends 9, transfer risk 7
+    wire22   24 moderate  bent         10.1 mm  kinks 5, many bends 4, short legs between bends 3
+  TOP RISK HOTSPOTS (14 found; numbers match heatmap.png; x, y in card mm)
+    H1  severity 60  kink cluster, top centre of the art window at (27.9, 72.1): 3 kinks, 2 short legs, 1 tweezers-only wire, 5 junctions within 4 mm
+        fix: round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5
+             mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
+    H2  severity 57  short legs, centre of the art window at (39.6, 66.6): 5 short legs, 1 tweezers-only wire, 1 kink within 4 mm
+        fix: round these corners: re-run with --smooth, or redraw wire12 with bends of radius >= 0.8 mm and legs >=
+             1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
+    H3  severity 46  kink cluster, top left of the art window at (19.8, 71.7): 2 kinks, 1 long sprung loop, 1 leaning straight wire within 4 mm
+        fix: round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5
+             mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
+    H4  severity 46  short legs, middle right of the art window at (48.8, 60.7): 4 short legs, 1 kink within 4 mm
+        fix: round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >=
+             1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
+    H5  severity 43  tweezers-only wire, centre of the art window at (34.5, 60.6): 2 tweezers-only wires, 1 leaning straight wire within 4 mm
+        fix: merge wire17 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature
+             detail, mark as keep and raise detail so it is longer than 5 mm
+  See heatmap.png, difficulty.png, manufacturing_report.md and assembly_guide.md.
+
+====================================================================================================
+
+Cloisonne Master Pattern report - "demo"
+source: trace of demo_outline.png  art-box 162,157,1038,826
+card 63.5 x 88.9 mm (2.500 x 3.500 in), corner r 3.175, wire 0.28 mm thick; frames: 0.14,0.14,63.22,88.62,3.035; 3.861,3.861,55.778,81.178,0; 8.25,44.9,47,36,0
+frames derived from the card outline and the wire thickness (centre-line rectangles x,y,w,h,r):
+  frame0 outer  [0.14,0.14,63.22,88.62,3.035]  perimeter: outer face flush with the blank edge; centre-line = card outline inset by wire_t/2
+  frame1 middle [3.861,3.861,55.778,81.178,0]  inset: wire centre-line 3.861 mm from the card edge on all four sides
+  frame2 window [8.25,44.9,47,36,0]  rect: 47 x 36 mm, left edge 8.25 mm from the card's left edge, top edge 8 mm below the card top
+settings: tol 0.150 (used 0.150)  min-len 3.00  min-cell 3.00  snap 0.60  frame-snap 1.58  min-gap 1.10  min-radius 0.80  smooth off
+
+82 % of line length kept (95 % weighted by priority)  (272 of 332 mm; 30 items dropped or changed)
+
+COUNTS
+  art wires                 : 24  (4 closed loops, 20 open)
+  total art wire length     : 272.0 mm
+  frame wire length         : 738.4 mm (3 rectangles, made on mandrels)
+      frame0 outer  298.5 mm, outside 63.50 x 88.90 mm (2.500 x 3.500 in)
+      frame1 middle 273.9 mm, outside 56.06 x 81.46 mm (2.207 x 3.207 in)
+      frame2 window 166.0 mm, outside 47.28 x 36.28 mm (1.861 x 1.428 in)
+  points                    : 142  (budget 1200)
+  closed cells (art)        : 16  bounded by at least one art wire
+  closed cells (all)        : 18  including frame-only bands
+  smallest art cell         : 4.36 mm2 at (28.3, 76.3)  [min-cell 3.00]
+  min gap found             : 1.06 mm at (22.3, 70.4)  [min-gap 1.10; measured away from junctions]  ** below min-gap **
+  wire closer than min-gap  : 0.8 mm of parallel run remaining
+  minimum land between grooves: 0.53 mm for slot width 0.53  [needs >= 0.45; junction zones excluded]
+  crossings resolved        : 2 junction(s) where one wire runs through and the others end; 0 self-touching wire(s) split; crossings remaining: 0
+  kinks tighter than R0.80   : 12  (vertex bend radius < min-radius, or a single turn > 60 deg)
+  free wire ends            : 13  (ends not touching another wire or the frame)
+  forming pins              : 15  (33 bends > 35 deg found; 18 skipped: spacing < 2.6 mm or cap 60; tangent offset)
+  ends snapped closed       : 8  (6 to frame, 2 to wire); junctions merged: 2; outlined strokes collapsed: 2
+
+CUT LIST SUMMARY (full table in cut_list.txt; wire IDs are drawn on preview.png and template_print.svg)
+  closed loop :  4 wires, cut length 74.0 mm
+  bent        :  6 wires, cut length 100.5 mm
+  straight    : 14 wires, cut length 91.1 mm
+  cut length = formed length - 0.24 mm for each end that butts a frame or another wire (27 butted ends)
+  loading order: 1) window and middle frame loops  2) wires that others butt against / free-standing  3) stems  4) the outer (perimeter) loop last
+  straight - will lean; add a slight bow or support with tweezers: 14 wires, 95.1 mm total
+      wire0 (4.8), wire4 (3.2), wire5 (3.6), wire6 (9.4), wire8 (3.5), wire9 (14.1), wire10 (14.1), wire11 (3.5), wire13 (4.0), wire14 (9.4), wire16 (5.1), wire17 (3.7), wire18 (3.9), wire20 (12.7)
+
+DROPPED / CHANGED GEOMETRY (30 items; shown faint red in preview.png)
+  by type: gap x1, short path x19, small cell x3, spur x5, thin loop x2
+   1. spur          at ( 26.5,  75.4)  len  0.51 mm  - open spur 0.51 mm < 1.00 mm
+   2. spur          at ( 30.2,  75.4)  len  0.43 mm  - open spur 0.43 mm < 1.00 mm
+   3. spur          at ( 34.2,  77.1)  len  0.19 mm  - open spur 0.19 mm < 1.00 mm
+   4. spur          at ( 38.1,  66.1)  len  0.16 mm  - open spur 0.16 mm < 1.00 mm
+   5. short path    at ( 12.3,  48.0)  len  1.97 mm  - isolated open path 1.97 mm < min-len 3.00 mm
+   6. short path    at ( 14.3,  52.6)  len  2.01 mm  - isolated open path 2.01 mm < min-len 3.00 mm
+   7. short path    at ( 21.3,  50.4)  len  1.22 mm  - isolated open path 1.22 mm < min-len 3.00 mm
+   8. short path    at ( 21.9,  50.3)  len  1.00 mm  - isolated open path 1.00 mm < min-len 3.00 mm
+   9. short path    at ( 22.8,  48.7)  len  1.32 mm  - isolated open path 1.32 mm < min-len 3.00 mm
+  10. short path    at ( 23.3,  48.6)  len  0.99 mm  - isolated open path 0.99 mm < min-len 3.00 mm
+  11. short path    at ( 28.4,  79.1)  len  0.11 mm  - isolated open path 0.11 mm < min-len 3.00 mm
+  12. short path    at ( 34.2,  77.2)  len  2.35 mm  - isolated open path 2.35 mm < min-len 3.00 mm
+  13. short path    at ( 34.6,  52.4)  len  1.32 mm  - isolated open path 1.32 mm < min-len 3.00 mm
+  14. short path    at ( 35.2,  52.3)  len  1.05 mm  - isolated open path 1.05 mm < min-len 3.00 mm
+  15. short path    at ( 36.4,  50.5)  len  1.32 mm  - isolated open path 1.32 mm < min-len 3.00 mm
+  16. short path    at ( 36.5,  74.9)  len  2.78 mm  - isolated open path 2.78 mm < min-len 3.00 mm
+  17. short path    at ( 36.9,  50.3)  len  1.00 mm  - isolated open path 1.00 mm < min-len 3.00 mm
+  18. short path    at ( 40.3,  70.0)  len  1.57 mm  - isolated open path 1.57 mm < min-len 3.00 mm
+  19. short path    at ( 43.3,  77.2)  len  1.59 mm  - isolated open path 1.59 mm < min-len 3.00 mm
+  20. short path    at ( 47.7,  51.7)  len  1.77 mm  - isolated open path 1.77 mm < min-len 3.00 mm
+  21. short path    at ( 47.5,  67.1)  len  1.57 mm  - isolated open path 1.57 mm < min-len 3.00 mm
+  22. short path    at ( 50.2,  47.6)  len  2.10 mm  - isolated open path 2.10 mm < min-len 3.00 mm
+  23. short path    at ( 50.4,  74.2)  len  1.59 mm  - isolated open path 1.59 mm < min-len 3.00 mm
+  24. thin loop     at ( 46.1,  53.4)  len 32.93 mm  - outlined stroke (mean width 0.47 mm < min-gap 1.10 mm) collapsed to its 16.7 mm centre line
+  25. thin loop     at ( 23.2,  71.3)  len 19.16 mm  - outlined stroke (mean width 0.40 mm < min-gap 1.10 mm) collapsed to its 9.4 mm centre line
+  26. small cell    at ( 28.3,  67.9)  len  3.25 mm  - closed cell 0.75 mm2 < min-cell 3.00 mm2 (too small to fill); merged into the neighbouring 15.8 mm2 cell (shared wall removed)
+  27. small cell    at ( 12.7,  66.1)  len  4.17 mm  - closed cell 1.13 mm2 < min-cell 3.00 mm2 (too small to fill); merged into the neighbouring 1135.7 mm2 cell (shared wall removed)
+  28. small cell    at ( 28.4,  57.2)  len  4.41 mm  - closed cell 2.19 mm2 < min-cell 3.00 mm2 (too small to fill); merged into the neighbouring 24.1 mm2 cell (shared wall removed)
+  29. gap           at ( 54.2,  53.4)  len  0.20 mm  - 0.2 mm of this wire ran 0.97 mm from a frame (needs 1.10 mm): that stretch removed and the wire led onto its neighbour
+  30. spur          at ( 37.8,  53.3)  len  0.37 mm  - open spur 0.37 mm < 3.00 mm
+
+NOTES
+  - trace: art box 876x669 px mapped at 0.0514 mm/px (19.4 px/mm); threshold 134; mean line width 0.25 mm; 0 specks < 20 px removed before tracing
+  - 2 sharp tip(s) restored (the pen width had merged the two sides just before the point)
+  - priority (detail level 3, keep strength 2): drawn line still present within 0.6 mm, by class: silhouette 110 of 110 mm (100 %); structure 96 of 96 mm (100 %); detail 93 of 132 mm (70 %)
+
+HAND-FORMING DIFFICULTY (heuristic estimate, not a measurement)
+  overall: MODERATE   wires easy/moderate/hard: 18/2/4
+  33 bends > 35 deg, 12 kinks, 12 legs shorter than 1.5 mm between bends
+  rough bench time for the art wires: 29-55 min (0.5 min/wire + 15 s/bend + 30 s/kink or short leg)
+  hardest wires:
+    wire15  hard     score 23.4  len  14.9 mm   8 bends   2 kinks  5 short legs  closed  near (50.7, 61.2)
+    wire7   hard     score 17.3  len  12.7 mm   4 bends   4 kinks  2 short legs  closed  near (28.2, 70.8)
+    wire12  hard     score 15.2  len   6.7 mm   5 bends   1 kinks  4 short legs  open  near (38.2, 66.7)
+    wire2   hard     score 14.6  len  24.4 mm   5 bends   3 kinks  1 short legs  closed  near (17.3, 73.8)
+    wire23  moderate score  6.4  len  16.1 mm   6 bends   0 kinks  0 short legs  open  near (47.9, 49.0)
+    wire22  moderate score  6.3  len  10.1 mm   4 bends   1 kinks  0 short legs  open  near (12.4, 49.8)

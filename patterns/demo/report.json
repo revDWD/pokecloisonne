@@ -1,0 +1,3280 @@
+{
+ "cells": [
+  {
+   "area": 39.950500000000005,
+   "art": true,
+   "at": [
+    12.314498350041507,
+    47.46704635319542
+   ]
+  },
+  {
+   "area": 40.064450000000015,
+   "art": true,
+   "at": [
+    13.581194924677616,
+    51.831596302956854
+   ]
+  },
+  {
+   "area": 1067.1371500000002,
+   "art": true,
+   "at": [
+    31.874415470869895,
+    67.61299074772161
+   ]
+  },
+  {
+   "area": 231.10320000000007,
+   "art": true,
+   "at": [
+    28.943327667754776,
+    49.71592217531676
+   ]
+  },
+  {
+   "area": 26.305699999999987,
+   "art": true,
+   "at": [
+    28.351957484499557,
+    58.38776793622676
+   ]
+  },
+  {
+   "area": 21.685350000000014,
+   "art": true,
+   "at": [
+    28.36099753981374,
+    63.06588852996762
+   ]
+  },
+  {
+   "area": 16.539600000000025,
+   "art": true,
+   "at": [
+    28.356129148629158,
+    67.74320913645634
+   ]
+  },
+  {
+   "area": 11.052149999999994,
+   "art": true,
+   "at": [
+    28.353043751668228,
+    73.55849251050702
+   ]
+  },
+  {
+   "area": 4.355149999999989,
+   "art": true,
+   "at": [
+    28.343333333333334,
+    76.26666666666668
+   ]
+  },
+  {
+   "area": 7.365700000000009,
+   "art": true,
+   "at": [
+    28.339513013019808,
+    70.8996469219943
+   ]
+  },
+  {
+   "area": 17.61719999999999,
+   "art": true,
+   "at": [
+    32.983377059540295,
+    58.294294458445904
+   ]
+  },
+  {
+   "area": 70.11495000000004,
+   "art": true,
+   "at": [
+    47.569082910753465,
+    51.24184729504907
+   ]
+  },
+  {
+   "area": 55.11675000000002,
+   "art": true,
+   "at": [
+    48.33785616592658,
+    46.96306051548154
+   ]
+  },
+  {
+   "area": 32.97510000000006,
+   "art": true,
+   "at": [
+    17.079879752702297,
+    72.99703329178685
+   ]
+  },
+  {
+   "area": 37.83280000000001,
+   "art": true,
+   "at": [
+    45.3557816982442,
+    72.1399961100773
+   ]
+  },
+  {
+   "area": 12.784249999999993,
+   "art": true,
+   "at": [
+    50.57079582298531,
+    60.70629660193858
+   ]
+  },
+  {
+   "area": 2835.9464839999996,
+   "art": false,
+   "at": [
+    31.75,
+    33.44224644184085
+   ]
+  },
+  {
+   "area": 1066.5176396399993,
+   "art": false,
+   "at": [
+    31.750000000000057,
+    44.45000000000007
+   ]
+  }
+ ],
+ "close_len": 0.75,
+ "crossings": [],
+ "difficulty": {
+  "bends": 33,
+  "kinks": 12,
+  "minutes": 36.78402412313108,
+  "overall": "moderate",
+  "short_legs": 12,
+  "tally": {
+   "easy": 18,
+   "hard": 4,
+   "moderate": 2
+  }
+ },
+ "kind": "cloisonne-review",
+ "kinks": [
+  {
+   "at": [
+    28.33,
+    78.07
+   ],
+   "radius": 1.8282025299921534,
+   "turn": 118.47963928837699,
+   "wire": 1
+  },
+  {
+   "at": [
+    19.28,
+    74.26
+   ],
+   "radius": 0.7410737949889548,
+   "turn": 61.75026450502581,
+   "wire": 2
+  },
+  {
+   "at": [
+    21.54,
+    71.13
+   ],
+   "radius": 0.9049419313335598,
+   "turn": 72.92749041407336,
+   "wire": 2
+  },
+  {
+   "at": [
+    12.65,
+    71.08
+   ],
+   "radius": 1.0646759936223629,
+   "turn": 74.00839265464026,
+   "wire": 2
+  },
+  {
+   "at": [
+    30.85,
+    70.25
+   ],
+   "radius": 0.6998689794141947,
+   "turn": 83.86274405073836,
+   "wire": 7
+  },
+  {
+   "at": [
+    30.85,
+    71.59
+   ],
+   "radius": 0.8222521137836342,
+   "turn": 86.96060043107298,
+   "wire": 7
+  },
+  {
+   "at": [
+    25.81,
+    71.54
+   ],
+   "radius": 0.879829747451549,
+   "turn": 84.67425937523231,
+   "wire": 7
+  },
+  {
+   "at": [
+    25.81,
+    70.25
+   ],
+   "radius": 0.734860093129519,
+   "turn": 84.17365797044457,
+   "wire": 7
+  },
+  {
+   "at": [
+    38.15,
+    66.19
+   ],
+   "radius": 1.1207131499096854,
+   "turn": 76.44646221185837,
+   "wire": 12
+  },
+  {
+   "at": [
+    53.22,
+    59.45
+   ],
+   "radius": 0.6743761688726488,
+   "turn": 66.37096078584311,
+   "wire": 15
+  },
+  {
+   "at": [
+    47.97,
+    59.56
+   ],
+   "radius": 0.6968486380999813,
+   "turn": 63.97034603785702,
+   "wire": 15
+  },
+  {
+   "at": [
+    10.02,
+    49.38
+   ],
+   "radius": 0.6163551879214261,
+   "turn": 38.85337434035325,
+   "wire": 22
+  }
+ ],
+ "lands": [],
+ "manufacturability": {
+  "hotspots": [
+   {
+    "at": [
+     27.940544217687076,
+     72.05707482993198
+    ],
+    "bbox": [
+     25.81,
+     70.15,
+     30.85,
+     75.36500000000001
+    ],
+    "cause": "3 kinks, 2 short legs, 1 tweezers-only wire, 5 junctions within 4 mm",
+    "counts": {
+     "junction": 5,
+     "kink": 3,
+     "short leg": 2,
+     "tweezers": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 1,
+    "kind": "kink cluster",
+    "level": "high",
+    "load": 7.35,
+    "name": "kink cluster, top centre of the art window",
+    "severity": 59.51417004048582,
+    "where": "top centre of the art window",
+    "wires": [
+     4,
+     7,
+     1,
+     9,
+     10
+    ]
+   },
+   {
+    "at": [
+     39.565000000000005,
+     66.56207692307693
+    ],
+    "bbox": [
+     36.585,
+     66.19,
+     42.935,
+     67.01
+    ],
+    "cause": "5 short legs, 1 tweezers-only wire, 1 kink within 4 mm",
+    "counts": {
+     "kink": 1,
+     "short leg": 5,
+     "tweezers": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire12 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 2,
+    "kind": "short legs",
+    "level": "high",
+    "load": 6.499999999999999,
+    "name": "short legs, centre of the art window",
+    "severity": 56.52173913043478,
+    "where": "centre of the art window",
+    "wires": [
+     11,
+     12
+    ]
+   },
+   {
+    "at": [
+     19.801959585890465,
+     71.68364667747146
+    ],
+    "bbox": [
+     17.76398212728932,
+     70.245,
+     22.145000000000003,
+     74.26
+    ],
+    "cause": "2 kinks, 1 long sprung loop, 1 leaning straight wire within 4 mm",
+    "counts": {
+     "kink": 2,
+     "leaner": 1,
+     "sprung": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 3,
+    "kind": "kink cluster",
+    "level": "high",
+    "load": 4.316460913963217,
+    "name": "kink cluster, top left of the art window",
+    "severity": 46.33155179660381,
+    "where": "top left of the art window",
+    "wires": [
+     2,
+     6
+    ]
+   },
+   {
+    "at": [
+     48.77772314156015,
+     60.65629003447257
+    ],
+    "bbox": [
+     47.815,
+     59.56,
+     51.93,
+     61.795
+    ],
+    "cause": "4 short legs, 1 kink within 4 mm",
+    "counts": {
+     "kink": 1,
+     "short leg": 4
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 4,
+    "kind": "short legs",
+    "level": "high",
+    "load": 4.2,
+    "name": "short legs, middle right of the art window",
+    "severity": 45.652173913043484,
+    "where": "middle right of the art window",
+    "wires": [
+     15
+    ]
+   },
+   {
+    "at": [
+     34.46336207938862,
+     60.58441662053129
+    ],
+    "bbox": [
+     30.93,
+     59.68498933535567,
+     36.584999999999994,
+     60.79
+    ],
+    "cause": "2 tweezers-only wires, 1 leaning straight wire within 4 mm",
+    "counts": {
+     "leaner": 1,
+     "tweezers": 2
+    },
+    "fix": "merge wire17 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
+    "id": 5,
+    "kind": "tweezers-only wire",
+    "level": "high",
+    "load": 3.8,
+    "name": "tweezers-only wire, centre of the art window",
+    "severity": 43.18181818181818,
+    "where": "centre of the art window",
+    "wires": [
+     17,
+     18,
+     14
+    ]
+   },
+   {
+    "at": [
+     28.514074074074074,
+     77.36925925925925
+    ],
+    "bbox": [
+     28.33,
+     75.37,
+     29.96,
+     78.07
+    ],
+    "cause": "1 kink, 1 tiny cell within 4 mm",
+    "counts": {
+     "kink": 1,
+     "tiny cell": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire1 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 6,
+    "kind": "kink cluster",
+    "level": "moderate",
+    "load": 2.0,
+    "name": "kink cluster, top centre of the art window",
+    "severity": 28.57142857142857,
+    "where": "top centre of the art window",
+    "wires": [
+     1
+    ]
+   },
+   {
+    "at": [
+     12.57,
+     71.35333333333332
+    ],
+    "bbox": [
+     12.47,
+     71.08,
+     12.65,
+     71.695
+    ],
+    "cause": "1 kink, 1 short leg within 4 mm",
+    "counts": {
+     "kink": 1,
+     "short leg": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 7,
+    "kind": "kink cluster",
+    "level": "moderate",
+    "load": 1.8,
+    "name": "kink cluster, top left of the art window",
+    "severity": 26.47058823529412,
+    "where": "top left of the art window",
+    "wires": [
+     2
+    ]
+   },
+   {
+    "at": [
+     53.28888888888889,
+     59.598888888888894
+    ],
+    "bbox": [
+     53.22,
+     59.45,
+     53.375,
+     59.785000000000004
+    ],
+    "cause": "1 kink, 1 short leg within 4 mm",
+    "counts": {
+     "kink": 1,
+     "short leg": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 8,
+    "kind": "kink cluster",
+    "level": "moderate",
+    "load": 1.8,
+    "name": "kink cluster, middle right of the art window",
+    "severity": 26.47058823529412,
+    "where": "middle right of the art window",
+    "wires": [
+     15
+    ]
+   },
+   {
+    "at": [
+     28.355,
+     65.53
+    ],
+    "bbox": [
+     26.34,
+     65.52,
+     30.37,
+     65.54
+    ],
+    "cause": "1 tweezers-only wire within 4 mm",
+    "counts": {
+     "tweezers": 1
+    },
+    "fix": "merge wire13 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
+    "id": 9,
+    "kind": "tweezers-only wire",
+    "level": "moderate",
+    "load": 1.5,
+    "name": "tweezers-only wire, centre of the art window",
+    "severity": 23.076923076923077,
+    "where": "centre of the art window",
+    "wires": [
+     13
+    ]
+   },
+   {
+    "at": [
+     39.41,
+     74.57
+    ],
+    "bbox": [
+     39.41,
+     74.57,
+     39.41,
+     74.57
+    ],
+    "cause": "1 tweezers-only wire within 4 mm",
+    "counts": {
+     "tweezers": 1
+    },
+    "fix": "drop wire5 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer",
+    "id": 10,
+    "kind": "tweezers-only wire",
+    "level": "moderate",
+    "load": 1.5,
+    "name": "tweezers-only wire, top centre of the art window",
+    "severity": 23.076923076923077,
+    "where": "top centre of the art window",
+    "wires": [
+     5
+    ]
+   },
+   {
+    "at": [
+     48.190000000000005,
+     78.98
+    ],
+    "bbox": [
+     48.06,
+     78.66,
+     48.97,
+     80.9
+    ],
+    "cause": "1 tweezers-only wire within 4 mm",
+    "counts": {
+     "tweezers": 1
+    },
+    "fix": "merge wire0 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
+    "id": 11,
+    "kind": "tweezers-only wire",
+    "level": "moderate",
+    "load": 1.5,
+    "name": "tweezers-only wire, top right of the art window",
+    "severity": 23.076923076923077,
+    "where": "top right of the art window",
+    "wires": [
+     0
+    ]
+   },
+   {
+    "at": [
+     51.315,
+     69.63499999999999
+    ],
+    "bbox": [
+     51.315,
+     69.63499999999999,
+     51.315,
+     69.63499999999999
+    ],
+    "cause": "1 tweezers-only wire within 4 mm",
+    "counts": {
+     "tweezers": 1
+    },
+    "fix": "drop wire8 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer",
+    "id": 12,
+    "kind": "tweezers-only wire",
+    "level": "moderate",
+    "load": 1.5,
+    "name": "tweezers-only wire, top right of the art window",
+    "severity": 23.076923076923077,
+    "where": "top right of the art window",
+    "wires": [
+     8
+    ]
+   },
+   {
+    "at": [
+     9.43,
+     50.21333333333334
+    ],
+    "bbox": [
+     8.25,
+     49.38,
+     10.02,
+     53.65
+    ],
+    "cause": "1 kink within 4 mm",
+    "counts": {
+     "kink": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire22 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 13,
+    "kind": "kink cluster",
+    "level": "moderate",
+    "load": 1.0,
+    "name": "kink cluster, bottom left of the art window",
+    "severity": 16.666666666666664,
+    "where": "bottom left of the art window",
+    "wires": [
+     22
+    ]
+   },
+   {
+    "at": [
+     30.85,
+     70.25
+    ],
+    "bbox": [
+     30.85,
+     70.25,
+     30.85,
+     70.25
+    ],
+    "cause": "1 kink within 4 mm",
+    "counts": {
+     "kink": 1
+    },
+    "fix": "round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "id": 14,
+    "kind": "kink cluster",
+    "level": "moderate",
+    "load": 1.0,
+    "name": "kink cluster, top centre of the art window",
+    "severity": 16.666666666666664,
+    "where": "top centre of the art window",
+    "wires": [
+     7
+    ]
+   }
+  ],
+  "note": "Scores are heuristics built from measured geometry with fixed, documented weights (cloisonne/scoring.py). They rank and compare patterns; they are not calibrated to bench results.",
+  "priority_data": true,
+  "ranking": [
+   15,
+   7,
+   12,
+   2,
+   22,
+   8,
+   11,
+   5,
+   18,
+   4,
+   17,
+   0,
+   13,
+   23,
+   16,
+   1,
+   3,
+   6,
+   14,
+   19,
+   10,
+   9,
+   20,
+   21
+  ],
+  "schema": 1,
+  "scores": {
+   "assembly": {
+    "band": "C",
+    "calibrated": false,
+    "calibration": {
+     "first_press_yield": 0.5,
+     "minutes_per_frame": 3.0,
+     "minutes_per_hand_set_wire": 1.5,
+     "minutes_per_tweezers_wire": 1.0,
+     "minutes_per_wire": 0.5,
+     "range_high": 1.5,
+     "range_low": 0.8,
+     "seconds_per_bend": 15.0,
+     "seconds_per_kink": 30.0,
+     "seconds_per_mm": 1.0,
+     "seconds_per_short_leg": 30.0,
+     "setup_minutes": 10.0,
+     "time_scale": 1.0
+    },
+    "calibration_source": "calibration.json",
+    "components": {
+     "complexity": 16.46,
+     "forming": 11.75,
+     "transfer": 11.3
+    },
+    "hand_set_wires": {
+     "high": 12,
+     "low": 11
+    },
+    "higher_is_better": false,
+    "minutes": {
+     "breakdown": {
+      "bends": 8.25,
+      "frames": 9.0,
+      "kinks": 6.0,
+      "length": 4.534024123131081,
+      "setup": 10.0,
+      "short_legs": 7.5,
+      "tweezers": 8.0,
+      "wires": 12.0
+     },
+     "excludes": "glue cure (45-60 min under weight) and enamel filling",
+     "high": 124.92603618469661,
+     "low": 65.42721929850487,
+     "nominal": 65.28402412313108,
+     "rework_high": 18.0,
+     "rework_low": 16.5
+    },
+    "note": "UNCALIBRATED HEURISTIC: constants in cloisonne/calibration.json are guesses; time one real build and tune them (cmp.py review DIR --timed-minutes N).",
+    "reasons": [
+     {
+      "points": 16.5,
+      "text": "complexity 41/100"
+     },
+     {
+      "points": 11.7,
+      "text": "forming effort 34/100 (33 bends, 12 kinks, 15 short legs)"
+     },
+     {
+      "points": 11.3,
+      "text": "transfer risk 45/100 (11 wires likely to need setting by hand, 8 tweezers-only)"
+     }
+    ],
+    "score": 39.50404529998982
+   },
+   "complexity": {
+    "band": "C",
+    "components": {
+     "bends": 7.1,
+     "cells": 3.9,
+     "joints": 6.04,
+     "length": 9.42,
+     "wires": 14.69
+    },
+    "counts": {
+     "art_mm": 272.0414473878649,
+     "bends": 33,
+     "cells": 16,
+     "joints": 27,
+     "wires": 24
+    },
+    "higher_is_better": false,
+    "reasons": [
+     {
+      "points": 14.7,
+      "text": "24 art wires"
+     },
+     {
+      "points": 9.4,
+      "text": "272 mm of art wire"
+     },
+     {
+      "points": 7.1,
+      "text": "33 bends"
+     }
+    ],
+    "score": 41.15704387508597
+   },
+   "fidelity": {
+    "band": "A",
+    "basis": "priority-weighted length (SILHOUETTE 4, FEATURE 3, STRUCTURE 2, DETAIL 1)",
+    "by_priority": {
+     "DETAIL": {
+      "kept": 93.14,
+      "lost": 39.07000000000001
+     },
+     "FEATURE": {
+      "kept": 0.0,
+      "lost": 0.0
+     },
+     "SILHOUETTE": {
+      "kept": 109.69,
+      "lost": 0.0
+     },
+     "STRUCTURE": {
+      "kept": 95.88,
+      "lost": 0.0
+     }
+    },
+    "cells_merged": 3,
+    "components": {
+     "cells_merged": -2.37,
+     "features": -8.01,
+     "kept": -4.17,
+     "silhouette": -0.0
+    },
+    "features_altered": 25,
+    "higher_is_better": true,
+    "kept_fraction": 0.9487761068792364,
+    "length_basis_score": 75.30850186911458,
+    "priority_data": true,
+    "reasons": [
+     {
+      "points": 8.0,
+      "text": "25 drawn feature(s) dropped or altered (short path x19, small cell x3, thin loop x2, gap x1)"
+     },
+     {
+      "points": 4.2,
+      "text": "95 % of the drawn line kept, weighted by priority class (plain length: 82 %, 272 of 332 mm)"
+     },
+     {
+      "points": 2.4,
+      "text": "3 small cell(s) opened into their neighbours (16 art cells left)"
+     }
+    ],
+    "score": 85.4504878299902,
+    "silhouette": 1.0,
+    "silhouette_basis": "kept share of SILHOUETTE-class length"
+   },
+   "manufacturing": {
+    "band": "B",
+    "components": {
+     "close_run": -0.23,
+     "crossings": -0.0,
+     "formability": -8.39,
+     "min_gap": -0.11,
+     "overlaps": -0.0,
+     "thin_lands": -0.0,
+     "tiny_cells": -0.0,
+     "transfer": -13.55
+    },
+    "forming": 33.55900548514975,
+    "higher_is_better": true,
+    "printability": 99.22665741536984,
+    "reasons": [
+     {
+      "points": 13.6,
+      "text": "transfer risk 45/100 (11 of 24 wires at 50 or more)"
+     },
+     {
+      "points": 8.4,
+      "text": "forming effort 34/100 (hardest: wire15 54, wire7 52, wire12 45)"
+     },
+     {
+      "points": 0.2,
+      "text": "0.8 mm of wire runs parallel closer than min-gap 1.10"
+     }
+    ],
+    "score": 77.70755346944537,
+    "transfer": 45.18230332061208
+   }
+  },
+  "verdict": {
+   "decision": "GO WITH CARE",
+   "items": [
+    "transfer risk 45/100: expect to set about 11 of 24 wires by hand after the first press",
+    "5 high-severity hotspot(s): H1 kink cluster; H2 short legs; H3 kink cluster"
+   ],
+   "reason": "transfer risk 45/100: expect to set about 11 of 24 wires by hand after the first press"
+  },
+  "wires": [
+   {
+    "at": [
+     48.06,
+     78.66
+    ],
+    "bends": 0,
+    "butt_ends": 1,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 4.595576490967756,
+    "depth": 0,
+    "difficulty": 22.734426988212597,
+    "difficulty_band": "moderate",
+    "extent": 4.835576490967756,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 10.7
+     }
+    ],
+    "free_ends": 1,
+    "handling": "tweezers-only",
+    "id": 0,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     4.835576490967756
+    ],
+    "length": 4.835576490967756,
+    "min_land": 0.7294319958910338,
+    "order": 8,
+    "priority": "DETAIL",
+    "rank": 12,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 4.835576490967756,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.15,
+     "grip": 0.0,
+     "lean": 0.9082211754516123,
+     "seat": 0.0,
+     "short": 0.7960470565591382
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 76.67447848723282
+   },
+   {
+    "at": [
+     28.348000000000003,
+     74.42
+    ],
+    "bends": 1,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 13.262023902966085,
+    "depth": 1,
+    "difficulty": 20.252350049644058,
+    "difficulty_band": "moderate",
+    "extent": 6.568751784014969,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 8.2
+     },
+     {
+      "factor": "kinks",
+      "points": 5.0
+     },
+     {
+      "factor": "transfer",
+      "points": 2.8
+     },
+     {
+      "factor": "turning",
+      "points": 2.1
+     },
+     {
+      "factor": "bends",
+      "points": 1.4
+     },
+     {
+      "factor": "fit",
+      "points": 0.8
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 1,
+    "in_keep_region": false,
+    "joined_by": 2,
+    "kind": "bent",
+    "kinks": 1,
+    "legs": [
+     6.860419369080271,
+     6.881604533885815
+    ],
+    "length": 13.742023902966086,
+    "min_land": 0.8058227351084144,
+    "order": 14,
+    "priority": "SILHOUETTE",
+    "rank": 16,
+    "sharpest_radius": 1.8282025299921534,
+    "short_legs": 0,
+    "shortest_leg": 6.860419369080271,
+    "stands": "self-standing",
+    "total_turn_deg": 187.54645958262648,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.10438144273344173,
+     "lean": 0.0,
+     "seat": 0.25,
+     "short": 0.0
+    },
+    "transfer_mode": "seat",
+    "transfer_risk": 19.806700991340918
+   },
+   {
+    "at": [
+     17.262500000000003,
+     73.83687499999999
+    ],
+    "bends": 5,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": true,
+    "cut": 24.424192435532433,
+    "depth": 0,
+    "difficulty": 41.77339628894278,
+    "difficulty_band": "hard",
+    "extent": 9.561176705824447,
+    "factors": [
+     {
+      "factor": "kinks",
+      "points": 9.0
+     },
+     {
+      "factor": "short_legs",
+      "points": 8.6
+     },
+     {
+      "factor": "transfer",
+      "points": 6.7
+     },
+     {
+      "factor": "bends",
+      "points": 4.5
+     },
+     {
+      "factor": "closure",
+      "points": 4.0
+     },
+     {
+      "factor": "turning",
+      "points": 3.7
+     },
+     {
+      "factor": "fit",
+      "points": 2.3
+     },
+     {
+      "factor": "radius",
+      "points": 1.9
+     },
+     {
+      "factor": "handling",
+      "points": 1.1
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 2,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "closed loop",
+    "kinks": 3,
+    "legs": [
+     4.865541350242946,
+     8.89014060631214,
+     1.2816005617976352,
+     3.0629582056157787,
+     6.323951711563932
+    ],
+    "length": 24.424192435532433,
+    "min_land": 0.571748129701311,
+    "order": 1,
+    "priority": "SILHOUETTE",
+    "rank": 4,
+    "sharpest_radius": 0.7410737949889548,
+    "short_legs": 1,
+    "shortest_leg": 1.2816005617976352,
+    "stands": "self-standing",
+    "total_turn_deg": 571.5086578421849,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.3791152284908044,
+     "lean": 0.0,
+     "seat": 0.5,
+     "short": 0.0
+    },
+    "transfer_mode": "grip",
+    "transfer_risk": 47.74691370944827
+   },
+   {
+    "at": [
+     45.36529411764706,
+     72.33058823529412
+    ],
+    "bends": 0,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": true,
+    "cut": 21.956075172242308,
+    "depth": 0,
+    "difficulty": 20.210940464728694,
+    "difficulty_band": "moderate",
+    "extent": 7.042222660495761,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 7.1
+     },
+     {
+      "factor": "closure",
+      "points": 4.0
+     },
+     {
+      "factor": "transfer",
+      "points": 4.0
+     },
+     {
+      "factor": "turning",
+      "points": 3.0
+     },
+     {
+      "factor": "fit",
+      "points": 2.1
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 3,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "closed loop",
+    "kinks": 0,
+    "legs": [
+     21.95607517224231
+    ],
+    "length": 21.956075172242308,
+    "min_land": 0.6141446446215522,
+    "order": 2,
+    "priority": "SILHOUETTE",
+    "rank": 17,
+    "sharpest_radius": 2.6772870179986237,
+    "short_legs": 0,
+    "shortest_leg": 21.95607517224231,
+    "stands": "self-standing",
+    "total_turn_deg": 360.0,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.3543813114565901,
+     "lean": 0.0,
+     "seat": 0.0,
+     "short": 0.0
+    },
+    "transfer_mode": "grip",
+    "transfer_risk": 28.350504916527207
+   },
+   {
+    "at": [
+     28.35,
+     75.36500000000001
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 2.7400155279128726,
+    "depth": 2,
+    "difficulty": 23.001738342407773,
+    "difficulty_band": "moderate",
+    "extent": 3.2200155279128726,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 11.0
+     }
+    ],
+    "free_ends": 0,
+    "handling": "tweezers-only",
+    "id": 4,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     3.2200155279128726
+    ],
+    "length": 3.2200155279128726,
+    "min_land": null,
+    "order": 24,
+    "priority": "DETAIL",
+    "rank": 10,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 3.2200155279128726,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.0,
+     "lean": 0.9889992236043563,
+     "seat": 0.0,
+     "short": 0.975553830231903
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 78.58384530291266
+   },
+   {
+    "at": [
+     39.41,
+     74.57
+    ],
+    "bends": 0,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 3.5987775702313067,
+    "depth": 0,
+    "difficulty": 23.76612099894509,
+    "difficulty_band": "moderate",
+    "extent": 3.5987775702313067,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 11.8
+     }
+    ],
+    "free_ends": 2,
+    "handling": "tweezers-only",
+    "id": 5,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     3.5987775702313067
+    ],
+    "length": 3.5987775702313067,
+    "min_land": 0.7735382202766239,
+    "order": 9,
+    "priority": "DETAIL",
+    "rank": 8,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 3.5987775702313067,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.3,
+     "grip": 0.0,
+     "lean": 0.9700611214884347,
+     "seat": 0.0,
+     "short": 0.9334691588631883
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 84.04372142103635
+   },
+   {
+    "at": [
+     22.145000000000003,
+     70.245
+    ],
+    "bends": 0,
+    "butt_ends": 0,
+    "close_len": 0.75,
+    "closed": false,
+    "cut": 9.364496783063144,
+    "depth": 0,
+    "difficulty": 10.981669317558628,
+    "difficulty_band": "easy",
+    "extent": 9.364496783063144,
+    "factors": [
+     {
+      "factor": "transfer",
+      "points": 9.5
+     },
+     {
+      "factor": "handling",
+      "points": 1.5
+     }
+    ],
+    "free_ends": 2,
+    "handling": "small",
+    "id": 6,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     9.364496783063144
+    ],
+    "length": 9.364496783063144,
+    "min_land": 0.5278353667399083,
+    "order": 6,
+    "priority": "DETAIL",
+    "rank": 18,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 9.364496783063144,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.3,
+     "grip": 0.0,
+     "lean": 0.6817751608468429,
+     "seat": 0.0,
+     "short": 0.29283369077076177
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 67.5461542636441
+   },
+   {
+    "at": [
+     28.169999999999998,
+     70.82
+    ],
+    "bends": 4,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": true,
+    "cut": 12.727157548667314,
+    "depth": 0,
+    "difficulty": 52.45866567469713,
+    "difficulty_band": "hard",
+    "extent": 5.215093479507346,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 11.5
+     },
+     {
+      "factor": "short_legs",
+      "points": 10.6
+     },
+     {
+      "factor": "kinks",
+      "points": 10.0
+     },
+     {
+      "factor": "transfer",
+      "points": 5.9
+     },
+     {
+      "factor": "bends",
+      "points": 4.0
+     },
+     {
+      "factor": "closure",
+      "points": 4.0
+     },
+     {
+      "factor": "turning",
+      "points": 3.0
+     },
+     {
+      "factor": "radius",
+      "points": 2.1
+     },
+     {
+      "factor": "fit",
+      "points": 1.4
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 7,
+    "in_keep_region": false,
+    "joined_by": 4,
+    "kind": "closed loop",
+    "kinks": 4,
+    "legs": [
+     1.3400000000000034,
+     5.046707827267515,
+     1.2900000000000063,
+     5.050449721399789
+    ],
+    "length": 12.727157548667314,
+    "min_land": null,
+    "order": 4,
+    "priority": "SILHOUETTE",
+    "rank": 2,
+    "sharpest_radius": 0.6998689794141947,
+    "short_legs": 2,
+    "shortest_leg": 1.2900000000000063,
+    "stands": "self-standing",
+    "total_turn_deg": 359.99999999999994,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.24137765319361493,
+     "lean": 0.0,
+     "seat": 0.5714285714285714,
+     "short": 0.0
+    },
+    "transfer_mode": "seat",
+    "transfer_risk": 42.36443732534943
+   },
+   {
+    "at": [
+     51.315,
+     69.63499999999999
+    ],
+    "bends": 0,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 3.5486617195782397,
+    "depth": 0,
+    "difficulty": 23.78411388225905,
+    "difficulty_band": "moderate",
+    "extent": 3.5486617195782397,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 11.8
+     }
+    ],
+    "free_ends": 2,
+    "handling": "tweezers-only",
+    "id": 8,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     3.5486617195782397
+    ],
+    "length": 3.5486617195782397,
+    "min_land": 0.6685324359398905,
+    "order": 11,
+    "priority": "DETAIL",
+    "rank": 6,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 3.5486617195782397,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.3,
+     "grip": 0.0,
+     "lean": 0.972566914021088,
+     "seat": 0.0,
+     "short": 0.9390375867135289
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 84.17224201613607
+   },
+   {
+    "at": [
+     26.0475,
+     63.1525
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 13.624915469624483,
+    "depth": 1,
+    "difficulty": 5.816610552783754,
+    "difficulty_band": "easy",
+    "extent": 14.104325577637525,
+    "factors": [
+     {
+      "factor": "transfer",
+      "points": 5.8
+     }
+    ],
+    "free_ends": 0,
+    "handling": "fingers",
+    "id": 9,
+    "in_keep_region": false,
+    "joined_by": 2,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     14.104915469624483
+    ],
+    "length": 14.104915469624483,
+    "min_land": 1.1635274581065291,
+    "order": 12,
+    "priority": "SILHOUETTE",
+    "rank": 22,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 14.104915469624483,
+    "stands": "leans",
+    "total_turn_deg": 1.2772692005167545,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.0014694771645057576,
+     "lean": 0.55,
+     "seat": 0.0,
+     "short": 0.0
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 41.31906542673178
+   },
+   {
+    "at": [
+     30.66,
+     63.1475
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 13.620542580505187,
+    "depth": 1,
+    "difficulty": 5.838348009153756,
+    "difficulty_band": "easy",
+    "extent": 14.100014184390032,
+    "factors": [
+     {
+      "factor": "transfer",
+      "points": 5.8
+     }
+    ],
+    "free_ends": 0,
+    "handling": "fingers",
+    "id": 10,
+    "in_keep_region": false,
+    "joined_by": 3,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     14.100542580505188
+    ],
+    "length": 14.100542580505188,
+    "min_land": 1.1132566468874483,
+    "order": 13,
+    "priority": "SILHOUETTE",
+    "rank": 21,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 14.100542580505188,
+    "stands": "leans",
+    "total_turn_deg": 1.9501304316390138,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.0022347836167984853,
+     "lean": 0.55,
+     "seat": 0.0,
+     "short": 0.0
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 41.355034829989535
+   },
+   {
+    "at": [
+     42.935,
+     66.245
+    ],
+    "bends": 0,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 3.5486617195782464,
+    "depth": 0,
+    "difficulty": 23.784113882259042,
+    "difficulty_band": "moderate",
+    "extent": 3.5486617195782464,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 11.8
+     }
+    ],
+    "free_ends": 2,
+    "handling": "tweezers-only",
+    "id": 11,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     3.5486617195782464
+    ],
+    "length": 3.5486617195782464,
+    "min_land": 0.610059485954392,
+    "order": 10,
+    "priority": "DETAIL",
+    "rank": 7,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 3.5486617195782464,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.3,
+     "grip": 0.0,
+     "lean": 0.9725669140210877,
+     "seat": 0.0,
+     "short": 0.9390375867135281
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 84.17224201613604
+   },
+   {
+    "at": [
+     38.17428571428571,
+     66.67285714285714
+    ],
+    "bends": 5,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 6.740202579002058,
+    "depth": 0,
+    "difficulty": 44.697372728953106,
+    "difficulty_band": "hard",
+    "extent": 5.5,
+    "factors": [
+     {
+      "factor": "short_legs",
+      "points": 14.4
+     },
+     {
+      "factor": "handling",
+      "points": 10.8
+     },
+     {
+      "factor": "transfer",
+      "points": 6.7
+     },
+     {
+      "factor": "kinks",
+      "points": 5.0
+     },
+     {
+      "factor": "bends",
+      "points": 4.5
+     },
+     {
+      "factor": "turning",
+      "points": 2.4
+     }
+    ],
+    "free_ends": 2,
+    "handling": "small",
+    "id": 12,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "bent",
+    "kinks": 1,
+    "legs": [
+     0.9835141076771602,
+     0.9751410154434071,
+     1.3868309197591477,
+     1.4261135999632053,
+     0.9850888284819774,
+     0.9835141076771601
+    ],
+    "length": 6.740202579002058,
+    "min_land": 1.4738463014912055,
+    "order": 7,
+    "priority": "DETAIL",
+    "rank": 3,
+    "sharpest_radius": 1.1207131499096854,
+    "short_legs": 6,
+    "shortest_leg": 0.9751410154434071,
+    "stands": "self-standing",
+    "total_turn_deg": 247.01314647116277,
+    "transfer_components": {
+     "free": 0.3,
+     "grip": 0.06673461635659365,
+     "lean": 0.0,
+     "seat": 0.25,
+     "short": 0.584421935666438
+    },
+    "transfer_mode": "free",
+    "transfer_risk": 47.94983376020253
+   },
+   {
+    "at": [
+     28.355,
+     65.53
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 3.5500496274859956,
+    "depth": 2,
+    "difficulty": 22.585428090963624,
+    "difficulty_band": "moderate",
+    "extent": 4.030049627485996,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 10.6
+     }
+    ],
+    "free_ends": 0,
+    "handling": "tweezers-only",
+    "id": 13,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     4.030049627485996
+    ],
+    "length": 4.030049627485996,
+    "min_land": 1.212543995889096,
+    "order": 21,
+    "priority": "STRUCTURE",
+    "rank": 13,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 4.030049627485996,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.0,
+     "lean": 0.9484975186257003,
+     "seat": 0.0,
+     "short": 0.8855500413904449
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 75.6102006497402
+   },
+   {
+    "at": [
+     34.65333333333333,
+     60.053333333333335
+    ],
+    "bends": 0,
+    "butt_ends": 1,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 9.170034423305944,
+    "depth": 1,
+    "difficulty": 9.879560143136061,
+    "difficulty_band": "easy",
+    "extent": 9.410021253961123,
+    "factors": [
+     {
+      "factor": "transfer",
+      "points": 8.5
+     },
+     {
+      "factor": "handling",
+      "points": 1.4
+     }
+    ],
+    "free_ends": 1,
+    "handling": "small",
+    "id": 14,
+    "in_keep_region": false,
+    "joined_by": 2,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     9.410034423305945
+    ],
+    "length": 9.410034423305945,
+    "min_land": 1.0558399297307328,
+    "order": 18,
+    "priority": "SILHOUETTE",
+    "rank": 19,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 9.410034423305945,
+    "stands": "leans",
+    "total_turn_deg": 0.19723081996869363,
+    "transfer_components": {
+     "free": 0.15,
+     "grip": 0.00016676031632681395,
+     "lean": 0.6794982788347028,
+     "seat": 0.0,
+     "short": 0.28777395296600616
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 60.42241912065014
+   },
+   {
+    "at": [
+     50.65642857142858,
+     61.19499999999999
+    ],
+    "bends": 8,
+    "butt_ends": 0,
+    "close_len": 0.0,
+    "closed": true,
+    "cut": 14.933484918339689,
+    "depth": 0,
+    "difficulty": 54.31882270501626,
+    "difficulty_band": "hard",
+    "extent": 5.871030573928231,
+    "factors": [
+     {
+      "factor": "short_legs",
+      "points": 14.6
+     },
+     {
+      "factor": "handling",
+      "points": 9.9
+     },
+     {
+      "factor": "kinks",
+      "points": 7.5
+     },
+     {
+      "factor": "bends",
+      "points": 5.7
+     },
+     {
+      "factor": "transfer",
+      "points": 5.2
+     },
+     {
+      "factor": "closure",
+      "points": 4.0
+     },
+     {
+      "factor": "turning",
+      "points": 3.6
+     },
+     {
+      "factor": "radius",
+      "points": 2.2
+     },
+     {
+      "factor": "fit",
+      "points": 1.6
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 15,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "closed loop",
+    "kinks": 2,
+    "legs": [
+     1.2080149005703515,
+     1.907633628039,
+     0.7382411530116659,
+     5.251152254505671,
+     0.7382411530116659,
+     1.0183319694480844,
+     1.4159846397196088,
+     2.655885220033641
+    ],
+    "length": 14.933484918339689,
+    "min_land": 1.2202519387853255,
+    "order": 3,
+    "priority": "STRUCTURE",
+    "rank": 1,
+    "sharpest_radius": 0.6743761688726488,
+    "short_legs": 5,
+    "shortest_leg": 0.7382411530116659,
+    "stands": "self-standing",
+    "total_turn_deg": 529.6432215455761,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.27184666948653946,
+     "lean": 0.0,
+     "seat": 0.4,
+     "short": 0.0
+    },
+    "transfer_mode": "grip",
+    "transfer_risk": 37.39818684713852
+   },
+   {
+    "at": [
+     28.369999999999997,
+     60.79
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 4.640000000000001,
+    "depth": 2,
+    "difficulty": 21.716116888888884,
+    "difficulty_band": "moderate",
+    "extent": 5.120000000000001,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 11.7
+     },
+     {
+      "factor": "transfer",
+      "points": 10.0
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 16,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     5.120000000000001
+    ],
+    "length": 5.120000000000001,
+    "min_land": 1.2092070453735342,
+    "order": 20,
+    "priority": "STRUCTURE",
+    "rank": 15,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 5.120000000000001,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.0,
+     "lean": 0.894,
+     "seat": 0.0,
+     "short": 0.7644444444444444
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 71.45797777777778
+   },
+   {
+    "at": [
+     32.795,
+     60.79
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 3.249999999999997,
+    "depth": 2,
+    "difficulty": 22.74119817361111,
+    "difficulty_band": "moderate",
+    "extent": 3.729999999999997,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 10.7
+     }
+    ],
+    "free_ends": 0,
+    "handling": "tweezers-only",
+    "id": 17,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     3.729999999999997
+    ],
+    "length": 3.729999999999997,
+    "min_land": 1.199989750091831,
+    "order": 23,
+    "priority": "SILHOUETTE",
+    "rank": 11,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 3.729999999999997,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.0,
+     "lean": 0.9635000000000002,
+     "seat": 0.0,
+     "short": 0.9188888888888892
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 76.72284409722224
+   },
+   {
+    "at": [
+     36.584999999999994,
+     60.79
+    ],
+    "bends": 0,
+    "butt_ends": 1,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 3.610000000000001,
+    "depth": 2,
+    "difficulty": 23.17725285590278,
+    "difficulty_band": "moderate",
+    "extent": 3.8500000000000014,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 12.0
+     },
+     {
+      "factor": "transfer",
+      "points": 11.2
+     }
+    ],
+    "free_ends": 1,
+    "handling": "tweezers-only",
+    "id": 18,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     3.8500000000000014
+    ],
+    "length": 3.8500000000000014,
+    "min_land": 1.22,
+    "order": 22,
+    "priority": "DETAIL",
+    "rank": 9,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 3.8500000000000014,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.15,
+     "grip": 0.0,
+     "lean": 0.9575,
+     "seat": 0.0,
+     "short": 0.9055555555555554
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 79.83752039930555
+   },
+   {
+    "at": [
+     29.955384615384613,
+     53.413076923076915
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 46.07868350383884,
+    "depth": 0,
+    "difficulty": 6.289624497377178,
+    "difficulty_band": "easy",
+    "extent": 40.75927501808638,
+    "factors": [
+     {
+      "factor": "transfer",
+      "points": 2.5
+     },
+     {
+      "factor": "turning",
+      "points": 2.1
+     },
+     {
+      "factor": "fit",
+      "points": 1.8
+     }
+    ],
+    "free_ends": 0,
+    "handling": "long",
+    "id": 19,
+    "in_keep_region": false,
+    "joined_by": 6,
+    "kind": "bent",
+    "kinks": 0,
+    "legs": [
+     46.55868350383883
+    ],
+    "length": 46.558683503838836,
+    "min_land": 0.5854837762978635,
+    "order": 5,
+    "priority": "STRUCTURE",
+    "rank": 20,
+    "sharpest_radius": 1.726805564045929,
+    "short_legs": 0,
+    "shortest_leg": 46.55868350383883,
+    "stands": "self-standing",
+    "total_turn_deg": 187.0922501386355,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.21931110262921658,
+     "lean": 0.0,
+     "seat": 0.0,
+     "short": 0.0
+    },
+    "transfer_mode": "grip",
+    "transfer_risk": 17.544888210337326
+   },
+   {
+    "at": [
+     14.59,
+     53.620000000000005
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 12.200141955041355,
+    "depth": 1,
+    "difficulty": 5.775000000000001,
+    "difficulty_band": "easy",
+    "extent": 12.680141955041355,
+    "factors": [
+     {
+      "factor": "transfer",
+      "points": 5.8
+     }
+    ],
+    "free_ends": 0,
+    "handling": "fingers",
+    "id": 20,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "straight",
+    "kinks": 0,
+    "legs": [
+     12.680141955041355
+    ],
+    "length": 12.680141955041355,
+    "min_land": 0.5142676062504687,
+    "order": 15,
+    "priority": "STRUCTURE",
+    "rank": 23,
+    "sharpest_radius": null,
+    "short_legs": 0,
+    "shortest_leg": 12.680141955041355,
+    "stands": "leans",
+    "total_turn_deg": 0.0,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.0,
+     "lean": 0.55,
+     "seat": 0.0,
+     "short": 0.0
+    },
+    "transfer_mode": "lean",
+    "transfer_risk": 41.25000000000001
+   },
+   {
+    "at": [
+     40.42,
+     49.3025
+    ],
+    "bends": 0,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 9.137029896066142,
+    "depth": 1,
+    "difficulty": 2.679428289711119,
+    "difficulty_band": "easy",
+    "extent": 9.436233358708336,
+    "factors": [
+     {
+      "factor": "handling",
+      "points": 1.4
+     },
+     {
+      "factor": "transfer",
+      "points": 0.8
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 21,
+    "in_keep_region": false,
+    "joined_by": 1,
+    "kind": "bent",
+    "kinks": 0,
+    "legs": [
+     9.617029896066143
+    ],
+    "length": 9.617029896066143,
+    "min_land": 0.8255691451841194,
+    "order": 17,
+    "priority": "STRUCTURE",
+    "rank": 24,
+    "sharpest_radius": 4.482424840869054,
+    "short_legs": 0,
+    "shortest_leg": 9.617029896066143,
+    "stands": "self-standing",
+    "total_turn_deg": 23.1687156360498,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.017682567052157,
+     "lean": 0.0,
+     "seat": 0.0,
+     "short": 0.2647744559926508
+    },
+    "transfer_mode": "short",
+    "transfer_risk": 5.982611855038911
+   },
+   {
+    "at": [
+     12.449,
+     49.844
+    ],
+    "bends": 4,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 9.643124212290562,
+    "depth": 1,
+    "difficulty": 24.423041734454017,
+    "difficulty_band": "moderate",
+    "extent": 8.662528499231618,
+    "factors": [
+     {
+      "factor": "kinks",
+      "points": 5.0
+     },
+     {
+      "factor": "bends",
+      "points": 4.0
+     },
+     {
+      "factor": "short_legs",
+      "points": 3.2
+     },
+     {
+      "factor": "handling",
+      "points": 3.2
+     },
+     {
+      "factor": "transfer",
+      "points": 3.1
+     },
+     {
+      "factor": "turning",
+      "points": 2.7
+     },
+     {
+      "factor": "radius",
+      "points": 2.4
+     },
+     {
+      "factor": "fit",
+      "points": 0.7
+     }
+    ],
+    "free_ends": 0,
+    "handling": "small",
+    "id": 22,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "bent",
+    "kinks": 1,
+    "legs": [
+     1.9535349040433114,
+     2.122289960087021,
+     2.1324559769095437,
+     2.1223032740701537,
+     1.7925400971805328
+    ],
+    "length": 10.123124212290563,
+    "min_land": 1.0364650959566888,
+    "order": 16,
+    "priority": "STRUCTURE",
+    "rank": 5,
+    "sharpest_radius": 0.6163551879214261,
+    "short_legs": 0,
+    "shortest_leg": 1.7925400971805328,
+    "stands": "self-standing",
+    "total_turn_deg": 294.6196054499505,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.10029571742727851,
+     "lean": 0.0,
+     "seat": 0.25,
+     "short": 0.20854175418993748
+    },
+    "transfer_mode": "seat",
+    "transfer_risk": 22.45777673153013
+   },
+   {
+    "at": [
+     47.91285714285714,
+     48.95214285714285
+    ],
+    "bends": 6,
+    "butt_ends": 2,
+    "close_len": 0.0,
+    "closed": false,
+    "cut": 15.597599351624904,
+    "depth": 2,
+    "difficulty": 21.808952933495416,
+    "difficulty_band": "moderate",
+    "extent": 14.224858523022295,
+    "factors": [
+     {
+      "factor": "short_legs",
+      "points": 9.1
+     },
+     {
+      "factor": "bends",
+      "points": 5.0
+     },
+     {
+      "factor": "turning",
+      "points": 3.2
+     },
+     {
+      "factor": "transfer",
+      "points": 1.8
+     },
+     {
+      "factor": "radius",
+      "points": 1.6
+     },
+     {
+      "factor": "fit",
+      "points": 1.2
+     }
+    ],
+    "free_ends": 0,
+    "handling": "fingers",
+    "id": 23,
+    "in_keep_region": false,
+    "joined_by": 0,
+    "kind": "bent",
+    "kinks": 0,
+    "legs": [
+     1.0904127658827187,
+     2.355584417577724,
+     2.2911593750841694,
+     2.3555844175777185,
+     2.3028267130345483,
+     2.345623349415744,
+     3.3364083130522815
+    ],
+    "length": 16.077599351624905,
+    "min_land": 1.1948721654130323,
+    "order": 19,
+    "priority": "STRUCTURE",
+    "rank": 14,
+    "sharpest_radius": 0.8173072891873114,
+    "short_legs": 1,
+    "shortest_leg": 1.0904127658827187,
+    "stands": "self-standing",
+    "total_turn_deg": 404.4619202193293,
+    "transfer_components": {
+     "free": 0.0,
+     "grip": 0.1587242173529159,
+     "lean": 0.0,
+     "seat": 0.0,
+     "short": 0.0
+    },
+    "transfer_mode": "grip",
+    "transfer_risk": 12.697937388233271
+   }
+  ]
+ },
+ "min_gap": 1.0578353667399083,
+ "min_gap_at": [
+  22.27675524956133,
+  70.3709167599205
+ ],
+ "open_ends": 13,
+ "schema": 1,
+ "totals": {
+  "art_len": 272.0414473878649,
+  "closed": 4,
+  "frame_len": 738.3780639419053,
+  "frame_lens": [
+   298.4660639419054,
+   273.912,
+   166.0
+  ],
+  "frames": [
+   {
+    "centre": [
+     63.22,
+     88.62,
+     3.035
+    ],
+    "edge_gap": [
+     0.0,
+     0.0,
+     5.551115123125783e-16,
+     5.551115123125783e-16
+    ],
+    "id": 0,
+    "inside": [
+     62.94,
+     88.34,
+     2.895
+    ],
+    "joint": [
+     47.555,
+     0.14
+    ],
+    "joint_where": "bottom edge, three quarters of the way from the left",
+    "length": 298.4660639419054,
+    "outside": [
+     63.5,
+     88.9,
+     3.1750000000000003
+    ],
+    "role": "outer",
+    "rule": "perimeter"
+   },
+   {
+    "centre": [
+     55.778,
+     81.178,
+     0.0
+    ],
+    "edge_gap": [
+     3.721,
+     3.721,
+     3.721000000000004,
+     3.721000000000004
+    ],
+    "id": 1,
+    "inside": [
+     55.498,
+     80.898,
+     0.0
+    ],
+    "joint": [
+     17.8055,
+     3.861
+    ],
+    "joint_where": "bottom edge, a quarter of the way from the left",
+    "length": 273.912,
+    "outside": [
+     56.058,
+     81.458,
+     0.0
+    ],
+    "role": "middle",
+    "rule": "inset"
+   },
+   {
+    "centre": [
+     47.0,
+     36.0,
+     0.0
+    ],
+    "edge_gap": [
+     8.11,
+     44.76,
+     8.11,
+     7.860000000000007
+    ],
+    "id": 2,
+    "inside": [
+     46.72,
+     35.72,
+     0.0
+    ],
+    "joint": [
+     31.75,
+     80.9
+    ],
+    "joint_where": "top edge, mid-span",
+    "length": 166.0,
+    "outside": [
+     47.28,
+     36.28,
+     0.0
+    ],
+    "role": "window",
+    "rule": "rect"
+   }
+  ],
+  "points": 142
+ },
+ "wires": [
+  {
+   "at": [
+    48.06,
+    78.66
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 4.595576490967756,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "frame",
+     "wire": null
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 0,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 4.835576490967756,
+   "n_butt": 1,
+   "order": 8,
+   "score": 0.12088941227419389,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    28.348000000000003,
+    74.42
+   ],
+   "bends": 1,
+   "closed": false,
+   "cut": 13.262023902966085,
+   "deps": [
+    7
+   ],
+   "depth": 1,
+   "dev": 6.4199999999999875,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 7
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 7
+    }
+   ],
+   "id": 1,
+   "kind": "bent",
+   "kinks": 1,
+   "length": 13.742023902966086,
+   "n_butt": 2,
+   "order": 14,
+   "score": 3.343550597574152,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    17.262500000000003,
+    73.83687499999999
+   ],
+   "bends": 5,
+   "closed": true,
+   "cut": 24.424192435532433,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "hard",
+   "ends": [],
+   "id": 2,
+   "kind": "closed loop",
+   "kinks": 3,
+   "length": 24.424192435532433,
+   "n_butt": 0,
+   "order": 1,
+   "score": 14.610604810888312,
+   "short_legs": 1
+  },
+  {
+   "at": [
+    45.36529411764706,
+    72.33058823529412
+   ],
+   "bends": 0,
+   "closed": true,
+   "cut": 21.956075172242308,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [],
+   "id": 3,
+   "kind": "closed loop",
+   "kinks": 0,
+   "length": 21.956075172242308,
+   "n_butt": 0,
+   "order": 2,
+   "score": 1.5489018793060576,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    28.35,
+    75.36500000000001
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 2.7400155279128726,
+   "deps": [
+    1
+   ],
+   "depth": 2,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 1
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 1
+    }
+   ],
+   "id": 4,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 3.2200155279128726,
+   "n_butt": 2,
+   "order": 24,
+   "score": 0.08050038819782182,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    39.41,
+    74.57
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 3.5987775702313067,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 5,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 3.5987775702313067,
+   "n_butt": 0,
+   "order": 9,
+   "score": 0.08996943925578267,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    22.145000000000003,
+    70.245
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 9.364496783063144,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 6,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 9.364496783063144,
+   "n_butt": 0,
+   "order": 6,
+   "score": 0.2341124195765786,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    28.169999999999998,
+    70.82
+   ],
+   "bends": 4,
+   "closed": true,
+   "cut": 12.727157548667314,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "hard",
+   "ends": [],
+   "id": 7,
+   "kind": "closed loop",
+   "kinks": 4,
+   "length": 12.727157548667314,
+   "n_butt": 0,
+   "order": 4,
+   "score": 17.318178938716684,
+   "short_legs": 2
+  },
+  {
+   "at": [
+    51.315,
+    69.63499999999999
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 3.5486617195782397,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 8,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 3.5486617195782397,
+   "n_butt": 0,
+   "order": 11,
+   "score": 0.088716542989456,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    26.0475,
+    63.1525
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 13.624915469624483,
+   "deps": [
+    7,
+    19
+   ],
+   "depth": 1,
+   "dev": 0.05603954585770398,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 19
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 7
+    }
+   ],
+   "id": 9,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 14.104915469624483,
+   "n_butt": 2,
+   "order": 12,
+   "score": 0.3526228867406121,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    30.66,
+    63.1475
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 13.620542580505187,
+   "deps": [
+    7,
+    19
+   ],
+   "depth": 1,
+   "dev": 0.045106337602421116,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 7
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 19
+    }
+   ],
+   "id": 10,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 14.100542580505188,
+   "n_butt": 2,
+   "order": 13,
+   "score": 0.3525135645126297,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    42.935,
+    66.245
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 3.5486617195782464,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 11,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 3.5486617195782464,
+   "n_butt": 0,
+   "order": 10,
+   "score": 0.08871654298945617,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    38.17428571428571,
+    66.67285714285714
+   ],
+   "bends": 5,
+   "closed": false,
+   "cut": 6.740202579002058,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.8200000000000074,
+   "difficulty": "hard",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 12,
+   "kind": "bent",
+   "kinks": 1,
+   "length": 6.740202579002058,
+   "n_butt": 0,
+   "order": 7,
+   "score": 15.16850506447505,
+   "short_legs": 4
+  },
+  {
+   "at": [
+    28.355,
+    65.53
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 3.5500496274859956,
+   "deps": [
+    9,
+    10
+   ],
+   "depth": 2,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 9
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 10
+    }
+   ],
+   "id": 13,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 4.030049627485996,
+   "n_butt": 2,
+   "order": 21,
+   "score": 0.10075124068714988,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    34.65333333333333,
+    60.053333333333335
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 9.170034423305944,
+   "deps": [
+    19
+   ],
+   "depth": 1,
+   "dev": 0.007651417362067856,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 19
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 14,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 9.410034423305945,
+   "n_butt": 1,
+   "order": 18,
+   "score": 0.2352508605826486,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    50.65642857142858,
+    61.19499999999999
+   ],
+   "bends": 8,
+   "closed": true,
+   "cut": 14.933484918339689,
+   "deps": [],
+   "depth": 0,
+   "dev": 0.0,
+   "difficulty": "hard",
+   "ends": [],
+   "id": 15,
+   "kind": "closed loop",
+   "kinks": 2,
+   "length": 14.933484918339689,
+   "n_butt": 0,
+   "order": 3,
+   "score": 23.373337122958493,
+   "short_legs": 5
+  },
+  {
+   "at": [
+    28.369999999999997,
+    60.79
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 4.640000000000001,
+   "deps": [
+    9,
+    10
+   ],
+   "depth": 2,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 9
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 10
+    }
+   ],
+   "id": 16,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 5.120000000000001,
+   "n_butt": 2,
+   "order": 20,
+   "score": 0.12800000000000003,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    32.795,
+    60.79
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 3.249999999999997,
+   "deps": [
+    10,
+    14
+   ],
+   "depth": 2,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 10
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 14
+    }
+   ],
+   "id": 17,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 3.729999999999997,
+   "n_butt": 2,
+   "order": 23,
+   "score": 0.09324999999999992,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    36.584999999999994,
+    60.79
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 3.610000000000001,
+   "deps": [
+    14
+   ],
+   "depth": 2,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 14
+    },
+    {
+     "mid_wire": false,
+     "to": "free",
+     "wire": null
+    }
+   ],
+   "id": 18,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 3.8500000000000014,
+   "n_butt": 1,
+   "order": 22,
+   "score": 0.09625000000000003,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    29.955384615384613,
+    53.413076923076915
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 46.07868350383884,
+   "deps": [],
+   "depth": 0,
+   "dev": 8.806027581224908,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "frame",
+     "wire": null
+    },
+    {
+     "mid_wire": false,
+     "to": "frame",
+     "wire": null
+    }
+   ],
+   "id": 19,
+   "kind": "bent",
+   "kinks": 0,
+   "length": 46.558683503838836,
+   "n_butt": 2,
+   "order": 5,
+   "score": 1.163967087595971,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    14.59,
+    53.620000000000005
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 12.200141955041355,
+   "deps": [
+    19
+   ],
+   "depth": 1,
+   "dev": 0.0,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "frame",
+     "wire": null
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 19
+    }
+   ],
+   "id": 20,
+   "kind": "straight",
+   "kinks": 0,
+   "length": 12.680141955041355,
+   "n_butt": 2,
+   "order": 15,
+   "score": 0.3170035488760339,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    40.42,
+    49.3025
+   ],
+   "bends": 0,
+   "closed": false,
+   "cut": 9.137029896066142,
+   "deps": [
+    19
+   ],
+   "depth": 1,
+   "dev": 0.9126522917168375,
+   "difficulty": "easy",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 19
+    },
+    {
+     "mid_wire": false,
+     "to": "frame",
+     "wire": null
+    }
+   ],
+   "id": 21,
+   "kind": "bent",
+   "kinks": 0,
+   "length": 9.617029896066143,
+   "n_butt": 2,
+   "order": 17,
+   "score": 0.24042574740165357,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    12.449,
+    49.844
+   ],
+   "bends": 4,
+   "closed": false,
+   "cut": 9.643124212290562,
+   "deps": [
+    19
+   ],
+   "depth": 1,
+   "dev": 0.9096882048583136,
+   "difficulty": "moderate",
+   "ends": [
+    {
+     "mid_wire": false,
+     "to": "frame",
+     "wire": null
+    },
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 19
+    }
+   ],
+   "id": 22,
+   "kind": "bent",
+   "kinks": 1,
+   "length": 10.123124212290563,
+   "n_butt": 2,
+   "order": 16,
+   "score": 6.253078105307264,
+   "short_legs": 0
+  },
+  {
+   "at": [
+    47.91285714285714,
+    48.95214285714285
+   ],
+   "bends": 6,
+   "closed": false,
+   "cut": 15.597599351624904,
+   "deps": [
+    21
+   ],
+   "depth": 2,
+   "dev": 1.3332083387196063,
+   "difficulty": "moderate",
+   "ends": [
+    {
+     "mid_wire": true,
+     "to": "wire",
+     "wire": 21
+    },
+    {
+     "mid_wire": false,
+     "to": "frame",
+     "wire": null
+    }
+   ],
+   "id": 23,
+   "kind": "bent",
+   "kinks": 0,
+   "length": 16.077599351624905,
+   "n_butt": 2,
+   "order": 19,
+   "score": 6.401939983790623,
+   "short_legs": 0
+  }
+ ]
+}
