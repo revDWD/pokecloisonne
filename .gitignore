@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# build scratch
+stl/_build/
+cad/_cadtest/
+*.zip
+
+# Your own patterns stay local by default: they are derived from artwork you may not have the
+# right to publish. Only the original demo pattern is tracked. Remove these two lines for a
+# pattern made from art you own and want in the repository.
+patterns/*
+!patterns/demo/

@@ -1,0 +1,8 @@
+* text=auto
+*.bat text eol=crlf
+*.sh  text eol=lf
+*.py  text eol=lf
+*.scad text eol=lf
+*.stl binary
+*.png binary
+*.jpg binary
