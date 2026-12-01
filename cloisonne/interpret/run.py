@@ -122,23 +122,29 @@ def interpret(img_bgr, p=None, stages=None):
         votes = sj.region_votes(labels, m)
         subj_ids = {int(r) for r in range(1, labels.max() + 1) if votes[r] >= 0.5 and r not in force_bg and r not in excl}
         used, sdesc = 'mask', 'a supplied mask: every region at least half inside it is subject'
-    elif method in ('grabcut', 'rembg') or (method == 'auto' and (sj.rembg_available() or not (0.03 <= frac <= 0.85))):
+    elif method in ('grabcut', 'rembg') or method == 'auto':
         m = None
-        if method in ('rembg', 'auto') and sj.rembg_available():
+        implausible = not (0.03 <= frac <= 0.85)
+        if (method == 'rembg' or (method == 'auto' and implausible)) and sj.rembg_available():
             m = sj.rembg_mask(c)
             if m is not None:
                 used, sdesc = 'rembg', 'the rembg model (local, free)'
+            elif method == 'rembg':
+                raise CloisonneError('error: rembg is installed but could not run (its model file is probably missing and there is no '
+                                     'network); use --subject border, grabcut or mask:FILE')
         if m is None and method == 'rembg':
             raise CloisonneError('error: --subject rembg needs the optional "rembg" package (pip install rembg onnxruntime); '
                                  'use border, grabcut or mask:FILE instead')
-        if m is None:
+        if m is None and method == 'auto' and implausible:
+            warn.append('the border method gave an implausible subject (%.0f %% of the picture): using GrabCut' % (100 * frac))
+            method = 'grabcut'
+        if m is None and method == 'grabcut':
             init = sub_px if 0.03 <= frac <= 0.85 else None
-            if method == 'auto':
-                warn.append('the border method gave an implausible subject (%.0f %% of the picture): using GrabCut' % (100 * frac))
             m = sj.grabcut_mask(c, init)
             used, sdesc = 'grabcut', 'GrabCut seeded from %s' % ('the border result' if init is not None else 'a centre prior')
-        votes = sj.region_votes(labels, m)
-        subj_ids = {int(r) for r in range(1, labels.max() + 1) if votes[r] >= 0.5 and r not in force_bg and r not in excl}
+        if m is not None:
+            votes = sj.region_votes(labels, m)
+            subj_ids = {int(r) for r in range(1, labels.max() + 1) if votes[r] >= 0.5 and r not in force_bg and r not in excl}
     subj_ids, _dropped = sj.keep_main_components(labels, subj_ids)
     sub_px = sj.subject_pixels(labels, subj_ids)
     dec.append('subject (%s): %.0f %% of the picture, %d regions' % (sdesc, 100 * sub_px.mean(), len(subj_ids)))

@@ -163,14 +163,19 @@ def grabcut_mask(bgr, init_subject=None, iters=4, maxdim=420):
     return res
 
 
+_REMBG_SESSION = {}
+
+
 def rembg_mask(bgr):
-    """bool mask from the optional `rembg` package, or None when it is not installed / cannot run"""
+    """bool mask from the optional `rembg` package (local, free; the small u2netp model, ~5 MB downloaded once; set
+    CLOISONNE_REMBG_MODEL to use another), or None when it is not installed / cannot run (no model file, no network ...)"""
     try:
-        from rembg import remove                       # optional; never a hard dependency
-    except Exception:
-        return None
-    try:
-        rgba = remove(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+        import os
+        from rembg import new_session, remove          # optional; never a hard dependency
+        name = os.environ.get('CLOISONNE_REMBG_MODEL', 'u2netp')
+        if name not in _REMBG_SESSION:
+            _REMBG_SESSION[name] = new_session(name)
+        rgba = remove(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), session=_REMBG_SESSION[name])
         return np.asarray(rgba)[:, :, 3] > 128
     except Exception:
         return None
