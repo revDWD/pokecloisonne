@@ -92,7 +92,7 @@ each one.
 | 3 | Feature classification | How much does each cell and wall matter? Silhouette, face, signature feature, colour boundary, texture | Rules first: outer boundary of the subject; small high-contrast enclosed shapes near the head; strong colour steps; thin dense lines inside one colour = texture. Model-backed classifier later (section 7) |
 | 4 | Selection | Which walls become wire? | Choose a cut of the merge hierarchy that maximises kept importance subject to the physical limits and a **complexity budget** (target wire count / bench time). The "manufacturability target" control is this budget |
 | 5 | Geometry | Turn kept walls into formable curves | Fit smooth curves with a minimum radius; then the existing gap / tip / land passes |
-| 6 | Colour plan | One fill per cell | Median colour of the cell snapped to a small palette; gradients reduced to one or two fills and noted |
+| 6 | Colour plan | (Dropped by owner decision: wires only. Colour is used internally for segmentation.) | Not built |
 
 "Details become colour" is stage 4 and 6 together: a wall that is not kept does not vanish
 without trace, its cells merge and the fill reflects them. "Details disappear" is a wall with
@@ -168,14 +168,17 @@ Each is a reviewable pull request series that leaves the command line working.
 Manufacturing work continues alongside, driven by bench results: the round 2 validation
 (mandrels, inverted transfer, flush outer loop) is still open.
 
-## 10. Decisions needed from the owner
+## 10. Owner's decisions (2026-11-30)
 
-1. **Go-ahead on M1 then M2**, in that order.
-2. **Reference pairs.** Will you keep making a hand outline for a few artworks (three to five
-   would do) so the interpreter can be scored against your judgement?
-3. **Complexity target.** What is a comfortable card for you: roughly how many art wires, or
-   how many hours at the bench? This becomes the default budget.
-4. **Caption boxes and text.** Treat as clutter by default, or keep as a simple frame?
-5. **Learned models.** Are you open to a model-backed interpreter for the hosted service, with
-   uploaded images sent to it? It changes cost and privacy; the rule-based path does not need it.
-6. **Colour.** Do you want the tool to propose fills from the art, or only the wires?
+| Question | Decision | Consequence |
+|---|---|---|
+| Go ahead with M1 then M2? | Yes | Both started |
+| Reference pairs | The owner supplied four more **source artworks** (card scans), not hand outlines. They are test inputs, not scored references; the one true pair remains the first card and its outline | Reference-pair scoring is built against original test art; more hand outlines are still welcome |
+| Complexity target | **75**, read as about 75 art wires per card | Default `--max-wires 75`. To be confirmed: wires or minutes |
+| Caption boxes and text | Dropped by default | `--keep-captions` to override |
+| Colour | **Wires only** | Stage 6 (colour plan) and the filled preview are dropped from the plan. Colour is still used internally to find cell boundaries |
+| Model-backed interpreter | Open to it if more accurate, **must be free** | Prefer open-weight models that run locally or in the browser; hosted free tiers only as an option. Options in `research/interpreter_options.md` |
+
+Practical note on the supplied scans: they are about 200 x 270 pixels, which puts the art
+window at roughly 3.5 pixels per millimetre. Interpretation needs about 12 px/mm or more
+(an art window at least 600 pixels wide). Higher-resolution scans are required.
