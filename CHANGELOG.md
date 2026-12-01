@@ -2,6 +2,21 @@
 
 Revisions are tied to physical validation rounds (see `docs/VALIDATION_LOG.md`).
 
+## Rev 3 in progress - M2: artwork interpreter
+
+- New package `cloisonne/interpret/`: colour artwork (or a whole trading-card photo) is turned into the simplified
+  outline a person would draw, then goes through the unchanged skeleton -> graph -> `generate_pattern` pipeline.
+  Stages: routing and panel detection, ink and line weight, subject / background, composition, regions and colour
+  splits, texture vs wall, features (eyes), smoothing, difficulty budget. Wires only; captions are dropped.
+- `analysis.analyse_prepared` (delimited block at the end of `analysis.py`) is the entry point from a wall mask.
+  The old line-art path is byte-identical (`tests/regress.sh`; the only stdout change is one added `route:` line).
+- CLI (additive): `--interpret auto|outline|artwork`, `--subject auto|border|grabcut|rembg|mask:FILE`,
+  `--fit subject|image`, `--subject-margin`, `--keep-captions`, `--max-difficulty N` (default 75 on the artwork
+  route; assembly score from `scoring.py`), `--max-wires N`. `--art-box` always wins over panel detection.
+  Outputs `auto_outline.png` and `interpretation.png`.
+- Optional local `rembg` (small u2netp model) is auto-detected, never required; nothing is sent anywhere.
+- Original test art with ground truth in `tests/art/make_artwork.py`; scoring in `tests/test_interpret.py`.
+
 ## Direction — 2026-11-30
 
 - Goal restated as "artwork into a cloisonné design". Primary effort moves to artwork

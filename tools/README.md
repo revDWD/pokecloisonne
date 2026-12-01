@@ -229,6 +229,31 @@ checks all of the above.
 
 ---
 
+## Artwork route (M2)
+
+Colour artwork, or a photo / scan of a whole trading card, is interpreted into an outline automatically:
+
+```
+python tools/cmp.py trace card.jpg --name mycard --out out/            # auto: card panel found, subject fitted to the window
+python tools/cmp.py trace art.png --interpret artwork --fit image --max-difficulty 60
+```
+
+| option | meaning |
+|---|---|
+| `--interpret auto\|outline\|artwork` | auto picks by looking at the picture; `outline` is the old path, unchanged |
+| `--art-box X0,Y0,X1,Y1` | always wins over panel detection; the box chosen is printed and drawn on `interpretation.png` |
+| `--subject auto\|border\|grabcut\|rembg\|mask:FILE` | how subject and background are separated (rembg is an optional local add-on) |
+| `--fit subject\|image`, `--subject-margin 0.06` | fit the subject (default) or the whole picture to the art window |
+| `--keep-captions` | keep the outline of caption boxes (never their text); default drops them |
+| `--max-difficulty N` | ceiling on the assembly-difficulty score (default 75); merges colour-only walls, then promoted thin lines, never the silhouette or eyes |
+| `--max-wires N` | optional extra ceiling on art wires, no default |
+
+Extra outputs: `auto_outline.png` and `interpretation.png`. Wires only, captions dropped. Free and private: no
+hosted service is ever called. Details, limits (upright cards only) and how to correct a bad reading are in
+`docs/ARTWORK_INTERPRETER.md`. Tests: `python tests/test_interpret.py [OUT_DIR]`.
+
+---
+
 ## `review`: manufacturability analysis of an existing pattern (Rev 2)
 
 ```

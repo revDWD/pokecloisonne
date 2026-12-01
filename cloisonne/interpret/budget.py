@@ -66,6 +66,8 @@ def fit(evaluate, ranked, max_difficulty, max_wires):
     scH, nwH, plH = evaluate(hi)
     trace.append((hi, scH, nwH))
     if not ok(scH, nwH):
+        if scH >= sc:
+            return 0, pl, trace                     # cannot fit, and dropping walls does not help: keep them all
         return hi, plH, trace                       # cannot fit: everything droppable has been dropped
     best = (hi, plH)
     while hi - lo > 1:

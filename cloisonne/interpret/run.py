@@ -122,6 +122,8 @@ def interpret(img_bgr, p=None, stages=None):
         votes = sj.region_votes(labels, m)
         subj_ids = {int(r) for r in range(1, labels.max() + 1) if votes[r] >= 0.5 and r not in force_bg and r not in excl}
         used, sdesc = 'mask', 'a supplied mask: every region at least half inside it is subject'
+    elif method not in ('auto', 'border', 'grabcut', 'rembg'):
+        raise CloisonneError('error: unknown --subject %r (use auto, border, grabcut, rembg or mask:FILE)' % method)
     elif method in ('grabcut', 'rembg') or method == 'auto':
         m = None
         implausible = not (0.03 <= frac <= 0.85)
@@ -318,7 +320,12 @@ def artwork_route(img_bgr, params, ip=None, name='image', max_difficulty=75.0, m
     lim = ('assembly difficulty ceiling %.0f' % max_difficulty if max_difficulty is not None else '') + \
           (' and ' if max_difficulty is not None and max_wires is not None else '') + \
           ('at most %d art wires' % max_wires if max_wires is not None else '')
-    if k == 0:
+    over0 = (max_difficulty is not None and sc0 > max_difficulty) or (max_wires is not None and nw0 > max_wires)
+    if k == 0 and over0:
+        notes.append('budget: assembly difficulty %.0f (%d art wires) is over the %s, and dropping walls does not bring it down '
+                     '(merged cells are harder to form): nothing dropped; the difficulty is in the shapes themselves'
+                     % (sc0, nw0, lim))
+    elif k == 0:
         notes.append('budget: assembly difficulty %.0f with %d art wires: within the %s; nothing dropped' % (sc0, nw0, lim or 'no limit'))
     else:
         cnt = {}

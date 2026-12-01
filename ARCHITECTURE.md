@@ -41,6 +41,7 @@ functions a future service would call, and what would still have to change to ho
 | `package.py` | 152 | `write_reports`, `write_manifest`, `add_build`, `make_zip`, `write_package` | none |
 | `pipeline.py` | 114 | `analyse`, `load_svg`, `generate_pattern`, `review`, `render`, `cad`, `package`, `run`, `run_from_raw` | none at import |
 | `cli.py` | 345 | argparse; `trace`, `from-svg`, `demo`, `build`, `make`, `doctor` | none at import |
+| `interpret/` | package, 14 modules | M2 artwork interpreter: colour artwork -> wall mask -> `analysis.analyse_prepared`. One module per stage: `route` (0), `panel` (0), `ink` (1), `subject` (2), `compose` (3), `regions` (4), `walls` (5, 7), `features` (6), `budget` (8); `run` (driver), `draw` (previews), `cli_glue` (flags). See `docs/ARTWORK_INTERPRETER.md` | numpy, opencv; rembg optional |
 | `doctor.py` | 114 | setup check | none |
 | `demo.py` | 171 | the lighthouse test drawing and its regression expectations | numpy, opencv, shapely |
 
