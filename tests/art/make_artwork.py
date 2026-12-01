@@ -529,7 +529,7 @@ def make_bare(name, seed_shift=0):
     ink = (45, 32, 38)
     # caption box: light panel with a dark frame, bottom-left, full of invented marks
     bw, bh = int(W * 0.42), int(H * 0.10)
-    bx0, by1 = 28, (H - 30 if name != 'cactuscat' else 28 + bh + 8)
+    bx0, by1 = 28, (H - 30 if name not in ('cactuscat', 'kettlebird') else 28 + bh + 8)
     box = (bx0, by1 - bh, bx0 + bw, by1)
     cv2.rectangle(img, (box[0], box[1]), (box[2], box[3]), (222, 238, 244), -1)
     scribbles(img, box, rng, ink, rows=2, size=int(bh * 0.28))

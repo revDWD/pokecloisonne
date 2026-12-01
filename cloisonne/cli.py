@@ -161,6 +161,10 @@ def add_trace_options(p):
     p.add_argument('--margin', type=float, default=0.8, help='clear margin inside the art window, mm')
     p.add_argument('--threshold', type=int, default=None, help='ink threshold 0-255 (default: Otsu)')
     p.add_argument('--despeckle', type=int, default=20, help='remove ink blobs smaller than this many pixels')
+    # ---- M2 begin: artwork route flags (additive)
+    from .interpret.cli_glue import add_artwork_options
+    add_artwork_options(p)
+    # ---- M2 end
 
 
 def add_build_options(p):
@@ -309,10 +313,22 @@ def cmd_trace(a, out=None, name=None):
     from .review import report_text
     need_tracer()
     params = params_from_args(a, name or a.name or a.image.stem)
-    raw = pipeline.analyse(a.image, params)
+    # ---- M2 begin: artwork route (None = the line-art route below, unchanged)
+    from .interpret import cli_glue
+    art = cli_glue.choose_and_run(a, params)
+    if art is not None:
+        params = art.params
+        raw = art.raw
+    else:
+    # ---- M2 end
+        raw = pipeline.analyse(a.image, params)
     if raw.art_box_auto:
         print('auto-detected art box (px): %d,%d,%d,%d   (override with --art-box X0,Y0,X1,Y1)' % raw.art_box)
     res = pipeline.run_from_raw(raw, params, out or a.out, laser=a.laser, make_zip=a.zip)
+    # ---- M2 begin
+    if art is not None:
+        cli_glue.write_images(art, out or a.out)
+    # ---- M2 end
     print(report_text(res.pattern, res.review))
     return res
 

@@ -61,7 +61,7 @@ def interpret(img_bgr, p=None, stages=None):
     close_r = max(2, int(round(0.7 * wb)))
     labels0, S0 = rg.partition(info.core, info.fat, close_r, wb=wb)
     # ---- stage 5: thin lines ----------------------------------------------------------------------------
-    min_len_px = max(6, int(0.8 * 3.0 * ppm_prov * 0.6))
+    min_len_px = max(8, int(0.9 * 3.0 * ppm_prov))        # a wall shorter than min-len would be dropped by the pattern anyway
     sub0, _bg0, _ = sj.border_method(labels0, S0 | info.fat)
     allowed = cv2.dilate(sj.subject_pixels(labels0, sub0).astype(np.uint8), inkm.disk(int(wb))).astype(bool)
     promoted, texture, rep = rg.classify_thin(info.thin, info.ink, labels0, lab_sm, wb, max(1, int(0.35 * A1)),
@@ -162,10 +162,14 @@ def interpret(img_bgr, p=None, stages=None):
     protect = set(prot)
     for f in feats:
         x0, y0, x1, y1 = f['box']
-        m = int(round(0.25 * max(x1 - x0, y1 - y0))) + 3
+        m = int(round(0.06 * max(x1 - x0, y1 - y0))) + 3
         b = (ax0 + x0 - m, ay0 + y0 - m, ax0 + x1 + m, ay0 + y1 + m)
         fbox.append(b)
-        keep.append(_px_poly(b))
+        fm = cv2.dilate(np.isin(labels, f['ids']).astype(np.uint8), inkm.disk(m)).astype(np.uint8)    # the shape itself, a little grown
+        cnts, _h = cv2.findContours(fm, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        hull = cv2.convexHull(max(cnts, key=cv2.contourArea))
+        hull = cv2.approxPolyDP(hull, 1.5, True).reshape(-1, 2).astype(float)
+        keep.append(hull + np.array([ax0 + 0.5, ay0 + 0.5]) if len(hull) >= 3 else _px_poly(b))
         protect |= set(f['ids'])
         dec.append('marked a feature at %d,%d,%d,%d (%s)' % (b + (f['why'],)))
     # ---- final small-region merge at the true scale -------------------------------------------------------------------------

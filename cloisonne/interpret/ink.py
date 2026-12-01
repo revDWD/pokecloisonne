@@ -81,7 +81,7 @@ def analyse_ink(bgr, ratio=0.55):
     core = cv2.morphologyEx(u, cv2.MORPH_OPEN, disk(r_t)).astype(bool)
     R = max(r_t + 2, int(round(0.85 * wb)))
     fat = cv2.morphologyEx(u, cv2.MORPH_OPEN, disk(R)).astype(bool)
-    fat = cv2.dilate(fat.astype(np.uint8), disk(1)).astype(bool) & ink
+    fat = cv2.dilate(fat.astype(np.uint8), disk(3)).astype(bool) & ink       # the rim the opening leaves belongs to the blob
     core &= ~fat
     n, lc, st, _ = cv2.connectedComponentsWithStats(core.astype(np.uint8), connectivity=8)
     tiny = np.nonzero(st[1:, cv2.CC_STAT_AREA] < 2.5 * wb * wb)[0] + 1     # bits of a texture stroke that happen to be wide
