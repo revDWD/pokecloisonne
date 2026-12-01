@@ -12,7 +12,7 @@ new in Rev 2 is checked in software only**: the relieved jig floor, the inverted
 procedure, the scores and the Windows build path have not been tried on a bench or a
 Windows machine yet.
 
-The files in `stl/` named `demo_*` use an original lighthouse test drawing. Replace it
+The files in `projects/demo/stls/` named `demo_*` use an original lighthouse test drawing. Replace it
 with your own art using `make_card.bat` (see "Making a new card").
 
 ## What changed in Rev 2
@@ -75,7 +75,7 @@ Why this combination:
 Slots this narrow print 0.05 to 0.15 mm narrower than drawn and it differs by printer and
 filament, so this step is not optional.
 
-1. Print `stl/tolerance_coupon.stl` with the settings in section 5.
+1. Print `projects/demo/stls/tolerance_coupon.stl` with the settings in section 5.
 2. The six groove sets are identified by 1 to 6 notches on the edge. Widths are
    wire thickness + 0.10, 0.20, 0.30, 0.40, 0.50, 0.60 mm.
 3. For each width try a **short straight** piece of your wire in the 4 mm and 15 mm
@@ -212,23 +212,32 @@ semicolon. Comma lists work with or without quotes in both Command Prompt and Po
 It traces the art, opens the preview, waits for you to press Enter, then builds the STLs and
 prints a table of what was built. Add `--no-build` to stop after the pattern, `--yes` to
 skip the pause; every `cmp.py trace` option (see `tools/README.md`) also works here.
-Outputs:
+Everything for one card goes into one **project folder**, `projects\cardname\` (Rev 3, M1):
 
-- `patterns\cardname\preview.png` — what will be made, wires numbered
-- `patterns\cardname\report.txt` — what was kept, dropped and why
-- `patterns\cardname\cut_list.txt` — cut length for every wire and loading order
-- `patterns\cardname\template_print.svg` — 1:1 paper template (front and mirrored)
-- `patterns\cardname\master_pattern.svg` — edit in Inkscape if needed
-- `patterns\cardname\heatmap.png`, `difficulty.png`, `manufacturing_report.md` — the manufacturability review
-- `patterns\cardname\assembly_guide.md` — step-by-step build for this pattern
-- `patterns\cardname\manifest.json`, `pattern.json`, `report.json` — the same information as data
-- `stl\cardname_wire_set_jig.stl` (plus frame mandrels, stamp and pin-jig variants)
+```
+projects\cardname\
+  project.json        what this project is: parameters, input, history of runs, index of every file
+  source\             a copy of your artwork (and any mask)
+  svg\                master_pattern.svg (edit in Inkscape), template_print.svg (1:1 paper template)
+  previews\           preview.png (wires numbered), heatmap.png, difficulty.png
+  reports\            report.txt (kept, dropped and why), manufacturing_report.md, report.json,
+                      pattern.json, design.json (cells and walls of the design)
+  manufacturing\      cut_list.txt (cut length per wire, loading order), assembly_guide.md, pattern_data.scad
+  stls\               cardname_wire_set_jig.stl (plus frame mandrels, stamp, pin-jig variants), universal parts
+```
+
+Wires have permanent ids (`w001`, shown as "wire 1"; the frames are `f_outer`, `f_middle`,
+`f_window`). Editing the SVG and running `from-svg` again keeps the ids of the wires you did
+not touch, so numbers in your notes stay valid. Running the same name again updates the
+project in place and adds a line to its history. `py -3 tools\cmp.py projects` lists them.
+Projects are ignored by git except `projects\demo`. To write the old single flat folder
+instead, pass `--out DIR` (every command still accepts it).
 
 If you edit the SVG:
 
 ```
-py -3 tools\cmp.py from-svg patterns\cardname\master_pattern.svg --name cardname --out patterns\cardname
-cad\build.bat patterns\cardname
+py -3 tools\cmp.py from-svg projects\cardname\svg\master_pattern.svg --project cardname
+py -3 tools\cmp.py build --project cardname
 ```
 
 `cad\build.bat` (= `cmp.py build`) takes `--only PART ...` to rebuild single parts,
@@ -428,8 +437,8 @@ tools/               cmp.py (command line), requirements, CLI reference
 cloisonne/           the Python package behind cmp.py
 cad/                 OpenSCAD sources, config.scad, parts.json, build wrappers, verify.py
 tests/               unit and regression tests, original test drawings
-patterns/demo/       the lighthouse demo pattern and every output the tool writes
-patterns/<name>/     your patterns (created by make_card; ignored by git by default)
-stl/                 generated STLs for the demo pattern and the universal parts
+projects/demo/       the lighthouse demo project: every output the tool writes, with its STLs in stls/
+projects/<name>/     your projects (created by make_card; ignored by git by default); see section 4
+patterns/            old flat folders from before Rev 3 (ignored by git; nothing is tracked there)
 docs/                project context, roadmap, validation log, design history, reviews, research
 ```

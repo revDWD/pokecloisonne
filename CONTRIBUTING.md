@@ -21,8 +21,7 @@ cloisonne/   the package (analysis -> pattern -> review -> render -> cad -> pack
 tools/       cmp.py entry point, CLI reference, requirements
 cad/         OpenSCAD fixtures, config.scad, parts.json, verify.py
 tests/       unit tests, regress.sh, original test art
-patterns/    demo/ is tracked; everything else is yours and ignored
-stl/         generated STLs (demo pattern + universal parts)
+projects/    demo/ is tracked (outputs and STLs in stls/); everything else is yours and ignored
 docs/        context, roadmap, validation log, design history, reviews, research
 ```
 
@@ -33,6 +32,9 @@ python tests/test_frames.py      # frame derivation and outputs
 python tests/test_priority.py    # priority classes, keep/ignore, region merge, gaps
 python tests/test_review.py      # scoring direction and bounds
 python tests/test_cad.py         # OpenSCAD discovery, wrapper generation, parts.json
+python tests/test_design.py      # design graph: cells, walls, Euler, ids
+python tests/test_ids.py         # stable wire / frame ids
+python tests/test_project.py     # projects/NAME/ layout, project.json, build into stls/
 python tools/cmp.py demo --out /tmp/demo       # 16 regression checks, exit code 0
 ```
 
@@ -49,8 +51,8 @@ and say in the commit what changed (wire counts, kept %, lands).
 CAD:
 
 ```
-python tools/cmp.py build patterns/demo --all        # every part, summary table
-cd cad && python verify.py demo ../patterns/demo     # probes the built STLs
+python tools/cmp.py build --project demo --all       # every part into projects/demo/stls, summary table
+cd cad && python verify.py demo                      # probes the built STLs (finds ../projects/demo)
 ```
 
 All parts must be watertight, print flat without supports, and compile with OpenSCAD 2021.01.
@@ -83,9 +85,9 @@ in the repository.
   or *reasoned only*.
 - Update `CHANGELOG.md` for user-visible changes, `docs/VALIDATION_LOG.md` for bench results,
   and section 6 of `AGENTS.md` when the project state changes.
-- Regenerate `patterns/demo/` and `stl/` only in a commit of their own, so reviewers can skip
-  generated files.
-- Never commit your own `patterns/<name>/` unless the source art is yours to publish.
+- Regenerate `projects/demo/` (`cmp.py demo --project demo`, then `build --project demo --all`) only in a
+  commit of their own, so reviewers can skip generated files.
+- Never commit your own `projects/<name>/` unless the source art is yours to publish.
 
 ## Milestones
 

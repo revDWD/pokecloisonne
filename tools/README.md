@@ -42,7 +42,18 @@ cloisonne card fixtures. Python 3.9+, Windows/macOS/Linux.
         part failed.
 
     python cmp.py make ART [NAME] [--art-box ...] [any trace option] [--no-build] [--yes] [--no-open]
-        trace into <install>/patterns/NAME + open preview.png + build. This is what make_card.bat runs.
+        trace into the project <install>/projects/NAME (or a flat folder with --out DIR) + open
+        preview.png + build the STLs into the project's stls/. This is what make_card.bat runs.
+
+    python cmp.py projects [--projects-root DIR]
+        list the projects: name, last update, wires, verdict.
+
+    Project packages (M1): trace, from-svg, demo, make, review and build take  --project NAME
+    [--projects-root DIR]  in place of --out. Output goes to <projects-root>/NAME/ (default
+    <install>/projects), laid out as described under "Outputs"; re-running updates it in place.
+    "build PROJECT_DIR" (or "build --project NAME") writes into PROJECT_DIR/stls and records the
+    STLs in project.json; "review PROJECT_DIR" rewrites reports/ and previews/ and logs the run.
+    --out DIR still writes the old flat folder, unchanged except for design.json and the ids below.
 
     python cmp.py doctor [--openscad PATH]
         Checks Python, the packages (prints the pip command for any that is missing), OpenSCAD and
@@ -71,7 +82,30 @@ the butt joint. In preview.png, master_pattern.svg and template_print.svg the bl
 coloured (dashed) line drawn over the outer wire, because the two now coincide.
 Regression test: python3 tests/test_frames.py
 
-## Outputs (in --out)
+## Outputs
+
+With `--project NAME` the files are sorted into folders, with `project.json` at the top (flat
+`--out` mode keeps them all in one folder, with `manifest.json` instead of `project.json`):
+
+| folder | files |
+|---|---|
+| `project.json` | schema 1: name, created / updated, tool version, input (file in `source/`, kind), the parameters used, frame ids and definitions, summary scores, `edits` (empty; reserved for edit operations), `history` (one entry per run: trace, from-svg, review, build ...), `files` (role, path relative to the project, sha256, bytes, for every artifact including built STLs). No absolute paths |
+| `source/` | the input artwork, any priority mask, any reference outline |
+| `svg/` | `master_pattern.svg`, `template_print.svg`, `laser_blank.svg` (with `--laser`) |
+| `previews/` | `preview.png`, `heatmap.png`, `difficulty.png` |
+| `reports/` | `report.txt`, `report.json`, `pattern.json`, `design.json`, `manufacturing_report.md` |
+| `manufacturing/` | `cut_list.txt`, `assembly_guide.md`, `pattern_data.scad` |
+| `stls/` | fixtures built for this project, and the universal parts |
+
+Ids: every wire has a permanent id `w001`, `w002`, ... (pattern.json `wire_ids`, `<path id="w001">` in
+master_pattern.svg); the number shown in preview.png, the cut list and the reports is the id's number
+(`w016` = wire 16). `from-svg` gives an edited drawing's wires the ids of the wires they lie on (SVG
+path ids first, then the stored pattern.json), so deleting one wire does not renumber the rest;
+ids are never reused. Frames are `f_outer`, `f_middle`, `f_window`. `design.json` is the cell /
+wall / junction graph derived from the pattern (ids `c001`, `x001`, `j001`; each wall names its two
+sides and its wire / frame ids); it is not read back yet.
+
+File meanings:
 
 | file | what |
 |---|---|
@@ -84,8 +118,9 @@ Regression test: python3 tests/test_frames.py
 | laser_blank.svg | only with --laser: red cut outline + blue score lines |
 | pattern.json | the whole pattern as data (wires, frames, frame_defs = role and rule of each frame, pins, dropped items, parameters) |
 | report.json | the review as data (cells, gaps, lands, kinks, cut list, difficulty) |
-| manifest.json | every file in the folder with its role, size and checksum, plus the parameters used; built STLs are added by `build` |
-| NAME_package.zip | only with --zip: everything listed in manifest.json |
+| design.json | cells, walls and junctions derived from the pattern (a view; not read back) |
+| manifest.json | flat mode only (a project has project.json): every file in the folder with its role, size and checksum, plus the parameters used; built STLs are added by `build` |
+| NAME_package.zip | only with --zip: everything listed in manifest.json (project.json in a project) |
 
 ## Design rules for the drawing (the card is small)
 

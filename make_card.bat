@@ -1,6 +1,6 @@
 @echo off
 rem One-command new card:  make_card.bat ART_IMAGE [NAME] [--art-box X0,Y0,X1,Y1] [--no-build] [--yes]
-rem Result: patterns\NAME\ (pattern, preview, report, cut list) and stl\NAME_*.stl
+rem Result: projects\NAME\ (project.json, svg, previews, reports, manufacturing, stls)
 rem All the work is done by tools\cmp.py; this file only finds Python.  Options: make_card.bat -h
 setlocal
 if "%~1"=="" echo Usage: make_card.bat ART_IMAGE [NAME] [--art-box X0,Y0,X1,Y1] [--keep ...] [--ignore ...]   Run it from a Command Prompt or PowerShell window in this folder. & pause & exit /b 1
