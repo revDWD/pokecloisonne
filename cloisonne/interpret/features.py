@@ -51,7 +51,7 @@ def find_features(labels, lab_sm, subject_ids, bg_ids, near_ink_boundary=None, m
         frac = area[r] / sub_area
         touches_bg = any(q in bg_ids for q in nb.get(r, {}))
         kids = [q for q in nb.get(r, {}) if q in subject_ids and len(nb.get(q, {})) == 1 and area[q] < area[r]]
-        if 0.003 <= frac <= 0.03 and r not in used:
+        if 0.003 <= frac <= 0.06 and r not in used:
             for q in kids:
                 if abs(L[q] - L[r]) >= min_dl:
                     ids = [r, q]
@@ -67,7 +67,7 @@ def find_features(labels, lab_sm, subject_ids, bg_ids, near_ink_boundary=None, m
             continue
         r = next(iter(nb[q]))
         frac = area[q] / sub_area
-        if 0.003 <= frac <= 0.03 and area[r] > 3 * area[q] and r in subject_ids and abs(L[q] - L[r]) >= min_dl + 10:
+        if 0.003 <= frac <= 0.06 and area[r] > 3 * area[q] and r in subject_ids and abs(L[q] - L[r]) >= min_dl + 10:
             s = shape_ok([q])
             if s:
                 out.append(dict(ids=[q], box=s[0], why='compact high-contrast blob of %.1f %% of the subject (lightness %+0.0f against '

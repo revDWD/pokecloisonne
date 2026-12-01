@@ -27,6 +27,6 @@ module and individually testable:
 This package imports numpy and OpenCV (and scikit-image / shapely lazily); nothing here prints.
 """
 from .params import InterpretParams, Interpretation
-from .run import interpret, ArtworkResult
+from .run import interpret, artwork_route, ArtworkResult
 
 __all__ = ['InterpretParams', 'Interpretation', 'interpret', 'ArtworkResult']

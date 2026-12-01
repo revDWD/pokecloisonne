@@ -314,6 +314,13 @@ def colour_split(labels, ink_all, lab_sm, a_min, t_delta, g_t, protect=None):
     # mean colour per component
     cnt = np.maximum(np.bincount(cc[ys, xs], minlength=nc), 1)
     mean = np.stack([np.bincount(cc[ys, xs], weights=lab_sm[ys, xs, c], minlength=nc) / cnt for c in range(3)], axis=1)
+    touching = set()
+    for k in (1, 2, 3, 5, 7, 9, 11):
+        for A, B in ((cc[:, :-k], cc[:, k:]), (cc[:-k, :], cc[k:, :])):
+            m = (A != B) & (A > 0) & (B > 0)
+            if m.any():
+                lo, hi = np.minimum(A[m], B[m]), np.maximum(A[m], B[m])
+                touching |= set(map(tuple, np.unique(np.stack([lo, hi], axis=1), axis=0).tolist()))
     new = labels.copy()
     nxt = int(labels.max()) + 1
     splits = 0
@@ -326,16 +333,16 @@ def colour_split(labels, ink_all, lab_sm, a_min, t_delta, g_t, protect=None):
             continue
         # group the big pieces by colour: pieces closer than t_delta (and touching across a crack) stay together
         parent = {c: c for c in comps}
+        cs = set(comps)
 
         def find(a):
             while parent[a] != a:
                 parent[a] = parent[parent[a]]
                 a = parent[a]
             return a
-        for i, a in enumerate(comps):
-            for b in comps[i + 1:]:
-                if np.linalg.norm(mean[a] - mean[b]) < t_delta:
-                    parent[find(a)] = find(b)
+        for a, b in touching:
+            if a in cs and b in cs and np.linalg.norm(mean[a] - mean[b]) < t_delta:     # only pieces that meet across a crack are one area
+                parent[find(a)] = find(b)
         groups = {}
         for c in comps:
             groups.setdefault(find(c), []).append(c)

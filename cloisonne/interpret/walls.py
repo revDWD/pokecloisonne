@@ -71,15 +71,20 @@ def thin_walls(b):
 
 
 def free_strokes(structural_closed, wall, wb, min_len, subject):
-    """Bold strokes that bound nothing (a mouth, a gill line): the centre line of structural ink that is
-    not within about a stroke width of a region boundary.  Returns a bool mask of skeleton pixels."""
+    """Bold ink that bounds no cell: a mouth, a gill line, and the TIPS of spikes (a spike narrower than two strokes is solid
+    ink, so the region boundary stops short of its point; the ink's centre line carries on).  The centre line of structural ink
+    that is not within about half a stroke width of a region boundary; pieces that start at a wall may be short (tips),
+    free-standing ones must be min_len long.  Returns a bool mask of skeleton pixels."""
     from skimage.morphology import skeletonize
     sk = skeletonize(structural_closed & subject)
-    near = cv2.dilate(wall.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(1.2 * wb) | 1,) * 2)).astype(bool)
+    near = cv2.dilate(wall.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(0.7 * wb) | 1,) * 2)).astype(bool)
     free = sk & ~near
     n, cc, st, _ = cv2.connectedComponentsWithStats(free.astype(np.uint8), connectivity=8)
+    touch = cv2.dilate(near.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
     out = np.zeros_like(free)
     for k in range(1, n):
-        if st[k, cv2.CC_STAT_AREA] >= min_len:
+        a = st[k, cv2.CC_STAT_AREA]
+        attached = touch[cc == k].any()
+        if a >= (max(0.9 * wb, 6) if attached else min_len):
             out |= cc == k
     return out

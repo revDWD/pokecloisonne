@@ -6,7 +6,7 @@ low-chroma-ish colours.  The stroke width of every ink pixel comes from the dist
 the image's dominant bold stroke width `wb` is the 80th percentile of the skeleton widths.
 
     bold ('core')   ink that survives an opening of about 0.55 x wb   -> structural candidates
-    fat             ink that survives an opening of about 1.9 x wb    -> filled dark shapes (pupils)
+    fat             ink that survives an opening of about 1.5 x wb    -> filled dark shapes (pupils)
     thin            the rest                                           -> texture candidates (stage 5 decides)
 """
 from dataclasses import dataclass
@@ -79,7 +79,7 @@ def analyse_ink(bgr, ratio=0.55):
     r_t = max(1, int(round(ratio * wb / 2)))
     u = ink.astype(np.uint8)
     core = cv2.morphologyEx(u, cv2.MORPH_OPEN, disk(r_t)).astype(bool)
-    R = max(r_t + 2, int(round(0.95 * wb)))
+    R = max(r_t + 2, int(round(0.85 * wb)))
     fat = cv2.morphologyEx(u, cv2.MORPH_OPEN, disk(R)).astype(bool)
     fat = cv2.dilate(fat.astype(np.uint8), disk(1)).astype(bool) & ink
     core &= ~fat

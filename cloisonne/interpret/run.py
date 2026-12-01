@@ -1,5 +1,6 @@
 """interpret(): the stages chained, and artwork_route(): interpret + wall mask -> RawGeometry + budget loop."""
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -175,6 +176,31 @@ def interpret(img_bgr, p=None, stages=None):
     if cap_id:
         cls[cap_id] = 2
     labels2, nm2 = rg.merge_small(labels, lab_sm, ink_all, a_min, protected=protect, cls=cls)
+    ctx = SimpleNamespace(**{k: v for k, v in locals().items() if k not in ('s', 'stages')})
+    it = finish(ctx, None)
+    if stages is not None:
+        stages.update(info=info, labels=labels, labels2=labels2, lab_sm=lab_sm, ink_all=ink_all, S=S, sub_px=sub_px, subj_ids=subj_ids,
+                      bg_ids=bg_ids, feats=feats, ctx=ctx)
+    return it
+
+
+def finish(c, merges):
+    """Stage 7 (smoothing, walls) from the prepared context.  `merges`: optional list of (a, b) region pairs to merge first
+    (the budget loop's coarsening); returns an Interpretation."""
+    p, dec, warn, labels2, subj_ids, cap_id, ppm, cr = c.p, list(c.dec), list(c.warn), c.labels2, c.subj_ids, c.cap_id, c.ppm, c.cr
+    ax0, ay0, ax1, ay1, h, w, H, W = c.ax0, c.ay0, c.ax1, c.ay1, c.h, c.w, c.H, c.W
+    protect, prot, S, wb, texture, promoted, rep = c.protect, c.prot, c.S, c.wb, c.texture, c.promoted, c.rep
+    cap_boxes, keep, fbox, box, layout, used, fill, feats, a_min, nm2 = c.cap_boxes, c.keep, c.fbox, c.box, c.layout, c.used, c.fill, c.feats, c.a_min, c.nm2
+    if merges:
+        lut = np.arange(int(labels2.max()) + 1, dtype=np.int32)
+        for a, b in merges:
+            ra, rb = lut[a], lut[b]
+            if ra != rb:
+                lut[lut == rb] = ra
+        labels2 = lut[labels2]
+        subj_ids = {int(lut[r]) for r in subj_ids}
+        protect = {int(lut[r]) for r in protect}
+        dec.append('coarsened: %d wall(s) removed to meet the difficulty ceiling' % len(merges))
     # ---- stage 7: smooth, then the walls ----------------------------------------------------------------------------------------
     out_lab = np.where(np.isin(labels2, list(subj_ids)), labels2, 0).astype(np.int32)
     if cap_id and p.keep_captions:
@@ -196,11 +222,17 @@ def interpret(img_bgr, p=None, stages=None):
     wall[wy0:wy1, wx0:wx1] = wl
     sub_final = np.zeros((h, w), bool)
     sub_final[wy0:wy1, wx0:wx1] = (sm_lab > 0) & (sm_lab != (cap_id or -1))
-    fs = walls.free_strokes(S, wall, wb, int(2.5 * wb) + 6, cv2.dilate(sub_final.astype(np.uint8), inkm.disk(int(wb) + 2)).astype(bool))
+    Sf = S.copy()
+    for bx0, by0, bx1, by1 in cap_boxes:                  # the caption box frame is not a stroke of the picture
+        Sf[max(by0 - ay0, 0):by1 - ay0, max(bx0 - ax0, 0):bx1 - ax0] = False
+    fs = walls.free_strokes(Sf, wall, wb, int(2.5 * wb) + 6, cv2.dilate(sub_final.astype(np.uint8), inkm.disk(int(wb) + 2)).astype(bool))
     if fs.any():
         nfree = cv2.connectedComponents(fs.astype(np.uint8), connectivity=8)[0] - 1
         wall |= fs
         dec.append('%d bold stroke(s) that bound no cell (mouth, gill line, thin spike ...) kept as free wires' % nfree)
+    if not p.keep_captions:                               # nothing of a dropped caption box survives, whatever produced it
+        for bx0, by0, bx1, by1 in cap_boxes:
+            wall[max(by0 - ay0 - 2, 0):by1 - ay0 + 2, max(bx0 - ax0 - 2, 0):bx1 - ax0 + 2] = False
     full_wall = np.zeros((H, W), bool)
     full_wall[ay0:ay1, ax0:ax1] = wall
     full_sub = np.zeros((H, W), bool)
@@ -220,9 +252,6 @@ def interpret(img_bgr, p=None, stages=None):
     if cap_boxes and not p.keep_captions:
         for b in cap_boxes:
             it.ignore.append(_px_poly(b))
-    if stages is not None:
-        stages.update(info=info, labels=labels, labels2=labels2, lab_sm=lab_sm, ink_all=ink_all, S=S, sub_px=sub_px, subj_ids=subj_ids,
-                      bg_ids=bg_ids, sm_lab=sm_lab, feats=feats)
     return it
 
 
@@ -231,3 +260,66 @@ class ArtworkResult:
     interp: Interpretation
     raw: Any
     notes: list
+
+
+def artwork_route(img_bgr, params, ip=None, name='image', max_difficulty=75.0, max_wires=None, grey=None):
+    """The whole artwork route up to a RawGeometry: interpret, build the wall mask, generate and review the pattern,
+    and coarsen against the difficulty ceiling.  `params`: model.PatternParams (smoothing etc. as the caller wants it).
+    Returns ArtworkResult(interp, raw, notes) with notes[...] describing the budget."""
+    from .. import analysis
+    from ..pattern import generate_pattern
+    from ..review import review_pattern
+    from . import budget
+    ip = ip or InterpretParams()
+    P = params.resolved()
+    ip.window, ip.margin_mm, ip.min_cell, ip.min_cell_keep, ip.min_radius = tuple(P.window), P.margin, P.min_cell, P.min_cell_keep, P.min_radius
+    st = {}
+    it0 = interpret(img_bgr, ip, st)
+    ctx = st['ctx']
+    ranked = budget.rank_merges(ctx) if (max_difficulty is not None or max_wires is not None) else []
+    grey = grey if grey is not None else cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+
+    def regions_of(it):
+        return ([dict(kind='keep', pts=k) for k in it.keep] + [dict(kind='ignore', pts=k) for k in it.ignore])
+
+    def make_raw(it, extra=()):
+        return analysis.analyse_prepared(it.wall_mask, it.crop, params, regions_of(it), name, grey,
+                                         notes=['interpreter: ' + d for d in it.decisions] + list(extra), warnings=it.warnings)
+
+    cache = {}
+
+    def evaluate(k):
+        it = it0 if k == 0 else finish(ctx, [(a, b) for a, b, _ in ranked[:k]])
+        raw = make_raw(it)
+        pat = generate_pattern(raw, params)
+        rev = review_pattern(pat)
+        sc = budget.assembly_score(rev)
+        cache[k] = (it, raw)
+        return sc, len(pat.wires), (it, raw, pat, rev)
+
+    if ranked:
+        k, (it, raw, pat, rev), trace = budget.fit(evaluate, ranked, max_difficulty, max_wires)
+    else:
+        sc, nw, (it, raw, pat, rev) = evaluate(0)
+        k, trace = 0, [(0, sc, nw)]
+    sc0, nw0 = trace[0][1], trace[0][2]
+    sc1, nw1 = budget.assembly_score(rev), len(pat.wires)
+    notes = []
+    lim = ('assembly difficulty ceiling %.0f' % max_difficulty if max_difficulty is not None else '') + \
+          (' and ' if max_difficulty is not None and max_wires is not None else '') + \
+          ('at most %d art wires' % max_wires if max_wires is not None else '')
+    if k == 0:
+        notes.append('budget: assembly difficulty %.0f with %d art wires: within the %s; nothing dropped' % (sc0, nw0, lim or 'no limit'))
+    else:
+        cnt = {}
+        for a, b, kk in ranked[:k]:
+            cnt[kk] = cnt.get(kk, 0) + 1
+        what = ', '.join('%d %s' % (n, budget.CLASS_NAME[kk]) for kk, n in sorted(cnt.items()))
+        fits = (max_difficulty is None or sc1 <= max_difficulty) and (max_wires is None or nw1 <= max_wires)
+        notes.append('budget: assembly difficulty %.0f (%d art wires) was over the %s; dropped %s; now %.0f (%d art wires)%s'
+                     % (sc0, nw0, lim, what, sc1, nw1, '' if fits else ' - STILL OVER the limit: nothing more may be dropped '
+                                                                       '(silhouette and features are never removed)'))
+    # rebuild the raw with the budget note included
+    raw = make_raw(it, notes)
+    it.info['budget'] = dict(before=sc0, after=sc1, wires_before=nw0, wires_after=nw1, dropped=k, trace=trace, note=notes[0])
+    return ArtworkResult(interp=it, raw=raw, notes=notes)
