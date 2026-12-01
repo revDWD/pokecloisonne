@@ -317,16 +317,16 @@ def write_laser_svg(path, pattern):
     _write(path, laser_svg(pattern))
 
 
-def render_all(out_dir, pattern, review, image=None, laser=False):
-    """Write every rendering into out_dir.  Returns {file name: path}."""
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    files = {'master_pattern.svg': out / 'master_pattern.svg', 'template_print.svg': out / 'template_print.svg',
-             'preview.png': out / 'preview.png'}
+def render_all(out_dir, pattern, review, image=None, laser=False, layout=None):
+    """Write every rendering into out_dir (or where `layout`, a project.Layout, says).  Returns {file name: path}."""
+    from .project import Layout
+    L = layout or Layout.flat(out_dir)
+    L.make_dirs()
+    names = ['master_pattern.svg', 'template_print.svg'] + (['laser_blank.svg'] if laser else []) + ['preview.png']
+    files = {n: L.path(n) for n in names}
     write_master_svg(files['master_pattern.svg'], pattern)
     write_template_svg(files['template_print.svg'], pattern)
     if laser:
-        files['laser_blank.svg'] = out / 'laser_blank.svg'
         write_laser_svg(files['laser_blank.svg'], pattern)
     write_preview(files['preview.png'], pattern, review, image)
     return files

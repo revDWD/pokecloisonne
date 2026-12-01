@@ -79,36 +79,43 @@ def write_json(path, data):
     Path(path).write_text(json.dumps(data, indent=1, sort_keys=True) + '\n', encoding='utf-8')
 
 
-def write_review(out_dir, pattern, review, images=True):
-    """Everything that depends only on the review: report.txt, report.json, manufacturing_report.md,
-    assembly_guide.md and (images=True) heatmap.png, difficulty.png.  Returns the report text.
-    Used by write_reports() and by `cmp.py review`, which must not touch the pattern files."""
+def write_review(out_dir, pattern, review, images=True, layout=None):
+    """Everything that depends only on the review: report.txt, report.json, design.json,
+    manufacturing_report.md, assembly_guide.md and (images=True) heatmap.png, difficulty.png.
+    Returns the report text.  Used by write_reports() and by `cmp.py review`, which must not touch the
+    pattern files.  layout: a project.Layout (default: everything flat in out_dir)."""
     from .review import report_text
-    from . import guide, mfgreport
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
+    from . import design, guide, mfgreport, project
+    L = layout or project.Layout.flat(out_dir)
+    L.make_dirs()
     rep = report_text(pattern, review)
-    (out / 'report.txt').write_text(rep, encoding='utf-8')
-    write_json(out / 'report.json', review.to_dict())
-    from . import design
-    write_json(out / 'design.json', design.build_design(pattern).to_dict())
-    (out / 'manufacturing_report.md').write_text(mfgreport.report_md(pattern, review), encoding='utf-8')
-    (out / 'assembly_guide.md').write_text(guide.assembly_guide_md(pattern, review), encoding='utf-8')
+    L.path('report.txt').write_text(rep, encoding='utf-8')
+    write_json(L.path('report.json'), review.to_dict())
+    write_json(L.path('design.json'), design.build_design(pattern).to_dict())
+    links = dict(heatmap=L.link('manufacturing_report.md', 'heatmap.png'),
+                 difficulty=L.link('manufacturing_report.md', 'difficulty.png'))
+    L.path('manufacturing_report.md').write_text(mfgreport.report_md(pattern, review, links=links), encoding='utf-8')
+    glinks = {f: L.link('assembly_guide.md', f) for f in ('preview.png', 'difficulty.png', 'template_print.svg', 'cut_list.txt', 'heatmap.png')}
+    L.path('assembly_guide.md').write_text(guide.assembly_guide_md(pattern, review, links=glinks), encoding='utf-8')
     if images:
         from . import render
-        render.write_heatmap(out / 'heatmap.png', pattern, review)
-        render.write_difficulty(out / 'difficulty.png', pattern, review)
+        render.write_heatmap(L.path('heatmap.png'), pattern, review)
+        render.write_difficulty(L.path('difficulty.png'), pattern, review)
     return rep
 
 
-def write_reports(out_dir, pattern, review, images=True):
-    """report.txt, cut_list.txt, report.json, pattern.json, manufacturing_report.md,
+def write_reports(out_dir, pattern, review, images=True, layout=None):
+    """report.txt, cut_list.txt, report.json, pattern.json, design.json, manufacturing_report.md,
     assembly_guide.md, heatmap.png, difficulty.png.  Returns the report text."""
     from .review import cut_list_text
-    out = Path(out_dir)
-    rep = write_review(out, pattern, review, images=images)
-    (out / 'cut_list.txt').write_text(cut_list_text(pattern, review), encoding='utf-8')
-    write_json(out / 'pattern.json', pattern.to_dict())
+    from . import project
+    L = layout or project.Layout.flat(out_dir)
+    rep = write_review(out_dir, pattern, review, images=images, layout=L)
+    L.path('cut_list.txt').write_text(cut_list_text(pattern, review), encoding='utf-8')
+    d = pattern.to_dict()
+    if L.project:
+        d['params'] = project.relativize_params(d['params'], L.root)
+    write_json(L.path('pattern.json'), d)
     return rep
 
 
@@ -143,6 +150,16 @@ def _score_summary(review):
                 hotspots=len(m['hotspots']), verdict=m['verdict']['decision'], verdict_reason=m['verdict']['reason'])
 
 
+def summary_of(pattern, review):
+    """The headline numbers of a pattern: manifest.json "summary" and project.json "summary"."""
+    return dict(wires=len(pattern.wires), art_wire_mm=round(review.totals['art_len'], 1),
+                kept_pct=round(pattern.stats['kept_pct'], 1), dropped=len(pattern.dropped),
+                kinks=len(review.kinks), pins=len(pattern.pins), art_cells=len(review.art_cells),
+                thin_lands=len(review.lands), crossings=len(review.crossings),
+                difficulty=review.difficulty['overall'], warnings=len(pattern.warnings),
+                **_score_summary(review))
+
+
 def write_manifest(out_dir, pattern, review, options=None):
     """manifest.json for whatever known artifacts are present in out_dir.  Returns the manifest."""
     out = Path(out_dir)
@@ -151,12 +168,7 @@ def write_manifest(out_dir, pattern, review, options=None):
         schema=SCHEMA_VERSION, kind='cloisonne-manufacturing-package', generator='cloisonne %s' % __version__,
         name=pattern.name, source=pattern.source,
         parameters=pattern.params.to_dict(), options=dict(options or {}),
-        summary=dict(wires=len(pattern.wires), art_wire_mm=round(review.totals['art_len'], 1),
-                     kept_pct=round(pattern.stats['kept_pct'], 1), dropped=len(pattern.dropped),
-                     kinks=len(review.kinks), pins=len(pattern.pins), art_cells=len(review.art_cells),
-                     thin_lands=len(review.lands), crossings=len(review.crossings),
-                     difficulty=review.difficulty['overall'], warnings=len(pattern.warnings),
-                     **_score_summary(review)),
+        summary=summary_of(pattern, review),
         artifacts=arts)
     write_json(out / MANIFEST, man)
     return man
@@ -232,10 +244,14 @@ def load_pattern_dir(path, prefer='auto', params=None):
     from .model import CloisonneError, Pattern, PatternParams
     p = Path(path)
     if p.is_file():
+        if p.name == 'project.json':
+            return load_pattern_dir(p.parent, prefer, params)
         js = p if p.suffix.lower() == '.json' else p.parent / 'pattern.json'
         svg = p if p.suffix.lower() == '.svg' else p.parent / 'master_pattern.svg'
         if p.suffix.lower() in ('.json', '.svg') and prefer == 'auto':
             prefer = p.suffix.lower()[1:]
+    elif (p / 'project.json').is_file():                       # M1 project folder
+        js, svg = p / 'reports' / 'pattern.json', p / 'svg' / 'master_pattern.svg'
     else:
         js, svg = p / 'pattern.json', p / 'master_pattern.svg'
     has_js, has_svg = js.is_file(), svg.is_file()

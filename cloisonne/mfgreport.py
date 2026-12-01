@@ -77,7 +77,7 @@ def _md_table(head, rows):
     return o
 
 
-def report_md(pattern, review):
+def report_md(pattern, review, links=None):
     """manufacturing_report.md: the whole analysis, human readable, with both pictures."""
     mfg = _mfg(pattern, review)
     P = pattern.params
@@ -128,7 +128,7 @@ def report_md(pattern, review):
     o.append('Constants come from `cloisonne/calibration.json` (%s). They are guesses. After timing a real build, run '
              '`python tools/cmp.py review PATTERN_DIR --timed-minutes N --save-calibration`, or set one constant with '
              '`--calibrate-minutes-per-wire X` / `--calibrate KEY=VALUE`.' % a['calibration_source'])
-    o += ['', '## Heat map', '', '![difficulty heat map](heatmap.png)', '']
+    o += ['', '## Heat map', '', '![difficulty heat map](%s)' % (links or {}).get('heatmap', 'heatmap.png'), '']
     o.append('Darker means more difficulty per square millimetre: hard forming, tight clearance, kinks, short legs '
              'and transfer risk, smoothed over %.1f mm. The scale is fixed, so two patterns can be compared. Numbers '
              'are the hotspots below.' % scoring.HEAT_SIGMA)
@@ -140,7 +140,7 @@ def report_md(pattern, review):
                          h['fix']) for h in mfg['hotspots']])
     else:
         o.append('None above severity %.0f.' % scoring.MIN_SEVERITY)
-    o += ['', '## Wires by difficulty', '', '![wires coloured by difficulty](difficulty.png)', '']
+    o += ['', '## Wires by difficulty', '', '![wires coloured by difficulty](%s)' % (links or {}).get('difficulty', 'difficulty.png'), '']
     rows = []
     for i in mfg['ranking']:
         w = mfg['wires'][i]

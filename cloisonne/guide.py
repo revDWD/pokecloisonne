@@ -57,7 +57,7 @@ def _warn(o, hs, kinds, intro):
         o.append('   - and %d more, see manufacturing_report.md.' % (len(sel) - 5))
 
 
-def assembly_guide_md(pattern, review):
+def assembly_guide_md(pattern, review, links=None):
     """The per-pattern assembly guide as Markdown text."""
     mfg = _mfg(pattern, review)
     P = pattern.params
@@ -78,9 +78,11 @@ def assembly_guide_md(pattern, review):
              '%.0f to %.0f minutes plus 45 to 60 minutes of cure; the time is an uncalibrated estimate.'
              % (len(W), review.totals.get('art_len', 0.0), len(pattern.frames), v['decision'], v['reason'], t['low'], t['high']))
     o.append('')
-    o.append('Wire numbers are the IDs on `preview.png`, `difficulty.png`, `template_print.svg` and in `cut_list.txt`. '
-             'Hotspot numbers (H1, H2, ...) are the rings on `heatmap.png`. Positions are card millimetres from the '
-             'lower-left corner, front view; the wire-set jig is mirrored, so left and right swap when you look into it.')
+    n = lambda f: (links or {}).get(f, f)           # project layout: files live in other folders
+    o.append('Wire numbers are the IDs (w001 = wire1) on `%s`, `%s`, `%s` and in `%s`. '
+             'Hotspot numbers (H1, H2, ...) are the rings on `%s`. Positions are card millimetres from the '
+             'lower-left corner, front view; the wire-set jig is mirrored, so left and right swap when you look into it.'
+             % (n('preview.png'), n('difficulty.png'), n('template_print.svg'), n('cut_list.txt'), n('heatmap.png')))
     o.append('')
     o.append('This is the Rev 2 inverted-transfer process. It was derived by reasoning from the first build '
              '(about half of the wire transferred); it has not been bench-tested yet. Note what happens and adjust.')
@@ -108,9 +110,9 @@ def assembly_guide_md(pattern, review):
     o.append('2. Check each blank on a flat surface with a strip of copy paper. If the paper slides under anywhere '
              'along the face, set that blank aside or use it with 2 kg.')
     o += ['', '## Forming the wire', '']
-    o.append('3. Wipe the wire through a cloth wet with isopropyl alcohol. Cut to `cut_list.txt` (cut slightly long '
+    o.append('3. Wipe the wire through a cloth wet with isopropyl alcohol. Cut to `%s` (cut slightly long '
              'and trim to the template). Form the hardest wires first while you are fresh: %s.'
-             % (', '.join('wire%d' % w['no'] for w in hard[:8]) or 'none of the wires on this pattern is hard'))
+             % (n('cut_list.txt'), ', '.join('wire%d' % w['no'] for w in hard[:8]) or 'none of the wires on this pattern is hard'))
     for w in hard[:6]:
         o.append('   - wire%d, %s, %.1f mm: %d bends, %d kinks, shortest leg %.1f mm%s.'
                  % (w['no'], w['kind'], w['length'], w['bends'], w['kinks'], w['shortest_leg'],
