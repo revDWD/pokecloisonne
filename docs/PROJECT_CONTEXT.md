@@ -80,7 +80,7 @@ jig -> set the outer loop by hand -> fill in the registration tray.
 The tool processes whatever line art the user supplies. The repository itself contains only
 original test art (a lighthouse, a comet-bird, a snail, a sailboat, a teapot, a leaf creature).
 Patterns made from third-party artwork are the user's own business and are git-ignored by
-default (`patterns/*`). AI assistants working on this project have declined to draw or trace
+default (`projects/*`). AI assistants working on this project have declined to draw or trace
 franchise characters themselves and have developed against original art with the same failure
 modes; keep doing that for anything committed here.
 

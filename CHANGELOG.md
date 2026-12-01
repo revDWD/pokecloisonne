@@ -17,6 +17,30 @@ Revisions are tied to physical validation rounds (see `docs/VALIDATION_LOG.md`).
 - Optional local `rembg` (small u2netp model) is auto-detected, never required; nothing is sent anywhere.
 - Original test art with ground truth in `tests/art/make_artwork.py`; scoring in `tests/test_interpret.py`.
 
+## Rev 3 in progress — M1: project packages, stable ids, design graph
+
+Software-checked only; not run on Windows or the bench. Geometry is unchanged: for the demo and two
+traces `pattern_data.scad`, `laser_blank.svg` and every wire are byte-identical to Rev 2.1.
+
+- **Project packages.** `--project NAME` (and `--projects-root DIR`) on trace, from-svg, demo, make,
+  review and build writes `projects/NAME/` with `source/ svg/ previews/ reports/ manufacturing/
+  stls/` and `project.json` (parameters, input, frames, summary, `edits` [reserved], `history`,
+  `files` with relative path / sha256 / bytes). Re-running updates the project in place.
+  `make ART NAME` (so `make_card.bat`) now makes a project unless `--out` is given; `--out DIR` keeps
+  the flat layout. `cmp.py projects` lists them. `build PROJECT_DIR` writes into its `stls/`.
+- **Stable ids.** Wires have persistent ids `w001`... (pattern.json, `<path id="w001">` in
+  master_pattern.svg); `from-svg` and re-traces carry them over by geometry. Frames are `f_outer`,
+  `f_middle`, `f_window`.
+- **Design graph.** `cloisonne/design.py`: cells, walls, junctions derived from the pattern, written as
+  `design.json`, with `walls_of`, `cells_of`, `neighbours`, `would_merge`. A view, not yet the source of truth.
+- **Changed in existing outputs (flat `--out` mode too):** wire numbers in previews, cut list, reports
+  and guide start at 1 (they started at 0) and SVG path ids are `w001` (were `wire0`); new file
+  `design.json`; new keys `wire_ids`, `next_wire_id`, `frame_ids` in pattern.json and `wire_id`, `no`
+  per wire in report.json; the cut list header and the guide's first paragraph say what the ids are;
+  fix texts in hotspots use the new numbers. The tracked demo moved from `patterns/demo` +
+  `stl/` to `projects/demo` (with `stls/`).
+- Tests: `tests/test_design.py`, `test_ids.py`, `test_project.py`.
+
 ## Direction — 2026-11-30
 
 - Goal restated as "artwork into a cloisonné design". Primary effort moves to artwork

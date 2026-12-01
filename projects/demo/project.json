@@ -1,0 +1,465 @@
+{
+ "build": {
+  "failed": [],
+  "ok": true,
+  "openscad": "openscad",
+  "version": "2021.01"
+ },
+ "created": "2026-12-01T00:35:44Z",
+ "edits": [],
+ "files": [
+  {
+   "bytes": 11576,
+   "description": "the inverted-transfer procedure for this pattern: loading order, wires to watch, hotspot warnings",
+   "path": "manufacturing/assembly_guide.md",
+   "role": "assembly-guide",
+   "sha256": "8b446482a6bd6ea1a568cf557f353fe9a52becfc052385e99a4bc388c9ba2ab2"
+  },
+  {
+   "bytes": 5765,
+   "description": "every wire: type, formed and cut length, ends, loading order",
+   "path": "manufacturing/cut_list.txt",
+   "role": "cut-list-text",
+   "sha256": "07da72fbd4323f06b1a472c5a7e88fa3aa0a6ff214f2486f4fde98df27d8e171"
+  },
+  {
+   "bytes": 3043,
+   "description": "wire / frame / pin data read by the OpenSCAD fixtures",
+   "path": "manufacturing/pattern_data.scad",
+   "role": "cad-interface",
+   "sha256": "2b672e9f85107bae1067a4d1e9f120c48ea6cf2163d4f1c4e8f7013f33066c2d"
+  },
+  {
+   "bytes": 287327,
+   "description": "wires coloured by fabrication difficulty, with IDs and a ranked legend",
+   "path": "previews/difficulty.png",
+   "role": "difficulty-map",
+   "sha256": "2d89c2629dc8eb220a22051a4965bad445b975fe4cb36933d7343ec033a30251"
+  },
+  {
+   "bytes": 804939,
+   "description": "difficulty heat map of the art window with the hotspots numbered as in the report",
+   "path": "previews/heatmap.png",
+   "role": "heatmap",
+   "sha256": "36b064706808b99b68089a8e53e6c6515d3c28a7cb59de341bb60e723774ef06"
+  },
+  {
+   "bytes": 293581,
+   "description": "picture of the pattern with wire IDs, kinks, pins and dropped geometry",
+   "path": "previews/preview.png",
+   "role": "preview",
+   "sha256": "1a3c7bbad1e4318b72e3e275e8440dc88e732c1223e4cb9ae7665ffd9ccca01f"
+  },
+  {
+   "bytes": 45313,
+   "description": "cells, walls and junctions derived from the pattern (design.Design.to_dict()); not yet the source of truth",
+   "path": "reports/design.json",
+   "role": "design-graph",
+   "sha256": "4ddd0f39d09bc32e4bd7424a67a678c5e129c01bbbacf43b4a95e523d0aa830a"
+  },
+  {
+   "bytes": 20698,
+   "description": "manufacturability analysis: scores with reasons and formulas, hotspots with fixes, every wire ranked by difficulty; shows heatmap.png and difficulty.png",
+   "path": "reports/manufacturing_report.md",
+   "role": "manufacturing-report",
+   "sha256": "8cd3aa318c20a8f77b80bdfde6fdb172451c09e9e94fc8cbd97c6466645361fa"
+  },
+  {
+   "bytes": 38596,
+   "description": "the pattern as data (Pattern.to_dict()); Pattern.from_dict() reloads it",
+   "path": "reports/pattern.json",
+   "role": "pattern-data",
+   "sha256": "bbf2a78cba066b1b021a6f757faf2fcfc97fc72c6b061dd9a75357c95f427983"
+  },
+  {
+   "bytes": 65185,
+   "description": "the review as data (Review.to_dict()); key \"manufacturability\" holds scores, per-wire metrics, hotspots",
+   "path": "reports/report.json",
+   "role": "report-data",
+   "sha256": "a6301b6d8fb2cad6a39243bd8fc6679e2a2123bda3eb1e3748d7cda8be7eb6b2"
+  },
+  {
+   "bytes": 12078,
+   "description": "manufacturability summary (scores, hardest wires, hotspots, verdict), then every measurement",
+   "path": "reports/report.txt",
+   "role": "report-text",
+   "sha256": "09457dd23ffeeaa4af44999cf4d6af57ca7891533a5ad29158e29658b52f909d"
+  },
+  {
+   "bytes": 89135,
+   "path": "source/demo_outline.png",
+   "role": "source",
+   "sha256": "bc2b4daf74b5af962fcdca2abbb08282e71cf403b87e4b6f06e1a16110fdf27b"
+  },
+  {
+   "bytes": 79666,
+   "description": "fallback: 63.5 x 88.9 x 3 carrier plate (foam + low-tack tape on its face)",
+   "part": "carrier",
+   "path": "stls/carrier.stl",
+   "role": "stl",
+   "sha256": "65c0fe2013047a95db02d93e7fa6ded38176a4c4c6446613f2fa74caded54e5d"
+  },
+  {
+   "bytes": 274632,
+   "description": "blocks the frame loops are wrapped round",
+   "part": "frame_mandrels",
+   "path": "stls/demo_frame_mandrels.stl",
+   "role": "stl",
+   "sha256": "b0b7bc310c382bdef0ea862bf7286b8c75c273c658464513f297c1c3ceaf6b4c"
+  },
+  {
+   "bytes": 653295,
+   "description": "bending board, holes for steel pins",
+   "part": "pin_jig",
+   "path": "stls/demo_pin_jig.stl",
+   "role": "stl",
+   "sha256": "50fff51206064e1cd3b473ebf26b7135c4b98817e37386427439dd083c22f57a"
+  },
+  {
+   "bytes": 960759,
+   "description": "bending board, printed pins",
+   "part": "pin_jig_printed_pins",
+   "path": "stls/demo_pin_jig_printed_pins.stl",
+   "role": "stl",
+   "sha256": "5ca2962cfe4c4ff8d4d098870be8b100d15fd2ad0fa940858d071da4e4c481d0"
+  },
+  {
+   "bytes": 594578,
+   "description": "marks the pattern on the blank",
+   "part": "transfer_stamp",
+   "path": "stls/demo_transfer_stamp.stl",
+   "role": "stl",
+   "sha256": "7a2e60260a1f7abb637c4e69b8fe0395c8e6baa7194fd5f9f677bff9d321f085"
+  },
+  {
+   "bytes": 1257101,
+   "description": "groove fixture: forms, holds and transfers the wires",
+   "part": "wire_set_jig",
+   "path": "stls/demo_wire_set_jig.stl",
+   "role": "stl",
+   "sha256": "9e2729a9cc3610d60905f6064eb0b8e6c87d1258a87bd44c13f2eb8d27f43449"
+  },
+  {
+   "bytes": 1265961,
+   "description": "two-press build, second press: art grooves + clearance channels for frames already glued on",
+   "part": "wire_set_jig_clear",
+   "path": "stls/demo_wire_set_jig_clear.stl",
+   "role": "stl",
+   "sha256": "fb6b73242fd0c5b142b95855be4612202d1d333fe487a5d92746e16912fa3ace"
+  },
+  {
+   "bytes": 1345680,
+   "description": "fallback: FRONT-VIEW groove jig for the tape carrier",
+   "part": "wire_set_jig_front",
+   "path": "stls/demo_wire_set_jig_front.stl",
+   "role": "stl",
+   "sha256": "6d036120a03b5c470cd127fa92c1489d029b8dde3c761327dd31eb46c5b74232"
+  },
+  {
+   "bytes": 598130,
+   "description": "notched spreader: meters a 0.17 mm glue film (other edge 0.11 mm)",
+   "part": "glue_spreader",
+   "path": "stls/glue_spreader.stl",
+   "role": "stl",
+   "sha256": "d7f70395b57fde969c9f5604d62608c13786490e7cabdb7867b6804f1584fd9c"
+  },
+  {
+   "bytes": 83595,
+   "description": "61.5 x 86.9 x 10 block (foam face) pressed on the blank's back; the stack is banded to it and turned over",
+   "part": "press_block",
+   "path": "stls/press_block.stl",
+   "role": "stl",
+   "sha256": "b53b3044b9180458b6814ce17a39a732f7d7ee4c499bce3feb3d0440059ff179"
+  },
+  {
+   "bytes": 349014,
+   "description": "datum-corner tray for fill / cure",
+   "part": "registration_tray",
+   "path": "stls/registration_tray.stl",
+   "role": "stl",
+   "sha256": "a16269ff452ac75fc2e6c60f9c78e7733b803e53d65dc1f8d9c60593ee1656e8"
+  },
+  {
+   "bytes": 489330,
+   "description": "fallback: tray with a tall datum fence for lowering the carrier",
+   "part": "registration_tray_tall",
+   "path": "stls/registration_tray_tall.stl",
+   "role": "stl",
+   "sha256": "fd9dbc9de202a707a25a813ae301a4dc68aa50388f8c26d83a4e2ef057e6c4a4"
+  },
+  {
+   "bytes": 383491,
+   "description": "slot-clearance test print",
+   "part": "tolerance_coupon",
+   "path": "stls/tolerance_coupon.stl",
+   "role": "stl",
+   "sha256": "a31a8de84bb7d05b49ea082f150cbc188baa123f72646eb8c5ed44f70c900234"
+  },
+  {
+   "bytes": 751889,
+   "description": "glue-transfer experiment: flat-floor field A, relieved-floor field B, mini mandrel (print two)",
+   "part": "transfer_coupon",
+   "path": "stls/transfer_coupon.stl",
+   "role": "stl",
+   "sha256": "578496752f819dba10be798337a2f74f761b9f649bf0a4a3b4f19b7614db04ff"
+  },
+  {
+   "bytes": 4264,
+   "description": "the Master Pattern, editable in Inkscape (layers \"frame\" and \"art\"); feed back with from-svg",
+   "path": "svg/master_pattern.svg",
+   "role": "pattern-editable",
+   "sha256": "8b4aeead0d2be022e9eacc81db75e45083a9efd906846fa33828b8d0bd6caa65"
+  },
+  {
+   "bytes": 15051,
+   "description": "US-Letter 1:1 sheet: front view, mirrored view, 50 mm calibration bar",
+   "path": "svg/template_print.svg",
+   "role": "print-template",
+   "sha256": "bf04d32bf71c77491c67b65f1781245b997fcd10f6dea9af42b64db946073206"
+  }
+ ],
+ "frames": [
+  {
+   "id": "f_outer",
+   "rect": [
+    0.14,
+    0.14,
+    63.22,
+    88.62,
+    3.035
+   ],
+   "role": "outer",
+   "rule": "perimeter"
+  },
+  {
+   "id": "f_middle",
+   "rect": [
+    3.861,
+    3.861,
+    55.778,
+    81.178,
+    0.0
+   ],
+   "role": "middle",
+   "rule": "inset"
+  },
+  {
+   "id": "f_window",
+   "rect": [
+    8.25,
+    44.9,
+    47.0,
+    36.0,
+    0.0
+   ],
+   "role": "window",
+   "rule": "rect"
+  }
+ ],
+ "generator": "cloisonne 2.0.0",
+ "history": [
+  {
+   "at": "2026-12-01T00:35:44Z",
+   "command": "demo",
+   "input": "source/demo_outline.png",
+   "n": 1,
+   "tool": "cloisonne 2.0.0",
+   "verdict": "GO WITH CARE",
+   "wires": 24
+  },
+  {
+   "at": "2026-12-01T00:36:13Z",
+   "build_ok": true,
+   "built": [
+    "registration_tray",
+    "tolerance_coupon",
+    "wire_set_jig",
+    "frame_mandrels",
+    "transfer_stamp",
+    "pin_jig",
+    "pin_jig_printed_pins",
+    "press_block",
+    "glue_spreader",
+    "transfer_coupon",
+    "wire_set_jig_front",
+    "wire_set_jig_clear",
+    "registration_tray_tall",
+    "carrier"
+   ],
+   "command": "build",
+   "n": 2,
+   "tool": "cloisonne 2.0.0"
+  }
+ ],
+ "input": {
+  "file": "source/demo_outline.png",
+  "kind": "demo"
+ },
+ "kind": "cloisonne-project",
+ "name": "demo",
+ "options": {
+  "laser": false
+ },
+ "parameters": {
+  "art_box": [
+   162.0,
+   157.0,
+   1038.0,
+   826.0
+  ],
+  "auto_clutter": true,
+  "auto_features": false,
+  "border_dup": 1.5,
+  "card": {
+   "corner_r": 3.175,
+   "frame_defs": [
+    {
+     "card": [
+      63.5,
+      88.9,
+      3.175
+     ],
+     "inset": 0.0,
+     "rect": [
+      0.14,
+      0.14,
+      63.22,
+      88.62,
+      3.035
+     ],
+     "role": "outer",
+     "rule": "perimeter",
+     "wire_t": 0.28
+    },
+    {
+     "inset": 3.861,
+     "radius": 0.0,
+     "rect": [
+      3.861,
+      3.861,
+      55.778,
+      81.178,
+      0.0
+     ],
+     "role": "middle",
+     "rule": "inset"
+    },
+    {
+     "centred_x": true,
+     "rect": [
+      8.25,
+      44.9,
+      47.0,
+      36.0,
+      0.0
+     ],
+     "role": "window",
+     "rule": "rect",
+     "top_below_card_top": 8.0
+    }
+   ],
+   "frames": [
+    [
+     0.14,
+     0.14,
+     63.22,
+     88.62,
+     3.035
+    ],
+    [
+     3.861,
+     3.861,
+     55.778,
+     81.178,
+     0.0
+    ],
+    [
+     8.25,
+     44.9,
+     47.0,
+     36.0,
+     0.0
+    ]
+   ],
+   "height": 88.9,
+   "middle_inset": 3.861,
+   "middle_radius": 0.0,
+   "outer_inset": 0.0,
+   "width": 63.5,
+   "window": [
+    8.25,
+    44.9,
+    47.0,
+    36.0
+   ]
+  },
+  "despeckle": 20,
+  "detail_level": 3,
+  "frame_snap": 1.578026905829598,
+  "ignore_regions": [],
+  "keep_regions": [],
+  "keep_strength": 2,
+  "kink_angle": 60.0,
+  "margin": 0.8,
+  "max_pins": 60,
+  "max_points": 1200,
+  "min_cell": 3.0,
+  "min_cell_keep": 1.2,
+  "min_gap": 1.1,
+  "min_len": 3.0,
+  "min_radius": 0.8,
+  "name": "demo",
+  "notch_depth": 0.8,
+  "parallel_frac": 0.6,
+  "pin_angle": 35.0,
+  "pin_d": 2.0,
+  "pin_offset_cap": 2.0,
+  "pin_spacing": 2.6,
+  "priority_mask": null,
+  "resolve_gaps": true,
+  "smooth": false,
+  "snap": 0.6,
+  "straight_dev": 0.3,
+  "threshold": null,
+  "through_angle": 35.0,
+  "tip_width": 1.0,
+  "tol": 0.15,
+  "wire": {
+   "butt_gap": 0.25,
+   "min_land": 0.45,
+   "slot_w": 0.53,
+   "thickness": 0.28
+  }
+ },
+ "schema": 1,
+ "summary": {
+  "art_cells": 16,
+  "art_wire_mm": 272.0,
+  "assembly_band": "C",
+  "assembly_difficulty": 39.5,
+  "bench_minutes": [
+   65,
+   125
+  ],
+  "bench_minutes_calibrated": false,
+  "complexity_band": "C",
+  "complexity_score": 41.2,
+  "crossings": 0,
+  "difficulty": "moderate",
+  "dropped": 30,
+  "fidelity_band": "A",
+  "fidelity_score": 85.5,
+  "hotspots": 14,
+  "kept_pct": 82.0,
+  "kinks": 12,
+  "manufacturing_band": "B",
+  "manufacturing_score": 77.7,
+  "pins": 15,
+  "thin_lands": 0,
+  "verdict": "GO WITH CARE",
+  "verdict_reason": "transfer risk 45/100: expect to set about 11 of 24 wires by hand after the first press",
+  "warnings": 0,
+  "wires": 24
+ },
+ "updated": "2026-12-01T00:36:13Z"
+}

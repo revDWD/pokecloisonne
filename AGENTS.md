@@ -35,7 +35,7 @@ matter, and how to work without breaking what has been proven on the bench.
 | Frame geometry and the measurement sheet | [docs/reviews/frame_review.md](docs/reviews/frame_review.md) |
 | Known failure modes found by independent review | [docs/reviews/qa_review_rev1.md](docs/reviews/qa_review_rev1.md), [docs/reviews/qa_review_rev2.md](docs/reviews/qa_review_rev2.md) |
 | Sourced numbers for wire, glue, FDM limits | [docs/research/wire_glue_printer_research.md](docs/research/wire_glue_printer_research.md) |
-| A complete example of every output file | [patterns/demo/](patterns/demo/) |
+| A complete example of every output file | [projects/demo/](projects/demo/) (project.json lists them; STLs in `stls/`) |
 
 Code:
 
@@ -45,6 +45,7 @@ Code:
 | Image -> raw geometry | [cloisonne/analysis.py](cloisonne/analysis.py) |
 | Raw -> Master Pattern | [cloisonne/pattern.py](cloisonne/pattern.py), [simplify.py](cloisonne/simplify.py), [priority.py](cloisonne/priority.py), [geom.py](cloisonne/geom.py) |
 | Data contracts, frame derivation | [cloisonne/model.py](cloisonne/model.py) |
+| Stable ids, design graph, project packages (M1) | [cloisonne/ids.py](cloisonne/ids.py), [design.py](cloisonne/design.py), [project.py](cloisonne/project.py) |
 | Review and scoring | [cloisonne/review.py](cloisonne/review.py), [scoring.py](cloisonne/scoring.py), [heatmap.py](cloisonne/heatmap.py), [mfgreport.py](cloisonne/mfgreport.py), [guide.py](cloisonne/guide.py) |
 | Outputs | [cloisonne/render.py](cloisonne/render.py), [package.py](cloisonne/package.py) |
 | OpenSCAD driver | [cloisonne/cad.py](cloisonne/cad.py), part list in [cad/parts.json](cad/parts.json) |
@@ -66,8 +67,10 @@ External references:
 pip install -r tools/requirements.txt        # numpy, opencv-python, scikit-image, shapely, svgpathtools, matplotlib
 python tools/cmp.py doctor                    # checks Python, packages, OpenSCAD
 python tools/cmp.py demo --out /tmp/demo      # traces the original demo art, runs 16 checks
-python tools/cmp.py build patterns/demo       # exports STLs with OpenSCAD
+python tools/cmp.py demo --project demo       # writes projects/demo/ (the tracked demo project)
+python tools/cmp.py build --project demo      # exports STLs into projects/demo/stls with OpenSCAD
 python tests/test_frames.py && python tests/test_priority.py && python tests/test_review.py && python tests/test_cad.py
+python tests/test_design.py && python tests/test_ids.py && python tests/test_project.py
 ```
 
 OpenSCAD must be installed for `build` (Linux: `apt-get install openscad`; PNG previews need
@@ -90,8 +93,8 @@ OpenSCAD must be installed for `build` (Linux: `apt-get install openscad`; PNG p
    between grooves needs about 0.45 mm; a cell under about 3 mm² cannot be filled; a straight
    wire does not stand unaided; a wire under 5 mm is tweezers-only.
 5. **Original test art only in the repository.** No franchise characters or third-party card
-   art in `tests/`, `patterns/demo/`, docs or previews. User patterns are git-ignored
-   (`patterns/*`). Develop against original drawings that reproduce the failure mode.
+   art in `tests/`, `projects/demo/`, docs or previews. User projects are git-ignored
+   (`projects/*`, and the old `patterns/*`). Develop against original drawings that reproduce the failure mode.
 6. **`pattern_data.scad` is an interface.** Format and frame order `[outer, middle, window]`
    are fixed; `cad/*.scad` include it and `cad/pattern_data.scad` is only the GUI placeholder.
    New parts are added by an entry in `cad/parts.json`, not by editing build scripts.
@@ -127,7 +130,14 @@ OpenSCAD must be installed for `build` (Linux: `apt-get install openscad`; PNG p
 - Still open: the owner's validation round 2 (checklist in `docs/VALIDATION_LOG.md`). Expect a
   report covering mandrel sizes, inverted transfer yield, flame preservation, and whether the
   difficulty report matched reality.
-- Known debt and the next architectural step (stable IDs, then an edit-operation module):
+- **M1 (project packages, stable ids, design graph) is implemented on branch `m1-project-packages`,
+  software-checked only.** Outputs now go to `projects/NAME/` (`--project NAME`; `make` does it by
+  default; `--out DIR` still writes the flat folder). Wires have permanent ids (`w001`, shown as
+  wire 1; numbers start at 1 now, they started at 0), frames `f_outer` / `f_middle` / `f_window`.
+  `design.json` is a derived view of the pattern: the Pattern is still the source of truth.
+  Not done from M1 in `docs/DESIGN_DIRECTION.md`: the design graph as source of truth (needs the edit
+  operations of M3) and the filled-colour preview (dropped by the owner's "wires only" decision).
+- Known debt and the next architectural step (an edit-operation module on the design graph):
   `docs/ROADMAP.md`.
 - No licence chosen and no CI yet.
 

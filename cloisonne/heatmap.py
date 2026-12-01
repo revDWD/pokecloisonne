@@ -106,7 +106,7 @@ def _rank_rows(mfg):
     for i in mfg['ranking'][:MAX_ROWS]:
         w = mfg['wires'][i]
         rows.append((w, '%2d  wire%-3d %3.0f  %-9s %5.1f mm  %s'
-                     % (w['rank'], i, w['difficulty'], w['difficulty_band'], w['length'], scoring.factor_words(w, 2))))
+                     % (w['rank'], w['no'], w['difficulty'], w['difficulty_band'], w['length'], scoring.factor_words(w, 2))))
     return rows
 
 
@@ -229,7 +229,7 @@ def _difficulty_mpl(path, pattern, review, mfg):
     for i, w in enumerate(pattern.wires):
         lp = label_pos(w, 1.0)
         hard = wm[i]['difficulty'] >= 40
-        ax.text(lp[0], lp[1], str(i), fontsize=7.5 if hard else 6.5, fontweight='bold' if hard else 'normal', color=INK,
+        ax.text(lp[0], lp[1], str(pattern.wire_no(i)), fontsize=7.5 if hard else 6.5, fontweight='bold' if hard else 'normal', color=INK,
                 ha='center', va='center', zorder=6,
                 path_effects=[pe.Stroke(linewidth=2.2, foreground='white'), pe.Normal()])
     ax.set_title('wires by fabrication difficulty (number = wire ID; darker and thicker = harder)', fontsize=9)
@@ -385,7 +385,7 @@ def _difficulty_cv(path, pattern, review, mfg):
         c.line(pattern.wires[i], ramp_rgb(_wire_t(d)), t)
     for i, w in enumerate(pattern.wires):
         p = c.px([label_pos(w, 1.0)])[0]
-        c.halo_text((p[0] - 5 * len(str(i)), p[1] + 5), str(i), 0.45)
+        c.halo_text((p[0] - 5 * len(str(pattern.wire_no(i))), p[1] + 5), str(pattern.wire_no(i)), 0.45)
     c.border()
     c.text((c.left, 24), '%s - wires by fabrication difficulty (number = wire ID; darker, thicker = harder)'
            % pattern.params.name, 0.6, bold=True)

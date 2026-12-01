@@ -23,7 +23,7 @@ def _mfg(pattern, review):
 
 def _ids(ws, n=30):
     ws = list(ws)
-    s = ', '.join('wire%d' % w['id'] for w in ws[:n])
+    s = ', '.join('wire%d' % w['no'] for w in ws[:n])
     return s + (' and %d more' % (len(ws) - n) if len(ws) > n else '') if ws else 'none'
 
 
@@ -57,7 +57,7 @@ def _warn(o, hs, kinds, intro):
         o.append('   - and %d more, see manufacturing_report.md.' % (len(sel) - 5))
 
 
-def assembly_guide_md(pattern, review):
+def assembly_guide_md(pattern, review, links=None):
     """The per-pattern assembly guide as Markdown text."""
     mfg = _mfg(pattern, review)
     P = pattern.params
@@ -78,9 +78,11 @@ def assembly_guide_md(pattern, review):
              '%.0f to %.0f minutes plus 45 to 60 minutes of cure; the time is an uncalibrated estimate.'
              % (len(W), review.totals.get('art_len', 0.0), len(pattern.frames), v['decision'], v['reason'], t['low'], t['high']))
     o.append('')
-    o.append('Wire numbers are the IDs on `preview.png`, `difficulty.png`, `template_print.svg` and in `cut_list.txt`. '
-             'Hotspot numbers (H1, H2, ...) are the rings on `heatmap.png`. Positions are card millimetres from the '
-             'lower-left corner, front view; the wire-set jig is mirrored, so left and right swap when you look into it.')
+    n = lambda f: (links or {}).get(f, f)           # project layout: files live in other folders
+    o.append('Wire numbers are the IDs (w001 = wire1) on `%s`, `%s`, `%s` and in `%s`. '
+             'Hotspot numbers (H1, H2, ...) are the rings on `%s`. Positions are card millimetres from the '
+             'lower-left corner, front view; the wire-set jig is mirrored, so left and right swap when you look into it.'
+             % (n('preview.png'), n('difficulty.png'), n('template_print.svg'), n('cut_list.txt'), n('heatmap.png')))
     o.append('')
     o.append('This is the Rev 2 inverted-transfer process. It was derived by reasoning from the first build '
              '(about half of the wire transferred); it has not been bench-tested yet. Note what happens and adjust.')
@@ -96,10 +98,10 @@ def assembly_guide_md(pattern, review):
              % (scoring.TWEEZERS_MM, len(tweez), _ids(tweez)))
     o.append('- **May grip the groove (long or closed, sprung, %d):** %s. These are the ones the drop-out test in step 5 '
              'is for.' % (len(grip), _ids(grip)))
-    o.append('- **Hard to form (%d):** %s.' % (len(hard), ', '.join('wire%d (%s)' % (w['id'], scoring.factor_words(w, 2))
+    o.append('- **Hard to form (%d):** %s.' % (len(hard), ', '.join('wire%d (%s)' % (w['no'], scoring.factor_words(w, 2))
                                                                   for w in hard[:12]) or 'none'))
     o.append('- **Most likely not to transfer on the first press (%d):** %s.'
-             % (len(risky), ', '.join('wire%d (%s)' % (w['id'], scoring.TRANSFER_MODE_TEXT[w['transfer_mode']])
+             % (len(risky), ', '.join('wire%d (%s)' % (w['no'], scoring.TRANSFER_MODE_TEXT[w['transfer_mode']])
                                       for w in risky[:12]) or 'none')
              + (' and %d more.' % (len(risky) - 12) if len(risky) > 12 else ''))
     o += ['', '## Preparation, once per batch of blanks', '']
@@ -108,12 +110,12 @@ def assembly_guide_md(pattern, review):
     o.append('2. Check each blank on a flat surface with a strip of copy paper. If the paper slides under anywhere '
              'along the face, set that blank aside or use it with 2 kg.')
     o += ['', '## Forming the wire', '']
-    o.append('3. Wipe the wire through a cloth wet with isopropyl alcohol. Cut to `cut_list.txt` (cut slightly long '
+    o.append('3. Wipe the wire through a cloth wet with isopropyl alcohol. Cut to `%s` (cut slightly long '
              'and trim to the template). Form the hardest wires first while you are fresh: %s.'
-             % (', '.join('wire%d' % w['id'] for w in hard[:8]) or 'none of the wires on this pattern is hard'))
+             % (n('cut_list.txt'), ', '.join('wire%d' % w['no'] for w in hard[:8]) or 'none of the wires on this pattern is hard'))
     for w in hard[:6]:
         o.append('   - wire%d, %s, %.1f mm: %d bends, %d kinks, shortest leg %.1f mm%s.'
-                 % (w['id'], w['kind'], w['length'], w['bends'], w['kinks'], w['shortest_leg'],
+                 % (w['no'], w['kind'], w['length'], w['bends'], w['kinks'], w['shortest_leg'],
                     '. Legs under %.1f mm cannot be held in pliers: bend over a pin or the pin jig' % scoring.SHORT_LEG_MM
                     if w['short_legs'] else ''))
     _warn(o, hs, FORM_KINDS, 'forming')
@@ -137,10 +139,10 @@ def assembly_guide_md(pattern, review):
         for w in groups[dpt]:
             q = info[w['id']]
             ends = 'seam' if w['closed'] else ' to '.join(
-                'frame' if e[0] == 'frame' else 'free end' if e[0] == 'free' else 'wire%d' % e[1] for e in q['ends'])
+                'frame' if e[0] == 'frame' else 'free end' if e[0] == 'free' else 'wire%d' % pattern.wire_no(e[1]) for e in q['ends'])
             fl = _flags(w)
             o.append('     %2d. wire%d, %s, %.1f mm, %s, near (%.0f, %.0f)%s'
-                     % (w['order'], w['id'], w['kind'], w['length'], ends, w['at'][0], w['at'][1],
+                     % (w['order'], w['no'], w['kind'], w['length'], ends, w['at'][0], w['at'][1],
                         '  **[%s]**' % ', '.join(fl) if fl else ''))
     for q in outer:
         flush = max(abs(v) for v in q['edge_gap']) < 5e-3

@@ -457,7 +457,7 @@ def wire_metrics(pattern, review, samples=None):
         factors = [dict(factor=k, points=round(v, 1)) for k, v in sorted(pts.items(), key=lambda kv: -kv[1])
                    if v >= 0.5]
         m = dict(
-            id=i, kind=kind, closed=closed, length=length, cut=float(q['cut']), bends=nb,
+            id=i, wire_id=pattern.wire_id(i), no=pattern.wire_no(i), kind=kind, closed=closed, length=length, cut=float(q['cut']), bends=nb,
             total_turn_deg=total_turn, sharpest_radius=sharpest, legs=[float(v) for v in legs],
             shortest_leg=shortest, short_legs=n_short, kinks=kinks, stands=stands,
             butt_ends=int(q['n_butt']), free_ends=int(free_ends), joined_by=int(joined[i]),
@@ -502,8 +502,8 @@ def _single_link(xy, eps):
     return lab
 
 
-def _nb_name(j, nW):
-    return 'wire%d' % j if j < nW else 'frame%d' % (j - nW)
+def _nb_name(j, nW, wires_m):
+    return 'wire%d' % wires_m[j]['no'] if j < nW else 'frame%d' % (j - nW)
 
 
 def _run_hotspots(pattern, samples, wires_m, regions):
@@ -536,7 +536,7 @@ def _run_hotspots(pattern, samples, wires_m, regions):
             if overlap:
                 load += 2.0
             at = [float(r[k, 0]), float(r[k, 1])]
-            na, nb = _nb_name(a, nW), _nb_name(b, nW)
+            na, nb = _nb_name(a, nW, wires_m), _nb_name(b, nW, wires_m)
             n_thin = int(thin.sum() * scale)
             if overlap:
                 cause = 'grooves overlap: %s and %s are %.2f mm apart (centres) over %.1f mm' % (na, nb, land + P.slot_w, run_len)
@@ -551,19 +551,19 @@ def _run_hotspots(pattern, samples, wires_m, regions):
                 wl = float(wires_m[a]['length'])
                 if run_len > 0.5 * wl:
                     fix = ('delete wire%d if it is the art-box border or a card remnant (it hugs %s for %.0f %% of its length); '
-                           'otherwise move it at least %.2f mm from the frame' % (a, nb, 100 * run_len / wl, P.min_gap))
+                           'otherwise move it at least %.2f mm from the frame' % (wires_m[a]['no'], nb, 100 * run_len / wl, P.min_gap))
                 else:
                     fix = ('pull wire%d at least %.2f mm away from %s here, or end it on the frame instead of running '
-                           'beside it; a larger art window (--window) also gives the room' % (a, P.min_gap, nb))
+                           'beside it; a larger art window (--window) also gives the room' % (wires_m[a]['no'], P.min_gap, nb))
             else:
                 la, lb = wires_m[a]['length'], wires_m[b]['length']
                 short_id, long_id = (a, b) if la <= lb else (b, a)
                 if run_len > 0.5 * min(la, lb):
                     fix = ('merge these two wires: delete wire%d and let wire%d stand for both lines, or redraw them at '
-                           'least %.2f mm apart' % (short_id, long_id, P.min_gap))
+                           'least %.2f mm apart' % (wires_m[short_id]['no'], wires_m[long_id]['no'], P.min_gap))
                 else:
                     fix = ('open this pinch to at least %.2f mm between centres (move wire%d), or enlarge the art '
-                           'window so the detail scales up' % (P.min_gap, short_id))
+                           'window so the detail scales up' % (P.min_gap, wires_m[short_id]['no']))
             ws = [v for v in (a, b) if v < nW]
             if regions and _in_keep(at, regions):
                 fix += '; this is inside a keep region, so prefer enlarging over deleting'
@@ -628,7 +628,7 @@ def _spot_items(pattern, review, wires_m):
 
 
 def _spot_fix(kind, ws, wires_m, P, kept):
-    wtxt = ', '.join('wire%d' % v for v in ws[:4]) or 'the wires here'
+    wtxt = ', '.join('wire%d' % wires_m[v]['no'] for v in ws[:4]) or 'the wires here'
     first = ws[0] if ws else None
     if kind in ('kink', 'short leg'):
         base = ('round these corners: re-run with --smooth, or redraw %s with bends of radius >= %.1f mm and legs '
@@ -645,8 +645,8 @@ def _spot_fix(kind, ws, wires_m, P, kept):
         m = wires_m[first] if first is not None else None
         if m is not None and m['butt_ends']:
             return ('merge wire%d into the wire it butts (draw them as one bent wire), or drop it; if it is a signature '
-                    'detail, mark as keep and raise detail so it is longer than %.0f mm' % (first, TWEEZERS_MM))
-        return 'drop wire%d or redraw it longer than %.0f mm; tweezers-only pieces rarely transfer' % (first, TWEEZERS_MM)
+                    'detail, mark as keep and raise detail so it is longer than %.0f mm' % (wires_m[first]['no'], TWEEZERS_MM))
+        return 'drop wire%d or redraw it longer than %.0f mm; tweezers-only pieces rarely transfer' % (wires_m[first]['no'] if first is not None else 0, TWEEZERS_MM)
     if kind == 'leaner':
         return ('bow this straight wire (%s): give it at least %.1f mm of curve or a small dog-leg so it stands on edge'
                 % (wtxt, 2 * P.straight_dev))
@@ -765,7 +765,7 @@ def manufacturing_score(pattern, review, wires_m):
         dict(key='crossings', points=7 * sat(len(review.crossings), 0.5), text='%d wire crossing(s)' % len(review.crossings)),
         dict(key='tiny_cells', points=3 * sat(tiny, 3), text='%d art cell(s) below min-cell %.1f mm2' % (tiny, P.min_cell)),
         dict(key='formability', points=25 * forming / 100.0,
-             text='forming effort %.0f/100 (hardest: %s)' % (forming, ', '.join('wire%d %.0f' % (m['id'], m['difficulty'])
+             text='forming effort %.0f/100 (hardest: %s)' % (forming, ', '.join('wire%d %.0f' % (m['no'], m['difficulty'])
                                                                               for m in hardest) or 'none')),
         dict(key='transfer', points=30 * transfer / 100.0,
              text='transfer risk %.0f/100 (%d of %d wires at 50 or more)' % (transfer, len(risky), len(wires_m))),
@@ -980,7 +980,7 @@ def verdict(pattern, review, scores, wires_m, hotspots):
         care.append('%d thin land(s) under %.2f mm may not print cleanly' % (len(review.lands), P.min_land))
     vh = [w for w in wires_m if w['difficulty'] >= 60]
     if vh:
-        care.append('%d very hard wire(s): %s' % (len(vh), ', '.join('wire%d' % w['id'] for w in vh[:5])))
+        care.append('%d very hard wire(s): %s' % (len(vh), ', '.join('wire%d' % w['no'] for w in vh[:5])))
     if m['transfer'] >= 45:
         care.append('transfer risk %.0f/100: expect to set about %d of %d wires by hand after the first press'
                     % (m['transfer'], len(risky), len(wires_m)))
@@ -1096,6 +1096,6 @@ def score_rows(mfg):
             ('art wires', '%d' % len(mfg['wires']), len(mfg['wires']), 0),
             ('hotspots', '%d' % len(hs), len(hs), -1),
             ('worst hotspot severity', '%.0f' % (hs[0]['severity'] if hs else 0), hs[0]['severity'] if hs else 0.0, -1),
-            ('hardest wire', 'wire%d %.0f' % (top['id'], top['difficulty']) if top else 'n/a',
+            ('hardest wire', 'wire%d %.0f' % (top['no'], top['difficulty']) if top else 'n/a',
              top['difficulty'] if top else None, -1),
             ('verdict', mfg['verdict']['decision'], None, 0)]

@@ -182,7 +182,7 @@ def test_big_loop_is_hardest_wire_and_a_grip_hotspot():
     assert loop['closed'] and loop['length'] > 90 and loop['extent'] > 30
     assert loop['transfer_mode'] == 'grip' and loop['transfer_risk'] > 55, loop
     hs = [h for h in m['hotspots'] if h['kind'] == 'sprung loop']
-    assert hs and hs[0]['wires'] == [1] and 'split wire1' in hs[0]['fix'], m['hotspots']
+    assert hs and hs[0]['wires'] == [1] and 'split wire2' in hs[0]['fix'], m['hotspots']
     small = analyse(make('smallloop', clean_wires()[:1] + [ring(31.5, 66.0, 4.0, 3.0, 30)]))[1]
     assert small['wires'][1]['transfer_risk'] < loop['transfer_risk'] - 20
 
@@ -320,7 +320,7 @@ def test_report_json_and_artifacts(out_dir=None):
         g = (d / 'assembly_guide.md').read_text(encoding='utf-8')
         assert 'turn the whole stack over' in g and 'Drop-out test' in g
         for w in m['wires']:
-            assert 'wire%d,' % w['id'] in g                    # every wire is in the loading order
+            assert 'wire%d,' % w['no'] in g                    # every wire is in the loading order
         for f in ('heatmap.png', 'difficulty.png'):
             assert (d / f).stat().st_size > 5000
         heatmap.write_heatmap(d / 'heatmap_cv.png', p, rev, use_cv=True)          # the no-matplotlib fallback

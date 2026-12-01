@@ -153,7 +153,8 @@ def review_pattern(pattern, calibration=None):
     bends = kk = shorts = 0
     for q, w in zip(info, final):
         s, b, k, sh = wire_difficulty(w, P)
-        q.update(score=float(s), kinks=int(k), short_legs=int(sh), difficulty=difficulty_class(s))
+        q.update(score=float(s), kinks=int(k), short_legs=int(sh), difficulty=difficulty_class(s),
+                 wire_id=pattern.wire_id(q['id']), no=pattern.wire_no(q['id']))
         tally[q['difficulty']] += 1
         bends += b
         kk += k
@@ -261,7 +262,7 @@ def report_text(pattern, review, summary=True):
     o.append('  crossings resolved        : %d junction(s) where one wire runs through and the others end; '
              '%d self-touching wire(s) split; crossings remaining: %d%s'
              % (S['crossings_split'], S['self_splits'], len(rev.crossings),
-                '' if not rev.crossings else '  ** ' + '; '.join('wire%d x wire%d at (%.1f, %.1f)' % (c['a'], c['b'], c['at'][0], c['at'][1])
+                '' if not rev.crossings else '  ** ' + '; '.join('wire%d x wire%d at (%.1f, %.1f)' % (pat.wire_no(c['a']), pat.wire_no(c['b']), c['at'][0], c['at'][1])
                                                                  for c in rev.crossings[:6]) + ' **'))
     o.append('  kinks tighter than R%.2f   : %d  (vertex bend radius < min-radius, or a single turn > %d deg)'
              % (P.min_radius, len(rev.kinks), P.kink_angle))
@@ -289,7 +290,7 @@ def report_text(pattern, review, summary=True):
     o.append('  straight - will lean; add a slight bow or support with tweezers: %d wires, %.1f mm total'
              % (len(lean), sum(q['length'] for q in lean)))
     if lean:
-        o.append('      ' + ', '.join('wire%d (%.1f)' % (q['id'], q['length']) for q in lean))
+        o.append('      ' + ', '.join('wire%d (%.1f)' % (q['no'], q['length']) for q in lean))
     o.append('')
     d = pat.dropped
     o.append('DROPPED / CHANGED GEOMETRY (%d items; shown faint red in preview.png)' % len(d))
@@ -317,7 +318,7 @@ def report_text(pattern, review, summary=True):
     o.append('  hardest wires:')
     for q in sorted(rev.wires, key=lambda q: -q['score'])[:6]:
         o.append('    wire%-3d %-8s score %4.1f  len %5.1f mm  %2d bends  %2d kinks  %d short legs  %s  near (%.1f, %.1f)'
-                 % (q['id'], q['difficulty'], q['score'], q['length'], q['bends'], q['kinks'], q['short_legs'],
+                 % (q['no'], q['difficulty'], q['score'], q['length'], q['bends'], q['kinks'], q['short_legs'],
                     'closed' if q['closed'] else 'open', q['at'][0], q['at'][1]))
     o.append('')
     return '\n'.join(o)
@@ -330,12 +331,12 @@ def cut_list_text(pattern, review):
     frame_lens = review.totals['frame_lens']
     allow = P.wire_t / 2 + 0.1
     o = ['CUT LIST - "%s"   (wire %s mm thick; all lengths in mm)' % (P.name, fnum(P.wire_t)),
-         'IDs match the numbers on preview.png / template_print.svg, <path id="wireN"> in master_pattern.svg and the',
-         '0-based index in pattern_data.scad.',
+         'wireN is the id wNNN (stable: see pattern.json "wire_ids"); the numbers match preview.png / template_print.svg and',
+         '<path id="wNNN"> in master_pattern.svg.  pattern_data.scad lists the wires in pattern.json order (0-based).',
          'formed = centre-line length.  cut = formed - %.2f (= wire_t/2 + 0.1) for every end that butts a frame or wire.' % allow,
          'Closed loops: cut to the formed length, close the seam yourself. Cut slightly long and trim to the template.',
          '']
-    endtxt = lambda e: 'frame' if e[0] == 'frame' else ('free' if e[0] == 'free' else 'wire%d%s' % (e[1], '' if e[2] else ' (end to end)'))
+    endtxt = lambda e: 'frame' if e[0] == 'frame' else ('free' if e[0] == 'free' else 'wire%d%s' % (pattern.wire_no(e[1]), '' if e[2] else ' (end to end)'))
     hdr = '  load   ID      type          formed     cut   bends   start -> end                    near (x, y)'
     o.append('LOADING ORDER')
     loops = review.totals.get('frames') or frame_loop_table(pattern, frame_lens)
@@ -358,7 +359,7 @@ def cut_list_text(pattern, review):
             ends = 'seam' if q['closed'] else '%s -> %s' % (endtxt(q['ends'][0]), endtxt(q['ends'][1]))
             note = '   LEANS: bow slightly or hold with tweezers' if q['kind'] == 'straight' else ''
             o.append('  %4d   wire%-3d %-12s %7.1f %7.1f   %3d     %-30s  (%.1f, %.1f)%s'
-                     % (q['order'], q['id'], q['kind'], q['length'], q['cut'], q['bends'], ends, q['at'][0], q['at'][1], note))
+                     % (q['order'], q['no'], q['kind'], q['length'], q['cut'], q['bends'], ends, q['at'][0], q['at'][1], note))
     if last:
         o.append('')
         o.append('  last step: the outer (perimeter) loop. Its outer face lies on the blank edge: it has no groove wall')

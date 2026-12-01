@@ -10,8 +10,13 @@ stl/_build/
 cad/_cadtest/
 *.zip
 
-# Your own patterns stay local by default: they are derived from artwork you may not have the
-# right to publish. Only the original demo pattern is tracked. Remove these two lines for a
-# pattern made from art you own and want in the repository.
+# Your own projects stay local by default: they are derived from artwork you may not have the
+# right to publish. Only the original demo project is tracked. Remove these lines for a
+# project made from art you own and want in the repository.
+projects/*
+!projects/demo/
+# the old flat folders (before projects/): ignored as before, nothing is tracked there any more
 patterns/*
-!patterns/demo/
+
+# OpenSCAD wrapper scripts written by the build driver (they hold absolute paths)
+**/stls/_build/

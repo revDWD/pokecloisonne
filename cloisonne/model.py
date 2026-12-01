@@ -10,6 +10,7 @@ This module imports only the standard library at import time (numpy is imported 
 polylines are converted), so `cmp.py build` and `cmp.py doctor` work without the tracer's
 dependencies installed.
 """
+import re
 from dataclasses import dataclass, field, fields, replace
 from typing import Any, Dict, List, Optional, Tuple, Union
 
@@ -458,6 +459,29 @@ class RawGeometry:
     # rectangle the artwork was mapped into (x0, y0, x1, y1 mm) - the art box (raster) or None (SVG)
     regions: List[Dict[str, Any]] = field(default_factory=list)
     art_rect: Optional[Tuple[float, float, float, float]] = None
+    # >>> M1: [(wire id, Nx2 polyline)] read from <path id="w001"> of a master_pattern.svg (ids.read_svg_wire_ids)
+    id_refs: List[Any] = field(default_factory=list)
+    # <<< M1
+
+
+def wire_number(wire_id):
+    """'w016' -> 16: the short number people see.  Anything else falls back to 0."""
+    m = re.search(r'(\d+)$', str(wire_id))
+    return int(m.group(1)) if m else 0
+
+
+def frame_id_list(roles):
+    """Frame ids from their roles: 'f_outer', 'f_middle', 'f_window'; a repeated or unknown role gets
+    f_<role>_2 / f_<n> so ids stay unique."""
+    out = []
+    for n, r in enumerate(roles):
+        base = 'f_%s' % r if r in ('outer', 'middle', 'window') else 'f_%d' % (n + 1)
+        fid, k = base, 2
+        while fid in out:
+            fid = '%s_%d' % (base, k)
+            k += 1
+        out.append(fid)
+    return out
 
 
 @dataclass
@@ -465,7 +489,8 @@ class Pattern:
     """A Cloisonne Master Pattern: the cleaned wire geometry and how it was arrived at.
 
     wires       centre-line polylines (Nx2 arrays, mm, front view), closed loops repeat point 0.
-                Index = wire ID everywhere (preview numbers, cut list, <path id="wireN">).
+                List position is the working index; the persistent id is wire_ids[i] ("w001"), shown as wire1 / label 1
+                in the preview, cut list and reports, and written as <path id="w001"> in master_pattern.svg.
     wires_scad  the same wires with butted ends shortened by wire.butt_gap: what the jig cuts.
     frames      [[x, y, w, h, corner_r], ...] frame rectangles (made on mandrels, not traced).
     frame_defs  (property) one dict per frame: role 'outer' | 'middle' | 'window', rule
@@ -499,6 +524,33 @@ class Pattern:
     wire_region: List[int] = field(default_factory=list)
     regions: List[Dict[str, Any]] = field(default_factory=list)
     priority: Dict[str, Any] = field(default_factory=dict)
+    # >>> M1 stable identities.  wire_ids[i] is the persistent id of wires[i] ("w001", ...).  The list
+    # index is still what the geometry code uses; the id is what is shown to people, stored in
+    # pattern.json / design.json and written into master_pattern.svg (<path id="w001">).  next_wire_id
+    # is the number the next NEW wire gets; ids of removed wires are never reused.
+    wire_ids: List[str] = field(default_factory=list)
+    next_wire_id: int = 0
+    # <<< M1 stable identities
+
+    def __post_init__(self):
+        if len(self.wire_ids) != len(self.wires):          # built without ids: number them in order
+            self.wire_ids = ['w%03d' % (i + 1) for i in range(len(self.wires))]
+        top = max([wire_number(w) for w in self.wire_ids] + [0])
+        self.next_wire_id = max(int(self.next_wire_id or 0), top + 1)
+
+    def wire_id(self, i):
+        return self.wire_ids[i] if 0 <= i < len(self.wire_ids) else 'w%03d' % (i + 1)
+
+    def wire_no(self, i):
+        """The short number shown to people for wires[i] (preview, cut list, reports): derived from its id."""
+        return wire_number(self.wire_id(i))
+
+    def wire_label(self, i):
+        return 'wire%d' % self.wire_no(i)
+
+    @property
+    def frame_ids(self):
+        return frame_id_list(self.frame_roles)
 
     @property
     def card(self):
@@ -539,12 +591,14 @@ class Pattern:
             stats={k: (int(v) if isinstance(v, (bool, int)) else float(v)) for k, v in self.stats.items()},
             wire_class=list(self.wire_class), wire_region=[int(v) for v in self.wire_region],
             regions=[dict(kind=r['kind'], source=r.get('source', ''), pts=_pts(r['pts'])) for r in self.regions],
-            priority=_plain(self.priority))
+            priority=_plain(self.priority),
+            wire_ids=list(self.wire_ids), next_wire_id=int(self.next_wire_id), frame_ids=self.frame_ids)
 
     @classmethod
     def from_dict(cls, d):
         import numpy as np
         return cls(
+            wire_ids=list(d.get('wire_ids', [])), next_wire_id=int(d.get('next_wire_id', 0)),
             name=d['name'], source=d.get('source', ''), params=PatternParams.from_dict(d['params']),
             frames=[list(r) for r in d['frames']],
             wires=[_arr(w) for w in d['wires']],

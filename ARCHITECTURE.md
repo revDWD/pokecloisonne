@@ -60,6 +60,14 @@ modules that it does not list:
 | `guide.py` | per-pattern `assembly_guide.md` | package |
 | `calibration.json` | bench-time constants, tunable with `cmp.py review --save-calibration` | manufacturing analysis |
 
+### Modules added in Rev 3 / M1
+
+| module | role | imports beyond stdlib |
+|---|---|---|
+| `ids.py` | stable wire ids: `read_svg_wire_ids`, `carry_ids`, `finish_ids` (geometry match of a new wire to an earlier one: overlap of at least half of the shorter wire within 0.35 mm, longest overlap first; ids never reused). Called by `pipeline.generate_pattern` after `pattern.generate_pattern`, which knows nothing about ids | numpy, shapely, svgpathtools |
+| `design.py` | the design graph, derived from a Pattern: `build_design(pattern) -> Design` (cells `c001`, walls `x001`, junctions `j001`), `walls_of`, `cells_of`, `neighbours`, `would_merge`, `euler`, `to_dict` / `from_dict`. A view; the Pattern is still the source of truth | numpy, shapely |
+| `project.py` | project packages: `Layout` (flat or `projects/NAME/`), `record` (writes project.json after a command), `register_artifact` (the hook for extra files), `make_zip`, `list_projects` | none |
+
 `model.py` now also derives the three frames from the card and wire by intent
 (`derive_frames`: outer on the perimeter, middle by inset, window as a rectangle) and records
 each frame's role in `Pattern.frame_defs` / `pattern.json`.
@@ -71,10 +79,10 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the platform direction. In short:
 | Target service | Modules today |
 |---|---|
 | Pattern Analysis | `analysis`, `pattern`, `simplify`, `priority`, `geom` |
-| Pattern Editing | none yet (hand-edit the SVG, then `from-svg`); planned `edit.py` |
+| Pattern Editing | none yet (hand-edit the SVG, then `from-svg`; `design` is the structure `edit.py` will work on) |
 | Manufacturing Analysis | `review`, `scoring`, `heatmap`, `mfgreport`, `guide` |
 | CAD Generation | `cad` + `cad/*.scad` + `cad/parts.json` |
-| Package | `package`, `render` |
+| Package | `package`, `project`, `render` |
 
 Rules the layout follows:
 
@@ -98,6 +106,7 @@ view. SVG files are the one exception (Y down, origin top-left).
 | `PatternParams` | `name`, `card`, `wire`, and every threshold: `tol`, `min_len`, `min_cell`, `snap`, `frame_snap`, `min_gap`, `parallel_frac`, `through_angle`, `max_points`, `smooth`, `min_radius`, `kink_angle`, `pin_d`, `pin_angle`, `pin_spacing`, `max_pins`, `pin_offset_cap`, `straight_dev`; raster only: `art_box`, `margin`, `threshold`, `despeckle` | `to_dict` / `from_dict` |
 | `RawGeometry` | `polylines` (Nx2 arrays), `source`, `notes`, `warnings`, `dropped`, `frame_snap_hint`, `card_size` and `frames` (SVG route), `art_box`, `art_box_auto`, `mm_per_px`, `image` (crop + extent for the preview) | in memory only |
 | `Pattern` | `name`, `params` (effective), `frames`, `wires`, `wires_scad`, `pins`, `dropped` `[{kind, pts, why, at}]`, `snapped`, `notes`, `warnings`, `stats`, `source` | `to_dict` / `from_dict` -> `pattern.json` |
+| `Pattern` ids (M1) | `wire_ids[i]` = persistent id of `wires[i]` (`w001`...), `next_wire_id` (counter, never reused), `frame_ids` (derived from the roles: `f_outer`, `f_middle`, `f_window`). `wire_no(i)` / `wire_label(i)` give the number shown to people. Internal code still indexes wires by list position; review / scoring dicts carry `id` (position), `wire_id` and `no` | `to_dict` / `from_dict` |
 | `Review` | `cells`, `min_gap`, `min_gap_at`, `lands`, `close_len`, `open_ends`, `kinks`, `crossings`, `wires` (cut list + per-wire difficulty), `difficulty`, `totals` | `to_dict` -> `report.json` |
 
 `PatternParams` exposes flat read-only views (`P.wire_t`, `P.slot_w`, `P.window`, `P.frames`,
@@ -127,9 +136,31 @@ Fixed external interface, unchanged: `pattern_data.scad` (`pattern_name`, `pat_c
 }
 ```
 
+### `project.json` (schema 1, one per `projects/NAME/`, replaces manifest.json there)
+
+```
+{ "schema": 1, "kind": "cloisonne-project", "name": "...", "created": "ISO UTC", "updated": "ISO UTC",
+  "generator": "cloisonne 2.0.0",
+  "input": {"file": "source/art.png", "kind": "image" | "svg" | "demo"},
+  "parameters": PatternParams.to_dict(),          # effective; priority_mask relative or a file name
+  "frames": [{"id": "f_outer", "role": "outer", "rule": "perimeter", "rect": [x, y, w, h, r]}, ...],
+  "summary": {same keys as manifest "summary"},
+  "options": {"laser": false},
+  "edits": [],                                    # reserved for M3 edit operations
+  "history": [{"n", "at", "command", "tool", "input", "wires", "verdict", ("built", "build_ok", "note")}, ...],
+  "build": {"openscad": "openscad", "version", "ok", "failed": []},      # file name only, never a path
+  "files": [{"role", "path", "sha256", "bytes", "description", ("part"), ("registered": true)}, ...] }
+```
+
+All paths are relative to the project folder, with forward slashes; no absolute path is ever stored.
+`files` is rebuilt after every command by scanning the layout (roles as for manifest artifacts, STLs
+with their `part`), keeping files added with `project.register_artifact(root, src, subdir, role,
+description)`; `source/` files are always listed. Folder of each generated file: `project.SUBDIR`.
+Everything that writes a file asks a `project.Layout` (flat for `--out`, project for `--project`).
+
 Roles: `pattern-editable`, `print-template`, `laser`, `cad-interface`, `preview`,
-`report-text`, `cut-list-text`, `report-data`, `pattern-data`, `stl` (with `part`). An STL
-written outside the package folder (the default `stl/`) is listed by absolute path with
+`report-text`, `cut-list-text`, `report-data`, `pattern-data`, `design-graph`, `stl` (with `part`). An STL
+written outside the package folder (the default `stl/`; in a project `stls/` is inside) is listed by absolute path with
 `in_package: false`; `make_zip` puts it under `stl/` in the archive.
 
 ## 3. CAD build
@@ -150,7 +181,7 @@ For each part `cad.build` writes a wrapper into `<stl-dir>/_build/` and runs
 
 ```
 include <ABS/cad/pin_jig.scad>                       // fixture: includes config.scad and cad/pattern_data.scad itself
-include <ABS/patterns/NAME/pattern_data.scad>        // only for pattern_dependent parts
+include <ABS/projects/NAME/manufacturing/pattern_data.scad>   // only for pattern_dependent parts
 pin_mode = "printed";                                // defines
 echo(str("cmp-build pattern=", pattern_name));       // proof the pattern was read
 ```
@@ -207,7 +238,7 @@ The old STL is deleted first so a stale file cannot pass.
 
 ## 6. What multi-user hosting would need (not built)
 
-- **Isolation of work directories.** One directory per job, never the install's `patterns/`
+- **Isolation of work directories.** One directory per job, never the install's `projects/`
   and `stl/`. Wrapper names in `_build/` are `<pattern>_<part>.scad`, so two jobs with the same
   pattern name must not share a `stl_dir`.
 - **Untrusted input.** Limit upload size and pixel count before `load_image` (the skeleton
