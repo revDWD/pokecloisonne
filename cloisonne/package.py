@@ -50,6 +50,8 @@ ROLES = {
     'cut_list.txt': ('cut-list-text', 'text/plain', 'every wire: type, formed and cut length, ends, loading order'),
     'report.json': ('report-data', 'application/json',
                     'the review as data (Review.to_dict()); key "manufacturability" holds scores, per-wire metrics, hotspots'),
+    'design.json': ('design-graph', 'application/json',
+                    'cells, walls and junctions derived from the pattern (design.Design.to_dict()); not yet the source of truth'),
     'pattern.json': ('pattern-data', 'application/json', 'the pattern as data (Pattern.to_dict()); Pattern.from_dict() reloads it'),
 }
 
@@ -88,6 +90,8 @@ def write_review(out_dir, pattern, review, images=True):
     rep = report_text(pattern, review)
     (out / 'report.txt').write_text(rep, encoding='utf-8')
     write_json(out / 'report.json', review.to_dict())
+    from . import design
+    write_json(out / 'design.json', design.build_design(pattern).to_dict())
     (out / 'manufacturing_report.md').write_text(mfgreport.report_md(pattern, review), encoding='utf-8')
     (out / 'assembly_guide.md').write_text(guide.assembly_guide_md(pattern, review), encoding='utf-8')
     if images:
