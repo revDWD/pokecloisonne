@@ -258,7 +258,7 @@ def load_pattern_dir(path, prefer='auto', params=None):
         params = (replace(stored.params, tol=0.05) if stored is not None
                   else PatternParams(name=svg.parent.name or svg.stem, tol=0.05))
     raw = pipeline.load_svg(svg)
-    pat = pipeline.generate_pattern(raw, params)
+    pat = pipeline.generate_pattern(raw, params, reference=stored)
     if stored is not None:
         carry_reference(pat, stored)
     return pat, 'svg'

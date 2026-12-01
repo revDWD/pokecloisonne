@@ -24,7 +24,7 @@ def _mfg(pattern, review):
 def _wire_line(w):
     land = 'land %.2f' % w['min_land'] if w['min_land'] is not None else 'land >%.0f' % scoring.CLEAR_REACH
     return ('wire%-3d %3.0f %-9s %-11s %5.1f mm  %2d bends  %d kinks  shortest leg %4.1f  %s  transfer %2.0f  [%s]'
-            % (w['id'], w['difficulty'], w['difficulty_band'], w['kind'], w['length'], w['bends'], w['kinks'],
+            % (w['no'], w['difficulty'], w['difficulty_band'], w['kind'], w['length'], w['bends'], w['kinks'],
                w['shortest_leg'], land, w['transfer_risk'], scoring.factor_words(w)))
 
 
@@ -52,7 +52,7 @@ def summary_lines(pattern, review, width=118):
     o.append('  HARDEST WIRES (fabrication difficulty 0-100; all %d ranked in manufacturing_report.md)' % len(mfg['wires']))
     for i in mfg['ranking'][:5]:
         w = mfg['wires'][i]
-        o.append('    wire%-3d %3.0f %-9s %-11s %5.1f mm  %s' % (i, w['difficulty'], w['difficulty_band'], w['kind'],
+        o.append('    wire%-3d %3.0f %-9s %-11s %5.1f mm  %s' % (w['no'], w['difficulty'], w['difficulty_band'], w['kind'],
                                                                w['length'], scoring.factor_words(w)))
     if not mfg['ranking']:
         o.append('    none')
@@ -136,7 +136,7 @@ def report_md(pattern, review):
     if mfg['hotspots']:
         o += _md_table(('#', 'severity', 'what and where', 'x, y (card mm)', 'wires', 'cause', 'suggested fix'),
                        [('H%d' % h['id'], '%.0f %s' % (h['severity'], h['level']), h['name'],
-                         '%.1f, %.1f' % (h['at'][0], h['at'][1]), ', '.join(str(x) for x in h['wires']) or '-', h['cause'],
+                         '%.1f, %.1f' % (h['at'][0], h['at'][1]), ', '.join(str(mfg['wires'][x]['no']) for x in h['wires']) or '-', h['cause'],
                          h['fix']) for h in mfg['hotspots']])
     else:
         o.append('None above severity %.0f.' % scoring.MIN_SEVERITY)
@@ -144,7 +144,7 @@ def report_md(pattern, review):
     rows = []
     for i in mfg['ranking']:
         w = mfg['wires'][i]
-        rows.append((w['rank'], 'wire%d' % i, '%.0f' % w['difficulty'], w['difficulty_band'], scoring.factor_words(w),
+        rows.append((w['rank'], 'wire%d' % w['no'], '%.0f' % w['difficulty'], w['difficulty_band'], scoring.factor_words(w),
                      w['kind'], '%.1f' % w['length'], '%.1f' % w['cut'], w['bends'], '%.0f' % w['total_turn_deg'],
                      '-' if w['sharpest_radius'] is None else '%.2f' % w['sharpest_radius'], '%.1f' % w['shortest_leg'],
                      w['kinks'], w['stands'], '%d / %d' % (w['butt_ends'], w['joined_by']),

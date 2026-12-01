@@ -68,7 +68,7 @@ def master_svg(pattern):
     o.append('  <g id="frame" inkscape:groupmode="layer" inkscape:label="frame" %s>\n' % (st % '#806000'))
     o += ['    %s\n' % t for t in _frame_rects_svg(pat, H, roles=True)]
     o.append('  </g>\n  <g id="art" inkscape:groupmode="layer" inkscape:label="art" %s>\n' % (st % '#000000'))
-    o += ['    <path id="wire%d" d="%s"/>\n' % (i, svg_path_d(w, H)) for i, w in enumerate(pat.wires)]
+    o += ['    <path id="%s" d="%s"/>\n' % (pat.wire_id(i), svg_path_d(w, H)) for i, w in enumerate(pat.wires)]
     o.append('  </g>\n')
     # the blank's outline, drawn last and dashed: the outer wire's outer face lies on it (Rev 2.1), so a
     # line underneath would be hidden.  Not read back by from-svg.
@@ -155,7 +155,7 @@ def template_svg(pattern):
             lp = label_pos(w, 0.9)
             lx = (W - lp[0]) if mir else lp[0]
             o.append('  <text x="%s" y="%s" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" '
-                     'fill="#0044cc">%d</text>\n' % (fnum(ox + lx), fnum(oy + H - lp[1] + 0.5), i))
+                     'fill="#0044cc">%d</text>\n' % (fnum(ox + lx), fnum(oy + H - lp[1] + 0.5), pat.wire_no(i)))
         words = labels[n].split(' - ')
         o.append(txt % (fnum(ox + W / 2), fnum(oy + H + 6), '3', 'middle', words[0]))
         o.append(txt % (fnum(ox + W / 2), fnum(oy + H + 10.5), '2.4', 'middle', words[1]))
@@ -241,7 +241,7 @@ def write_preview(path, pattern, review, image=None):
     # <<< Rev 2 priority overlay
     for i, w in enumerate(W):
         lp = label_pos(w, 0.8)
-        ax.text(lp[0], lp[1], str(i), fontsize=5.5, color='#0044cc', ha='center', va='center', zorder=6)
+        ax.text(lp[0], lp[1], str(pat.wire_no(i)), fontsize=5.5, color='#0044cc', ha='center', va='center', zorder=6)
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([], [], color='#111111', lw=1.5, label='art wire'),
                        Line2D([], [], color='#8a6d1f', lw=1.5, label='frame wire'),
