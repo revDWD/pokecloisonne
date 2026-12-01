@@ -51,6 +51,16 @@ interpretation is the real problem. Recorded in `DESIGN_DIRECTION.md`.
 Windows note: both runs completed on the owner's machine, so pattern generation and review
 work there. Whether the STL build ran is not yet reported.
 
+## Rev 3 (2026-11-30, software only)
+
+Artwork route tested on six original synthetic illustrations (four bare, two whole-card).
+Not yet run on a real card scan. To check on the first real card:
+
+- [ ] Illustration panel found on a whole-card image
+- [ ] Subject separated from a painted background (try `--subject rembg` if not)
+- [ ] Texture dropped, eyes and signature features kept
+- [ ] Pattern acceptable without editing `auto_outline.png`? If not, what had to change
+
 ## How to add an entry
 
 Date, revision, what was printed (STL names), settings that differ from the README, what
