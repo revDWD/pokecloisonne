@@ -707,6 +707,11 @@
    "top_below_card_top": 8.0
   }
  ],
+ "frame_ids": [
+  "f_outer",
+  "f_middle",
+  "f_window"
+ ],
  "frames": [
   [
    0.14,
@@ -732,6 +737,7 @@
  ],
  "kind": "cloisonne-master-pattern",
  "name": "demo",
+ "next_wire_id": 25,
  "notes": [
   "trace: art box 876x669 px mapped at 0.0514 mm/px (19.4 px/mm); threshold 134; mean line width 0.25 mm; 0 specks < 20 px removed before tracing",
   "2 sharp tip(s) restored (the pen width had merged the two sides just before the point)",
@@ -2635,6 +2641,32 @@
   "structure",
   "structure",
   "structure"
+ ],
+ "wire_ids": [
+  "w001",
+  "w002",
+  "w003",
+  "w004",
+  "w005",
+  "w006",
+  "w007",
+  "w008",
+  "w009",
+  "w010",
+  "w011",
+  "w012",
+  "w013",
+  "w014",
+  "w015",
+  "w016",
+  "w017",
+  "w018",
+  "w019",
+  "w020",
+  "w021",
+  "w022",
+  "w023",
+  "w024"
  ],
  "wire_region": [
   -1,

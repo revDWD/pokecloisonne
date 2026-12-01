@@ -291,7 +291,7 @@
      "short leg": 2,
      "tweezers": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire8 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 1,
     "kind": "kink cluster",
     "level": "high",
@@ -324,7 +324,7 @@
      "short leg": 5,
      "tweezers": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire12 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire13 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 2,
     "kind": "short legs",
     "level": "high",
@@ -354,7 +354,7 @@
      "leaner": 1,
      "sprung": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire3 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 3,
     "kind": "kink cluster",
     "level": "high",
@@ -383,7 +383,7 @@
      "kink": 1,
      "short leg": 4
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire16 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 4,
     "kind": "short legs",
     "level": "high",
@@ -411,7 +411,7 @@
      "leaner": 1,
      "tweezers": 2
     },
-    "fix": "merge wire17 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
+    "fix": "merge wire18 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
     "id": 5,
     "kind": "tweezers-only wire",
     "level": "high",
@@ -441,7 +441,7 @@
      "kink": 1,
      "tiny cell": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire1 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 6,
     "kind": "kink cluster",
     "level": "moderate",
@@ -469,7 +469,7 @@
      "kink": 1,
      "short leg": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire3 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 7,
     "kind": "kink cluster",
     "level": "moderate",
@@ -497,7 +497,7 @@
      "kink": 1,
      "short leg": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire16 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 8,
     "kind": "kink cluster",
     "level": "moderate",
@@ -524,7 +524,7 @@
     "counts": {
      "tweezers": 1
     },
-    "fix": "merge wire13 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
+    "fix": "merge wire14 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
     "id": 9,
     "kind": "tweezers-only wire",
     "level": "moderate",
@@ -551,7 +551,7 @@
     "counts": {
      "tweezers": 1
     },
-    "fix": "drop wire5 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer",
+    "fix": "drop wire6 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer",
     "id": 10,
     "kind": "tweezers-only wire",
     "level": "moderate",
@@ -578,7 +578,7 @@
     "counts": {
      "tweezers": 1
     },
-    "fix": "merge wire0 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
+    "fix": "merge wire1 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm",
     "id": 11,
     "kind": "tweezers-only wire",
     "level": "moderate",
@@ -605,7 +605,7 @@
     "counts": {
      "tweezers": 1
     },
-    "fix": "drop wire8 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer",
+    "fix": "drop wire9 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer",
     "id": 12,
     "kind": "tweezers-only wire",
     "level": "moderate",
@@ -632,7 +632,7 @@
     "counts": {
      "kink": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire22 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire23 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 13,
     "kind": "kink cluster",
     "level": "moderate",
@@ -659,7 +659,7 @@
     "counts": {
      "kink": 1
     },
-    "fix": "round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
+    "fix": "round these corners: re-run with --smooth, or redraw wire8 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)",
     "id": 14,
     "kind": "kink cluster",
     "level": "moderate",
@@ -872,7 +872,7 @@
      },
      {
       "points": 8.4,
-      "text": "forming effort 34/100 (hardest: wire15 54, wire7 52, wire12 45)"
+      "text": "forming effort 34/100 (hardest: wire16 54, wire8 52, wire13 45)"
      },
      {
       "points": 0.2,
@@ -928,6 +928,7 @@
     ],
     "length": 4.835576490967756,
     "min_land": 0.7294319958910338,
+    "no": 1,
     "order": 8,
     "priority": "DETAIL",
     "rank": 12,
@@ -944,7 +945,8 @@
      "short": 0.7960470565591382
     },
     "transfer_mode": "lean",
-    "transfer_risk": 76.67447848723282
+    "transfer_risk": 76.67447848723282,
+    "wire_id": "w001"
    },
    {
     "at": [
@@ -999,6 +1001,7 @@
     ],
     "length": 13.742023902966086,
     "min_land": 0.8058227351084144,
+    "no": 2,
     "order": 14,
     "priority": "SILHOUETTE",
     "rank": 16,
@@ -1015,7 +1018,8 @@
      "short": 0.0
     },
     "transfer_mode": "seat",
-    "transfer_risk": 19.806700991340918
+    "transfer_risk": 19.806700991340918,
+    "wire_id": "w002"
    },
    {
     "at": [
@@ -1085,6 +1089,7 @@
     ],
     "length": 24.424192435532433,
     "min_land": 0.571748129701311,
+    "no": 3,
     "order": 1,
     "priority": "SILHOUETTE",
     "rank": 4,
@@ -1101,7 +1106,8 @@
      "short": 0.0
     },
     "transfer_mode": "grip",
-    "transfer_risk": 47.74691370944827
+    "transfer_risk": 47.74691370944827,
+    "wire_id": "w003"
    },
    {
     "at": [
@@ -1151,6 +1157,7 @@
     ],
     "length": 21.956075172242308,
     "min_land": 0.6141446446215522,
+    "no": 4,
     "order": 2,
     "priority": "SILHOUETTE",
     "rank": 17,
@@ -1167,7 +1174,8 @@
      "short": 0.0
     },
     "transfer_mode": "grip",
-    "transfer_risk": 28.350504916527207
+    "transfer_risk": 28.350504916527207,
+    "wire_id": "w004"
    },
    {
     "at": [
@@ -1205,6 +1213,7 @@
     ],
     "length": 3.2200155279128726,
     "min_land": null,
+    "no": 5,
     "order": 24,
     "priority": "DETAIL",
     "rank": 10,
@@ -1221,7 +1230,8 @@
      "short": 0.975553830231903
     },
     "transfer_mode": "lean",
-    "transfer_risk": 78.58384530291266
+    "transfer_risk": 78.58384530291266,
+    "wire_id": "w005"
    },
    {
     "at": [
@@ -1259,6 +1269,7 @@
     ],
     "length": 3.5987775702313067,
     "min_land": 0.7735382202766239,
+    "no": 6,
     "order": 9,
     "priority": "DETAIL",
     "rank": 8,
@@ -1275,7 +1286,8 @@
      "short": 0.9334691588631883
     },
     "transfer_mode": "lean",
-    "transfer_risk": 84.04372142103635
+    "transfer_risk": 84.04372142103635,
+    "wire_id": "w006"
    },
    {
     "at": [
@@ -1313,6 +1325,7 @@
     ],
     "length": 9.364496783063144,
     "min_land": 0.5278353667399083,
+    "no": 7,
     "order": 6,
     "priority": "DETAIL",
     "rank": 18,
@@ -1329,7 +1342,8 @@
      "short": 0.29283369077076177
     },
     "transfer_mode": "lean",
-    "transfer_risk": 67.5461542636441
+    "transfer_risk": 67.5461542636441,
+    "wire_id": "w007"
    },
    {
     "at": [
@@ -1398,6 +1412,7 @@
     ],
     "length": 12.727157548667314,
     "min_land": null,
+    "no": 8,
     "order": 4,
     "priority": "SILHOUETTE",
     "rank": 2,
@@ -1414,7 +1429,8 @@
      "short": 0.0
     },
     "transfer_mode": "seat",
-    "transfer_risk": 42.36443732534943
+    "transfer_risk": 42.36443732534943,
+    "wire_id": "w008"
    },
    {
     "at": [
@@ -1452,6 +1468,7 @@
     ],
     "length": 3.5486617195782397,
     "min_land": 0.6685324359398905,
+    "no": 9,
     "order": 11,
     "priority": "DETAIL",
     "rank": 6,
@@ -1468,7 +1485,8 @@
      "short": 0.9390375867135289
     },
     "transfer_mode": "lean",
-    "transfer_risk": 84.17224201613607
+    "transfer_risk": 84.17224201613607,
+    "wire_id": "w009"
    },
    {
     "at": [
@@ -1502,6 +1520,7 @@
     ],
     "length": 14.104915469624483,
     "min_land": 1.1635274581065291,
+    "no": 10,
     "order": 12,
     "priority": "SILHOUETTE",
     "rank": 22,
@@ -1518,7 +1537,8 @@
      "short": 0.0
     },
     "transfer_mode": "lean",
-    "transfer_risk": 41.31906542673178
+    "transfer_risk": 41.31906542673178,
+    "wire_id": "w010"
    },
    {
     "at": [
@@ -1552,6 +1572,7 @@
     ],
     "length": 14.100542580505188,
     "min_land": 1.1132566468874483,
+    "no": 11,
     "order": 13,
     "priority": "SILHOUETTE",
     "rank": 21,
@@ -1568,7 +1589,8 @@
      "short": 0.0
     },
     "transfer_mode": "lean",
-    "transfer_risk": 41.355034829989535
+    "transfer_risk": 41.355034829989535,
+    "wire_id": "w011"
    },
    {
     "at": [
@@ -1606,6 +1628,7 @@
     ],
     "length": 3.5486617195782464,
     "min_land": 0.610059485954392,
+    "no": 12,
     "order": 10,
     "priority": "DETAIL",
     "rank": 7,
@@ -1622,7 +1645,8 @@
      "short": 0.9390375867135281
     },
     "transfer_mode": "lean",
-    "transfer_risk": 84.17224201613604
+    "transfer_risk": 84.17224201613604,
+    "wire_id": "w012"
    },
    {
     "at": [
@@ -1681,6 +1705,7 @@
     ],
     "length": 6.740202579002058,
     "min_land": 1.4738463014912055,
+    "no": 13,
     "order": 7,
     "priority": "DETAIL",
     "rank": 3,
@@ -1697,7 +1722,8 @@
      "short": 0.584421935666438
     },
     "transfer_mode": "free",
-    "transfer_risk": 47.94983376020253
+    "transfer_risk": 47.94983376020253,
+    "wire_id": "w013"
    },
    {
     "at": [
@@ -1735,6 +1761,7 @@
     ],
     "length": 4.030049627485996,
     "min_land": 1.212543995889096,
+    "no": 14,
     "order": 21,
     "priority": "STRUCTURE",
     "rank": 13,
@@ -1751,7 +1778,8 @@
      "short": 0.8855500413904449
     },
     "transfer_mode": "lean",
-    "transfer_risk": 75.6102006497402
+    "transfer_risk": 75.6102006497402,
+    "wire_id": "w014"
    },
    {
     "at": [
@@ -1789,6 +1817,7 @@
     ],
     "length": 9.410034423305945,
     "min_land": 1.0558399297307328,
+    "no": 15,
     "order": 18,
     "priority": "SILHOUETTE",
     "rank": 19,
@@ -1805,7 +1834,8 @@
      "short": 0.28777395296600616
     },
     "transfer_mode": "lean",
-    "transfer_risk": 60.42241912065014
+    "transfer_risk": 60.42241912065014,
+    "wire_id": "w015"
    },
    {
     "at": [
@@ -1878,6 +1908,7 @@
     ],
     "length": 14.933484918339689,
     "min_land": 1.2202519387853255,
+    "no": 16,
     "order": 3,
     "priority": "STRUCTURE",
     "rank": 1,
@@ -1894,7 +1925,8 @@
      "short": 0.0
     },
     "transfer_mode": "grip",
-    "transfer_risk": 37.39818684713852
+    "transfer_risk": 37.39818684713852,
+    "wire_id": "w016"
    },
    {
     "at": [
@@ -1932,6 +1964,7 @@
     ],
     "length": 5.120000000000001,
     "min_land": 1.2092070453735342,
+    "no": 17,
     "order": 20,
     "priority": "STRUCTURE",
     "rank": 15,
@@ -1948,7 +1981,8 @@
      "short": 0.7644444444444444
     },
     "transfer_mode": "lean",
-    "transfer_risk": 71.45797777777778
+    "transfer_risk": 71.45797777777778,
+    "wire_id": "w017"
    },
    {
     "at": [
@@ -1986,6 +2020,7 @@
     ],
     "length": 3.729999999999997,
     "min_land": 1.199989750091831,
+    "no": 18,
     "order": 23,
     "priority": "SILHOUETTE",
     "rank": 11,
@@ -2002,7 +2037,8 @@
      "short": 0.9188888888888892
     },
     "transfer_mode": "lean",
-    "transfer_risk": 76.72284409722224
+    "transfer_risk": 76.72284409722224,
+    "wire_id": "w018"
    },
    {
     "at": [
@@ -2040,6 +2076,7 @@
     ],
     "length": 3.8500000000000014,
     "min_land": 1.22,
+    "no": 19,
     "order": 22,
     "priority": "DETAIL",
     "rank": 9,
@@ -2056,7 +2093,8 @@
      "short": 0.9055555555555554
     },
     "transfer_mode": "lean",
-    "transfer_risk": 79.83752039930555
+    "transfer_risk": 79.83752039930555,
+    "wire_id": "w019"
    },
    {
     "at": [
@@ -2098,6 +2136,7 @@
     ],
     "length": 46.558683503838836,
     "min_land": 0.5854837762978635,
+    "no": 20,
     "order": 5,
     "priority": "STRUCTURE",
     "rank": 20,
@@ -2114,7 +2153,8 @@
      "short": 0.0
     },
     "transfer_mode": "grip",
-    "transfer_risk": 17.544888210337326
+    "transfer_risk": 17.544888210337326,
+    "wire_id": "w020"
    },
    {
     "at": [
@@ -2148,6 +2188,7 @@
     ],
     "length": 12.680141955041355,
     "min_land": 0.5142676062504687,
+    "no": 21,
     "order": 15,
     "priority": "STRUCTURE",
     "rank": 23,
@@ -2164,7 +2205,8 @@
      "short": 0.0
     },
     "transfer_mode": "lean",
-    "transfer_risk": 41.25000000000001
+    "transfer_risk": 41.25000000000001,
+    "wire_id": "w021"
    },
    {
     "at": [
@@ -2202,6 +2244,7 @@
     ],
     "length": 9.617029896066143,
     "min_land": 0.8255691451841194,
+    "no": 22,
     "order": 17,
     "priority": "STRUCTURE",
     "rank": 24,
@@ -2218,7 +2261,8 @@
      "short": 0.2647744559926508
     },
     "transfer_mode": "short",
-    "transfer_risk": 5.982611855038911
+    "transfer_risk": 5.982611855038911,
+    "wire_id": "w022"
    },
    {
     "at": [
@@ -2284,6 +2328,7 @@
     ],
     "length": 10.123124212290563,
     "min_land": 1.0364650959566888,
+    "no": 23,
     "order": 16,
     "priority": "STRUCTURE",
     "rank": 5,
@@ -2300,7 +2345,8 @@
      "short": 0.20854175418993748
     },
     "transfer_mode": "seat",
-    "transfer_risk": 22.45777673153013
+    "transfer_risk": 22.45777673153013,
+    "wire_id": "w023"
    },
    {
     "at": [
@@ -2360,6 +2406,7 @@
     ],
     "length": 16.077599351624905,
     "min_land": 1.1948721654130323,
+    "no": 24,
     "order": 19,
     "priority": "STRUCTURE",
     "rank": 14,
@@ -2376,7 +2423,8 @@
      "short": 0.0
     },
     "transfer_mode": "grip",
-    "transfer_risk": 12.697937388233271
+    "transfer_risk": 12.697937388233271,
+    "wire_id": "w024"
    }
   ]
  },
@@ -2526,9 +2574,11 @@
    "kinks": 0,
    "length": 4.835576490967756,
    "n_butt": 1,
+   "no": 1,
    "order": 8,
    "score": 0.12088941227419389,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w001"
   },
   {
    "at": [
@@ -2561,9 +2611,11 @@
    "kinks": 1,
    "length": 13.742023902966086,
    "n_butt": 2,
+   "no": 2,
    "order": 14,
    "score": 3.343550597574152,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w002"
   },
   {
    "at": [
@@ -2583,9 +2635,11 @@
    "kinks": 3,
    "length": 24.424192435532433,
    "n_butt": 0,
+   "no": 3,
    "order": 1,
    "score": 14.610604810888312,
-   "short_legs": 1
+   "short_legs": 1,
+   "wire_id": "w003"
   },
   {
    "at": [
@@ -2605,9 +2659,11 @@
    "kinks": 0,
    "length": 21.956075172242308,
    "n_butt": 0,
+   "no": 4,
    "order": 2,
    "score": 1.5489018793060576,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w004"
   },
   {
    "at": [
@@ -2640,9 +2696,11 @@
    "kinks": 0,
    "length": 3.2200155279128726,
    "n_butt": 2,
+   "no": 5,
    "order": 24,
    "score": 0.08050038819782182,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w005"
   },
   {
    "at": [
@@ -2673,9 +2731,11 @@
    "kinks": 0,
    "length": 3.5987775702313067,
    "n_butt": 0,
+   "no": 6,
    "order": 9,
    "score": 0.08996943925578267,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w006"
   },
   {
    "at": [
@@ -2706,9 +2766,11 @@
    "kinks": 0,
    "length": 9.364496783063144,
    "n_butt": 0,
+   "no": 7,
    "order": 6,
    "score": 0.2341124195765786,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w007"
   },
   {
    "at": [
@@ -2728,9 +2790,11 @@
    "kinks": 4,
    "length": 12.727157548667314,
    "n_butt": 0,
+   "no": 8,
    "order": 4,
    "score": 17.318178938716684,
-   "short_legs": 2
+   "short_legs": 2,
+   "wire_id": "w008"
   },
   {
    "at": [
@@ -2761,9 +2825,11 @@
    "kinks": 0,
    "length": 3.5486617195782397,
    "n_butt": 0,
+   "no": 9,
    "order": 11,
    "score": 0.088716542989456,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w009"
   },
   {
    "at": [
@@ -2797,9 +2863,11 @@
    "kinks": 0,
    "length": 14.104915469624483,
    "n_butt": 2,
+   "no": 10,
    "order": 12,
    "score": 0.3526228867406121,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w010"
   },
   {
    "at": [
@@ -2833,9 +2901,11 @@
    "kinks": 0,
    "length": 14.100542580505188,
    "n_butt": 2,
+   "no": 11,
    "order": 13,
    "score": 0.3525135645126297,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w011"
   },
   {
    "at": [
@@ -2866,9 +2936,11 @@
    "kinks": 0,
    "length": 3.5486617195782464,
    "n_butt": 0,
+   "no": 12,
    "order": 10,
    "score": 0.08871654298945617,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w012"
   },
   {
    "at": [
@@ -2899,9 +2971,11 @@
    "kinks": 1,
    "length": 6.740202579002058,
    "n_butt": 0,
+   "no": 13,
    "order": 7,
    "score": 15.16850506447505,
-   "short_legs": 4
+   "short_legs": 4,
+   "wire_id": "w013"
   },
   {
    "at": [
@@ -2935,9 +3009,11 @@
    "kinks": 0,
    "length": 4.030049627485996,
    "n_butt": 2,
+   "no": 14,
    "order": 21,
    "score": 0.10075124068714988,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w014"
   },
   {
    "at": [
@@ -2970,9 +3046,11 @@
    "kinks": 0,
    "length": 9.410034423305945,
    "n_butt": 1,
+   "no": 15,
    "order": 18,
    "score": 0.2352508605826486,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w015"
   },
   {
    "at": [
@@ -2992,9 +3070,11 @@
    "kinks": 2,
    "length": 14.933484918339689,
    "n_butt": 0,
+   "no": 16,
    "order": 3,
    "score": 23.373337122958493,
-   "short_legs": 5
+   "short_legs": 5,
+   "wire_id": "w016"
   },
   {
    "at": [
@@ -3028,9 +3108,11 @@
    "kinks": 0,
    "length": 5.120000000000001,
    "n_butt": 2,
+   "no": 17,
    "order": 20,
    "score": 0.12800000000000003,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w017"
   },
   {
    "at": [
@@ -3064,9 +3146,11 @@
    "kinks": 0,
    "length": 3.729999999999997,
    "n_butt": 2,
+   "no": 18,
    "order": 23,
    "score": 0.09324999999999992,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w018"
   },
   {
    "at": [
@@ -3099,9 +3183,11 @@
    "kinks": 0,
    "length": 3.8500000000000014,
    "n_butt": 1,
+   "no": 19,
    "order": 22,
    "score": 0.09625000000000003,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w019"
   },
   {
    "at": [
@@ -3132,9 +3218,11 @@
    "kinks": 0,
    "length": 46.558683503838836,
    "n_butt": 2,
+   "no": 20,
    "order": 5,
    "score": 1.163967087595971,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w020"
   },
   {
    "at": [
@@ -3167,9 +3255,11 @@
    "kinks": 0,
    "length": 12.680141955041355,
    "n_butt": 2,
+   "no": 21,
    "order": 15,
    "score": 0.3170035488760339,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w021"
   },
   {
    "at": [
@@ -3202,9 +3292,11 @@
    "kinks": 0,
    "length": 9.617029896066143,
    "n_butt": 2,
+   "no": 22,
    "order": 17,
    "score": 0.24042574740165357,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w022"
   },
   {
    "at": [
@@ -3237,9 +3329,11 @@
    "kinks": 1,
    "length": 10.123124212290563,
    "n_butt": 2,
+   "no": 23,
    "order": 16,
    "score": 6.253078105307264,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w023"
   },
   {
    "at": [
@@ -3272,9 +3366,11 @@
    "kinks": 0,
    "length": 16.077599351624905,
    "n_butt": 2,
+   "no": 24,
    "order": 19,
    "score": 6.401939983790623,
-   "short_legs": 0
+   "short_legs": 0,
+   "wire_id": "w024"
   }
  ]
 }

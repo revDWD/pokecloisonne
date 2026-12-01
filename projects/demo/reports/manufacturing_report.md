@@ -11,7 +11,7 @@ The scores are heuristics: fixed, documented weights applied to measured geometr
 
 | score | 0-100 | band | direction | three largest reasons |
 |---|---|---|---|---|
-| manufacturing | 78 | B | higher = better | transfer risk 45/100 (11 of 24 wires at 50 or more) (13.6 pts); forming effort 34/100 (hardest: wire15 54, wire7 52, wire12 45) (8.4 pts); 0.8 mm of wire runs parallel closer than min-gap 1.10 (0.2 pts) |
+| manufacturing | 78 | B | higher = better | transfer risk 45/100 (11 of 24 wires at 50 or more) (13.6 pts); forming effort 34/100 (hardest: wire16 54, wire8 52, wire13 45) (8.4 pts); 0.8 mm of wire runs parallel closer than min-gap 1.10 (0.2 pts) |
 | artistic fidelity | 85 | A | higher = better | 25 drawn feature(s) dropped or altered (short path x19, small cell x3, thin loop x2, gap x1) (8.0 pts); 95 % of the drawn line kept, weighted by priority class (plain length: 82 %, 272 of 332 mm) (4.2 pts); 3 small cell(s) opened into their neighbours (16 art cells left) (2.4 pts) |
 | complexity | 41 | C | higher = more complex | 24 art wires (14.7 pts); 272 mm of art wire (9.4 pts); 33 bends (7.1 pts) |
 | assembly difficulty | 40 | C | higher = harder | complexity 41/100 (16.5 pts); forming effort 34/100 (33 bends, 12 kinks, 15 short legs) (11.7 pts); transfer risk 45/100 (11 wires likely to need setting by hand, 8 tweezers-only) (11.3 pts) |
@@ -50,7 +50,7 @@ Constants come from `cloisonne/calibration.json` (calibration.json). They are gu
 
 ## Heat map
 
-![difficulty heat map](heatmap.png)
+![difficulty heat map](../previews/heatmap.png)
 
 Darker means more difficulty per square millimetre: hard forming, tight clearance, kinks, short legs and transfer risk, smoothed over 1.6 mm. The scale is fixed, so two patterns can be compared. Numbers are the hotspots below.
 
@@ -58,51 +58,51 @@ Darker means more difficulty per square millimetre: hard forming, tight clearanc
 
 | # | severity | what and where | x, y (card mm) | wires | cause | suggested fix |
 |---|---|---|---|---|---|---|
-| H1 | 60 high | kink cluster, top centre of the art window | 27.9, 72.1 | 4, 7, 1, 9, 10 | 3 kinks, 2 short legs, 1 tweezers-only wire, 5 junctions within 4 mm | round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H2 | 57 high | short legs, centre of the art window | 39.6, 66.6 | 11, 12 | 5 short legs, 1 tweezers-only wire, 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire12 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H3 | 46 high | kink cluster, top left of the art window | 19.8, 71.7 | 2, 6 | 2 kinks, 1 long sprung loop, 1 leaning straight wire within 4 mm | round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H4 | 46 high | short legs, middle right of the art window | 48.8, 60.7 | 15 | 4 short legs, 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H5 | 43 high | tweezers-only wire, centre of the art window | 34.5, 60.6 | 17, 18, 14 | 2 tweezers-only wires, 1 leaning straight wire within 4 mm | merge wire17 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm |
-| H6 | 29 moderate | kink cluster, top centre of the art window | 28.5, 77.4 | 1 | 1 kink, 1 tiny cell within 4 mm | round these corners: re-run with --smooth, or redraw wire1 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H7 | 26 moderate | kink cluster, top left of the art window | 12.6, 71.4 | 2 | 1 kink, 1 short leg within 4 mm | round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H8 | 26 moderate | kink cluster, middle right of the art window | 53.3, 59.6 | 15 | 1 kink, 1 short leg within 4 mm | round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H9 | 23 moderate | tweezers-only wire, centre of the art window | 28.4, 65.5 | 13 | 1 tweezers-only wire within 4 mm | merge wire13 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm |
-| H10 | 23 moderate | tweezers-only wire, top centre of the art window | 39.4, 74.6 | 5 | 1 tweezers-only wire within 4 mm | drop wire5 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer |
-| H11 | 23 moderate | tweezers-only wire, top right of the art window | 48.2, 79.0 | 0 | 1 tweezers-only wire within 4 mm | merge wire0 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm |
-| H12 | 23 moderate | tweezers-only wire, top right of the art window | 51.3, 69.6 | 8 | 1 tweezers-only wire within 4 mm | drop wire8 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer |
-| H13 | 17 moderate | kink cluster, bottom left of the art window | 9.4, 50.2 | 22 | 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire22 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
-| H14 | 17 moderate | kink cluster, top centre of the art window | 30.9, 70.2 | 7 | 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H1 | 60 high | kink cluster, top centre of the art window | 27.9, 72.1 | 5, 8, 2, 10, 11 | 3 kinks, 2 short legs, 1 tweezers-only wire, 5 junctions within 4 mm | round these corners: re-run with --smooth, or redraw wire8 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H2 | 57 high | short legs, centre of the art window | 39.6, 66.6 | 12, 13 | 5 short legs, 1 tweezers-only wire, 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire13 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H3 | 46 high | kink cluster, top left of the art window | 19.8, 71.7 | 3, 7 | 2 kinks, 1 long sprung loop, 1 leaning straight wire within 4 mm | round these corners: re-run with --smooth, or redraw wire3 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H4 | 46 high | short legs, middle right of the art window | 48.8, 60.7 | 16 | 4 short legs, 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire16 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H5 | 43 high | tweezers-only wire, centre of the art window | 34.5, 60.6 | 18, 19, 15 | 2 tweezers-only wires, 1 leaning straight wire within 4 mm | merge wire18 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm |
+| H6 | 29 moderate | kink cluster, top centre of the art window | 28.5, 77.4 | 2 | 1 kink, 1 tiny cell within 4 mm | round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H7 | 26 moderate | kink cluster, top left of the art window | 12.6, 71.4 | 3 | 1 kink, 1 short leg within 4 mm | round these corners: re-run with --smooth, or redraw wire3 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H8 | 26 moderate | kink cluster, middle right of the art window | 53.3, 59.6 | 16 | 1 kink, 1 short leg within 4 mm | round these corners: re-run with --smooth, or redraw wire16 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H9 | 23 moderate | tweezers-only wire, centre of the art window | 28.4, 65.5 | 14 | 1 tweezers-only wire within 4 mm | merge wire14 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm |
+| H10 | 23 moderate | tweezers-only wire, top centre of the art window | 39.4, 74.6 | 6 | 1 tweezers-only wire within 4 mm | drop wire6 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer |
+| H11 | 23 moderate | tweezers-only wire, top right of the art window | 48.2, 79.0 | 1 | 1 tweezers-only wire within 4 mm | merge wire1 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature detail, mark as keep and raise detail so it is longer than 5 mm |
+| H12 | 23 moderate | tweezers-only wire, top right of the art window | 51.3, 69.6 | 9 | 1 tweezers-only wire within 4 mm | drop wire9 or redraw it longer than 5 mm; tweezers-only pieces rarely transfer |
+| H13 | 17 moderate | kink cluster, bottom left of the art window | 9.4, 50.2 | 23 | 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire23 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
+| H14 | 17 moderate | kink cluster, top centre of the art window | 30.9, 70.2 | 8 | 1 kink within 4 mm | round these corners: re-run with --smooth, or redraw wire8 with bends of radius >= 0.8 mm and legs >= 1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger) |
 
 ## Wires by difficulty
 
-![wires coloured by difficulty](difficulty.png)
+![wires coloured by difficulty](../previews/difficulty.png)
 
 | rank | wire | difficulty | band | main factors (points) | type | formed mm | cut mm | bends | turn deg | sharpest R | shortest leg | kinks | stands | butt ends / joined by | min land | handling | transfer risk (mode) | priority |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | wire15 | 54 | hard | short legs between bends 15, small piece 10, kinks 8 | closed loop | 14.9 | 14.9 | 8 | 530 | 0.67 | 0.7 | 2 | self-standing | 0 / 0 | 1.22 | small | 37 (grip) | STRUCTURE |
-| 2 | wire7 | 52 | hard | small piece 12, short legs between bends 11, kinks 10 | closed loop | 12.7 | 12.7 | 4 | 360 | 0.70 | 1.3 | 4 | self-standing | 0 / 4 | >3 | small | 42 (seat) | SILHOUETTE |
-| 3 | wire12 | 45 | hard | short legs between bends 14, small piece 11, transfer risk 7 | bent | 6.7 | 6.7 | 5 | 247 | 1.12 | 1.0 | 1 | self-standing | 0 / 0 | 1.47 | small | 48 (free) | DETAIL |
-| 4 | wire2 | 42 | hard | kinks 9, short legs between bends 9, transfer risk 7 | closed loop | 24.4 | 24.4 | 5 | 572 | 0.74 | 1.3 | 3 | self-standing | 0 / 0 | 0.57 | small | 48 (grip) | SILHOUETTE |
-| 5 | wire22 | 24 | moderate | kinks 5, many bends 4, short legs between bends 3 | bent | 10.1 | 9.6 | 4 | 295 | 0.62 | 1.8 | 1 | self-standing | 2 / 0 | 1.04 | small | 22 (seat) | STRUCTURE |
-| 6 | wire8 | 24 | moderate | small piece 12, transfer risk 12 | straight | 3.5 | 3.5 | 0 | 0 | - | 3.5 | 0 | leans | 0 / 0 | 0.67 | tweezers-only | 84 (lean) | DETAIL |
-| 7 | wire11 | 24 | moderate | small piece 12, transfer risk 12 | straight | 3.5 | 3.5 | 0 | 0 | - | 3.5 | 0 | leans | 0 / 0 | 0.61 | tweezers-only | 84 (lean) | DETAIL |
-| 8 | wire5 | 24 | moderate | small piece 12, transfer risk 12 | straight | 3.6 | 3.6 | 0 | 0 | - | 3.6 | 0 | leans | 0 / 0 | 0.77 | tweezers-only | 84 (lean) | DETAIL |
-| 9 | wire18 | 23 | moderate | small piece 12, transfer risk 11 | straight | 3.9 | 3.6 | 0 | 0 | - | 3.9 | 0 | leans | 1 / 0 | 1.22 | tweezers-only | 80 (lean) | DETAIL |
-| 10 | wire4 | 23 | moderate | small piece 12, transfer risk 11 | straight | 3.2 | 2.7 | 0 | 0 | - | 3.2 | 0 | leans | 2 / 0 | >3 | tweezers-only | 79 (lean) | DETAIL |
-| 11 | wire17 | 23 | moderate | small piece 12, transfer risk 11 | straight | 3.7 | 3.2 | 0 | 0 | - | 3.7 | 0 | leans | 2 / 0 | 1.20 | tweezers-only | 77 (lean) | SILHOUETTE |
-| 12 | wire0 | 23 | moderate | small piece 12, transfer risk 11 | straight | 4.8 | 4.6 | 0 | 0 | - | 4.8 | 0 | leans | 1 / 0 | 0.73 | tweezers-only | 77 (lean) | DETAIL |
-| 13 | wire13 | 23 | moderate | small piece 12, transfer risk 11 | straight | 4.0 | 3.6 | 0 | 0 | - | 4.0 | 0 | leans | 2 / 0 | 1.21 | tweezers-only | 76 (lean) | STRUCTURE |
-| 14 | wire23 | 22 | moderate | short legs between bends 9, many bends 5, lots of turning 3 | bent | 16.1 | 15.6 | 6 | 404 | 0.82 | 1.1 | 0 | self-standing | 2 / 0 | 1.19 | fingers | 13 (grip) | STRUCTURE |
-| 15 | wire16 | 22 | moderate | small piece 12, transfer risk 10 | straight | 5.1 | 4.6 | 0 | 0 | - | 5.1 | 0 | leans | 2 / 0 | 1.21 | small | 71 (lean) | STRUCTURE |
-| 16 | wire1 | 20 | moderate | small piece 8, kinks 5, transfer risk 3 | bent | 13.7 | 13.3 | 1 | 188 | 1.83 | 6.9 | 1 | self-standing | 2 / 2 | 0.81 | small | 20 (seat) | SILHOUETTE |
-| 17 | wire3 | 20 | moderate | small piece 7, closed loop seam 4, transfer risk 4 | closed loop | 22.0 | 22.0 | 0 | 360 | 2.68 | 22.0 | 0 | self-standing | 0 / 0 | 0.61 | small | 28 (grip) | SILHOUETTE |
-| 18 | wire6 | 11 | easy | transfer risk 10, small piece 2 | straight | 9.4 | 9.4 | 0 | 0 | - | 9.4 | 0 | leans | 0 / 0 | 0.53 | small | 68 (lean) | DETAIL |
-| 19 | wire14 | 10 | easy | transfer risk 8, small piece 1 | straight | 9.4 | 9.2 | 0 | 0 | - | 9.4 | 0 | leans | 1 / 2 | 1.06 | small | 60 (lean) | SILHOUETTE |
-| 20 | wire19 | 6 | easy | transfer risk 2, lots of turning 2, long shape to match 2 | bent | 46.6 | 46.1 | 0 | 187 | 1.73 | 46.6 | 0 | self-standing | 2 / 6 | 0.59 | long | 18 (grip) | STRUCTURE |
-| 21 | wire10 | 6 | easy | transfer risk 6 | straight | 14.1 | 13.6 | 0 | 2 | - | 14.1 | 0 | leans | 2 / 3 | 1.11 | fingers | 41 (lean) | SILHOUETTE |
-| 22 | wire9 | 6 | easy | transfer risk 6 | straight | 14.1 | 13.6 | 0 | 1 | - | 14.1 | 0 | leans | 2 / 2 | 1.16 | fingers | 41 (lean) | SILHOUETTE |
-| 23 | wire20 | 6 | easy | transfer risk 6 | straight | 12.7 | 12.2 | 0 | 0 | - | 12.7 | 0 | leans | 2 / 0 | 0.51 | fingers | 41 (lean) | STRUCTURE |
-| 24 | wire21 | 3 | easy | small piece 1, transfer risk 1 | bent | 9.6 | 9.1 | 0 | 23 | 4.48 | 9.6 | 0 | self-standing | 2 / 1 | 0.83 | small | 6 (short) | STRUCTURE |
+| 1 | wire16 | 54 | hard | short legs between bends 15, small piece 10, kinks 8 | closed loop | 14.9 | 14.9 | 8 | 530 | 0.67 | 0.7 | 2 | self-standing | 0 / 0 | 1.22 | small | 37 (grip) | STRUCTURE |
+| 2 | wire8 | 52 | hard | small piece 12, short legs between bends 11, kinks 10 | closed loop | 12.7 | 12.7 | 4 | 360 | 0.70 | 1.3 | 4 | self-standing | 0 / 4 | >3 | small | 42 (seat) | SILHOUETTE |
+| 3 | wire13 | 45 | hard | short legs between bends 14, small piece 11, transfer risk 7 | bent | 6.7 | 6.7 | 5 | 247 | 1.12 | 1.0 | 1 | self-standing | 0 / 0 | 1.47 | small | 48 (free) | DETAIL |
+| 4 | wire3 | 42 | hard | kinks 9, short legs between bends 9, transfer risk 7 | closed loop | 24.4 | 24.4 | 5 | 572 | 0.74 | 1.3 | 3 | self-standing | 0 / 0 | 0.57 | small | 48 (grip) | SILHOUETTE |
+| 5 | wire23 | 24 | moderate | kinks 5, many bends 4, short legs between bends 3 | bent | 10.1 | 9.6 | 4 | 295 | 0.62 | 1.8 | 1 | self-standing | 2 / 0 | 1.04 | small | 22 (seat) | STRUCTURE |
+| 6 | wire9 | 24 | moderate | small piece 12, transfer risk 12 | straight | 3.5 | 3.5 | 0 | 0 | - | 3.5 | 0 | leans | 0 / 0 | 0.67 | tweezers-only | 84 (lean) | DETAIL |
+| 7 | wire12 | 24 | moderate | small piece 12, transfer risk 12 | straight | 3.5 | 3.5 | 0 | 0 | - | 3.5 | 0 | leans | 0 / 0 | 0.61 | tweezers-only | 84 (lean) | DETAIL |
+| 8 | wire6 | 24 | moderate | small piece 12, transfer risk 12 | straight | 3.6 | 3.6 | 0 | 0 | - | 3.6 | 0 | leans | 0 / 0 | 0.77 | tweezers-only | 84 (lean) | DETAIL |
+| 9 | wire19 | 23 | moderate | small piece 12, transfer risk 11 | straight | 3.9 | 3.6 | 0 | 0 | - | 3.9 | 0 | leans | 1 / 0 | 1.22 | tweezers-only | 80 (lean) | DETAIL |
+| 10 | wire5 | 23 | moderate | small piece 12, transfer risk 11 | straight | 3.2 | 2.7 | 0 | 0 | - | 3.2 | 0 | leans | 2 / 0 | >3 | tweezers-only | 79 (lean) | DETAIL |
+| 11 | wire18 | 23 | moderate | small piece 12, transfer risk 11 | straight | 3.7 | 3.2 | 0 | 0 | - | 3.7 | 0 | leans | 2 / 0 | 1.20 | tweezers-only | 77 (lean) | SILHOUETTE |
+| 12 | wire1 | 23 | moderate | small piece 12, transfer risk 11 | straight | 4.8 | 4.6 | 0 | 0 | - | 4.8 | 0 | leans | 1 / 0 | 0.73 | tweezers-only | 77 (lean) | DETAIL |
+| 13 | wire14 | 23 | moderate | small piece 12, transfer risk 11 | straight | 4.0 | 3.6 | 0 | 0 | - | 4.0 | 0 | leans | 2 / 0 | 1.21 | tweezers-only | 76 (lean) | STRUCTURE |
+| 14 | wire24 | 22 | moderate | short legs between bends 9, many bends 5, lots of turning 3 | bent | 16.1 | 15.6 | 6 | 404 | 0.82 | 1.1 | 0 | self-standing | 2 / 0 | 1.19 | fingers | 13 (grip) | STRUCTURE |
+| 15 | wire17 | 22 | moderate | small piece 12, transfer risk 10 | straight | 5.1 | 4.6 | 0 | 0 | - | 5.1 | 0 | leans | 2 / 0 | 1.21 | small | 71 (lean) | STRUCTURE |
+| 16 | wire2 | 20 | moderate | small piece 8, kinks 5, transfer risk 3 | bent | 13.7 | 13.3 | 1 | 188 | 1.83 | 6.9 | 1 | self-standing | 2 / 2 | 0.81 | small | 20 (seat) | SILHOUETTE |
+| 17 | wire4 | 20 | moderate | small piece 7, closed loop seam 4, transfer risk 4 | closed loop | 22.0 | 22.0 | 0 | 360 | 2.68 | 22.0 | 0 | self-standing | 0 / 0 | 0.61 | small | 28 (grip) | SILHOUETTE |
+| 18 | wire7 | 11 | easy | transfer risk 10, small piece 2 | straight | 9.4 | 9.4 | 0 | 0 | - | 9.4 | 0 | leans | 0 / 0 | 0.53 | small | 68 (lean) | DETAIL |
+| 19 | wire15 | 10 | easy | transfer risk 8, small piece 1 | straight | 9.4 | 9.2 | 0 | 0 | - | 9.4 | 0 | leans | 1 / 2 | 1.06 | small | 60 (lean) | SILHOUETTE |
+| 20 | wire20 | 6 | easy | transfer risk 2, lots of turning 2, long shape to match 2 | bent | 46.6 | 46.1 | 0 | 187 | 1.73 | 46.6 | 0 | self-standing | 2 / 6 | 0.59 | long | 18 (grip) | STRUCTURE |
+| 21 | wire11 | 6 | easy | transfer risk 6 | straight | 14.1 | 13.6 | 0 | 2 | - | 14.1 | 0 | leans | 2 / 3 | 1.11 | fingers | 41 (lean) | SILHOUETTE |
+| 22 | wire10 | 6 | easy | transfer risk 6 | straight | 14.1 | 13.6 | 0 | 1 | - | 14.1 | 0 | leans | 2 / 2 | 1.16 | fingers | 41 (lean) | SILHOUETTE |
+| 23 | wire21 | 6 | easy | transfer risk 6 | straight | 12.7 | 12.2 | 0 | 0 | - | 12.7 | 0 | leans | 2 / 0 | 0.51 | fingers | 41 (lean) | STRUCTURE |
+| 24 | wire22 | 3 | easy | small piece 1, transfer risk 1 | bent | 9.6 | 9.1 | 0 | 23 | 4.48 | 9.6 | 0 | self-standing | 2 / 1 | 0.83 | small | 6 (short) | STRUCTURE |
 
 Transfer modes: lean = leans in its groove / may stay behind; short = short piece, little glue line; free = free ends, nothing locates it; grip = sprung shape may grip its groove; seat = kinks may stop it seating.
 

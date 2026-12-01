@@ -45,30 +45,30 @@
     <path d="M -1,88.9 L -4,88.9 M 0,89.9 L 0,92.9" stroke="#d0006a" stroke-width="0.1"/>
     <path d="M 64.5,88.9 L 67.5,88.9 M 63.5,89.9 L 63.5,92.9" stroke="#d0006a" stroke-width="0.1"/>
   </g>
-  <text x="78.53" y="49.08" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">0</text>
-  <text x="58.02" y="48.44" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">1</text>
-  <text x="47.4" y="57.19" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">2</text>
-  <text x="75.33" y="59.63" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">3</text>
-  <text x="57.98" y="51.14" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">4</text>
-  <text x="69.38" y="51.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">5</text>
-  <text x="52.4" y="57.81" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">6</text>
-  <text x="59.49" y="56.66" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">7</text>
-  <text x="81.29" y="56.93" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">8</text>
-  <text x="54.81" y="64.17" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">9</text>
-  <text x="61.18" y="64.16" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">10</text>
-  <text x="73.4" y="61.49" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">11</text>
-  <text x="67.75" y="60.3" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">12</text>
-  <text x="57.99" y="60.97" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">13</text>
-  <text x="63.39" y="67.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">14</text>
-  <text x="80.28" y="68.8" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">15</text>
-  <text x="58" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">16</text>
-  <text x="62.43" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">17</text>
-  <text x="66.22" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">18</text>
-  <text x="62.82" y="70.74" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">19</text>
-  <text x="44.23" y="72.88" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">20</text>
-  <text x="71.26" y="77.61" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">21</text>
-  <text x="42.79" y="76.92" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">22</text>
-  <text x="77.99" y="76.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">23</text>
+  <text x="78.53" y="49.08" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">1</text>
+  <text x="58.02" y="48.44" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">2</text>
+  <text x="47.4" y="57.19" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">3</text>
+  <text x="75.33" y="59.63" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">4</text>
+  <text x="57.98" y="51.14" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">5</text>
+  <text x="69.38" y="51.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">6</text>
+  <text x="52.4" y="57.81" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">7</text>
+  <text x="59.49" y="56.66" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">8</text>
+  <text x="81.29" y="56.93" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">9</text>
+  <text x="54.81" y="64.17" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">10</text>
+  <text x="61.18" y="64.16" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">11</text>
+  <text x="73.4" y="61.49" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">12</text>
+  <text x="67.75" y="60.3" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">13</text>
+  <text x="57.99" y="60.97" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">14</text>
+  <text x="63.39" y="67.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">15</text>
+  <text x="80.28" y="68.8" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">16</text>
+  <text x="58" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">17</text>
+  <text x="62.43" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">18</text>
+  <text x="66.22" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">19</text>
+  <text x="62.82" y="70.74" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">20</text>
+  <text x="44.23" y="72.88" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">21</text>
+  <text x="71.26" y="77.61" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">22</text>
+  <text x="42.79" y="76.92" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">23</text>
+  <text x="77.99" y="76.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">24</text>
   <text x="61.38" y="132.9" font-family="Arial, Helvetica, sans-serif" font-size="3" text-anchor="middle" fill="#000000">FRONT VIEW (finished face)</text>
   <text x="61.38" y="137.4" font-family="Arial, Helvetica, sans-serif" font-size="2.4" text-anchor="middle" fill="#000000">check size, pre-bend wire over this</text>
   <text x="61.38" y="35.5" font-family="Arial, Helvetica, sans-serif" font-size="2.4" text-anchor="middle" fill="#000000">datum edges: LEFT + bottom</text>
@@ -108,30 +108,30 @@
     <path d="M -1,88.9 L -4,88.9 M 0,89.9 L 0,92.9" stroke="#d0006a" stroke-width="0.1"/>
     <path d="M 64.5,88.9 L 67.5,88.9 M 63.5,89.9 L 63.5,92.9" stroke="#d0006a" stroke-width="0.1"/>
   </g>
-  <text x="137.37" y="49.08" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">0</text>
-  <text x="157.88" y="48.44" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">1</text>
-  <text x="168.5" y="57.19" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">2</text>
-  <text x="140.57" y="59.63" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">3</text>
-  <text x="157.92" y="51.14" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">4</text>
-  <text x="146.52" y="51.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">5</text>
-  <text x="163.5" y="57.81" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">6</text>
-  <text x="156.41" y="56.66" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">7</text>
-  <text x="134.61" y="56.93" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">8</text>
-  <text x="161.09" y="64.17" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">9</text>
-  <text x="154.72" y="64.16" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">10</text>
-  <text x="142.5" y="61.49" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">11</text>
-  <text x="148.15" y="60.3" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">12</text>
-  <text x="157.91" y="60.97" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">13</text>
-  <text x="152.51" y="67.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">14</text>
-  <text x="135.62" y="68.8" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">15</text>
-  <text x="157.9" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">16</text>
-  <text x="153.47" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">17</text>
-  <text x="149.68" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">18</text>
-  <text x="153.08" y="70.74" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">19</text>
-  <text x="171.67" y="72.88" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">20</text>
-  <text x="144.64" y="77.61" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">21</text>
-  <text x="173.11" y="76.92" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">22</text>
-  <text x="137.91" y="76.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">23</text>
+  <text x="137.37" y="49.08" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">1</text>
+  <text x="157.88" y="48.44" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">2</text>
+  <text x="168.5" y="57.19" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">3</text>
+  <text x="140.57" y="59.63" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">4</text>
+  <text x="157.92" y="51.14" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">5</text>
+  <text x="146.52" y="51.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">6</text>
+  <text x="163.5" y="57.81" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">7</text>
+  <text x="156.41" y="56.66" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">8</text>
+  <text x="134.61" y="56.93" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">9</text>
+  <text x="161.09" y="64.17" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">10</text>
+  <text x="154.72" y="64.16" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">11</text>
+  <text x="142.5" y="61.49" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">12</text>
+  <text x="148.15" y="60.3" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">13</text>
+  <text x="157.91" y="60.97" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">14</text>
+  <text x="152.51" y="67.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">15</text>
+  <text x="135.62" y="68.8" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">16</text>
+  <text x="157.9" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">17</text>
+  <text x="153.47" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">18</text>
+  <text x="149.68" y="65.71" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">19</text>
+  <text x="153.08" y="70.74" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">20</text>
+  <text x="171.67" y="72.88" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">21</text>
+  <text x="144.64" y="77.61" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">22</text>
+  <text x="173.11" y="76.92" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">23</text>
+  <text x="137.91" y="76.99" font-family="Arial, Helvetica, sans-serif" font-size="1.4" text-anchor="middle" fill="#0044cc">24</text>
   <text x="154.52" y="132.9" font-family="Arial, Helvetica, sans-serif" font-size="3" text-anchor="middle" fill="#000000">MIRRORED VIEW</text>
   <text x="154.52" y="137.4" font-family="Arial, Helvetica, sans-serif" font-size="2.4" text-anchor="middle" fill="#000000">as the wire sits in the wire-set jig / for face-down transfer</text>
   <text x="154.52" y="35.5" font-family="Arial, Helvetica, sans-serif" font-size="2.4" text-anchor="middle" fill="#000000">datum edges: RIGHT + bottom</text>

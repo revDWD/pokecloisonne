@@ -6530,20 +6530,6 @@ solid OpenSCAD_Model
       vertex 60.3472 39.9334 0.4
     endloop
   endfacet
-  facet normal 0.88195 -0.471344 0
-    outer loop
-      vertex 60.3472 -4.73336 2.4
-      vertex 60.4858 -4.47402 0.4
-      vertex 60.4858 -4.47402 2.4
-    endloop
-  endfacet
-  facet normal 0.88195 -0.471344 0
-    outer loop
-      vertex 60.4858 -4.47402 0.4
-      vertex 60.3472 -4.73336 2.4
-      vertex 60.3472 -4.73336 0.4
-    endloop
-  endfacet
   facet normal 0.773064 -0.634328 0
     outer loop
       vertex 60.1607 -4.96065 2.4
@@ -10821,20 +10807,6 @@ solid OpenSCAD_Model
       vertex 59.9334 40.3472 0.4
     endloop
   endfacet
-  facet normal -0.471259 0.881995 0
-    outer loop
-      vertex -13.474 40.4858 0.4
-      vertex -13.7334 40.3472 2.4
-      vertex -13.474 40.4858 2.4
-    endloop
-  endfacet
-  facet normal -0.471259 0.881995 0
-    outer loop
-      vertex -13.7334 40.3472 2.4
-      vertex -13.474 40.4858 0.4
-      vertex -13.7334 40.3472 0.4
-    endloop
-  endfacet
   facet normal 0.995192 -0.0979446 0
     outer loop
       vertex 60.5712 -4.19263 2.4
@@ -11673,6 +11645,34 @@ solid OpenSCAD_Model
       vertex 60.4858 -4.47402 0.4
       vertex 60.177 -4.11417 0
       vertex 60.5712 -4.19263 0.4
+    endloop
+  endfacet
+  facet normal 0.88195 -0.471344 0
+    outer loop
+      vertex 60.3472 -4.73336 2.4
+      vertex 60.4858 -4.47402 0.4
+      vertex 60.4858 -4.47402 2.4
+    endloop
+  endfacet
+  facet normal 0.88195 -0.471344 0
+    outer loop
+      vertex 60.4858 -4.47402 0.4
+      vertex 60.3472 -4.73336 2.4
+      vertex 60.3472 -4.73336 0.4
+    endloop
+  endfacet
+  facet normal -0.471259 0.881995 0
+    outer loop
+      vertex -13.474 40.4858 0.4
+      vertex -13.7334 40.3472 2.4
+      vertex -13.474 40.4858 2.4
+    endloop
+  endfacet
+  facet normal -0.471259 0.881995 0
+    outer loop
+      vertex -13.7334 40.3472 2.4
+      vertex -13.474 40.4858 0.4
+      vertex -13.7334 40.3472 0.4
     endloop
   endfacet
   facet normal -0.88195 -0.471344 0

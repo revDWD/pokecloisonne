@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="63.5mm" height="88.9mm" viewBox="0 0 63.5 88.9">
+  <!-- Cloisonne Master Pattern "demo". User units = mm, origin top-left of the card, front view.
+       Edit wires in the "art" layer, frame rectangles in the "frame" layer, then run:
+       python cmp.py from-svg THIS_FILE (see tools/README.md) -->
+  <!-- Frames: frame0 outer  [0.14,0.14,63.22,88.62,3.035]  perimeter: outer face flush with the blank edge; centre-line = card outline inset by wire_t/2 | frame1 middle [3.861,3.861,55.778,81.178,0]  inset: wire centre-line 3.861 mm from the card edge on all four sides | frame2 window [8.25,44.9,47,36,0]  rect: 47 x 36 mm, left edge 8.25 mm from the card's left edge, top edge 8 mm below the card top -->
+  <g id="frame" inkscape:groupmode="layer" inkscape:label="frame" fill="none" stroke="#806000" stroke-width="0.28" stroke-linejoin="round" stroke-linecap="round">
+    <rect id="frame_outer" data-role="outer" x="0.14" y="0.14" width="63.22" height="88.62" rx="3.035" ry="3.035"/>
+    <rect id="frame_middle" data-role="middle" x="3.861" y="3.861" width="55.778" height="81.178"/>
+    <rect id="frame_window" data-role="window" x="8.25" y="8" width="47" height="36"/>
+  </g>
+  <g id="art" inkscape:groupmode="layer" inkscape:label="art" fill="none" stroke="#000000" stroke-width="0.28" stroke-linejoin="round" stroke-linecap="round">
+    <path id="w001" d="M 48.97,8 L 47.15,12.48"/>
+    <path id="w002" d="M 26.99,17.25 L 26.74,13.54 L 28.33,10.83 L 29.96,13.53 L 29.72,17.25"/>
+    <path id="w003" d="M 16.4,12.99 L 17.84,13.14 L 18.92,13.97 L 19.28,14.64 L 20.26,14.64 L 20.98,15 L 21.75,16.02 L 21.85,16.74 L 21.54,17.77 L 12.65,17.82 L 12.29,16.59 L 12.8,15.46 L 13.42,15 L 14.45,14.79 L 15.37,13.45 Z"/>
+    <path id="w004" d="M 45.04,13.25 L 46.28,13.35 L 47.56,14.02 L 48.33,14.89 L 48.85,16.44 L 48.69,17.88 L 48.23,18.8 L 47,19.88 L 45.81,20.24 L 44.42,20.14 L 43.24,19.57 L 42.42,18.7 L 41.85,17.21 L 41.91,16.02 L 42.73,14.43 L 43.81,13.61 Z"/>
+    <path id="w005" d="M 26.74,13.54 L 29.96,13.53"/>
+    <path id="w006" d="M 37.74,13.66 L 41.08,15"/>
+    <path id="w007" d="M 25.53,15.42 L 18.76,21.89"/>
+    <path id="w008" d="M 26.79,18.75 L 29.92,18.75 L 30.85,18.65 L 30.85,17.31 L 29.72,17.25 L 26.99,17.25 L 25.81,17.36 L 25.81,18.65 Z"/>
+    <path id="w009" d="M 49.67,18.6 L 52.96,19.93"/>
+    <path id="w010" d="M 25.25,32.77 L 25.81,28.11 L 26.34,23.36 L 26.79,18.75"/>
+    <path id="w011" d="M 29.92,18.75 L 30.37,23.38 L 30.93,28.11 L 31.42,32.77"/>
+    <path id="w012" d="M 43.6,21.01 L 42.27,24.3"/>
+    <path id="w013" d="M 35.43,22.66 L 36.1,21.94 L 37.07,21.84 L 38.15,22.71 L 39.28,21.84 L 40.26,21.94 L 40.93,22.66"/>
+    <path id="w014" d="M 26.34,23.36 L 30.37,23.38"/>
+    <path id="w015" d="M 34.64,33.92 L 34.66,28.11 L 34.66,24.51"/>
+    <path id="w016" d="M 50.54,26.36 L 51.57,26.62 L 52.29,27.59 L 52.86,27.7 L 53.37,28.16 L 53.53,28.78 L 53.22,29.45 L 47.97,29.34 L 47.66,28.67 L 47.97,27.7 L 48.59,27.29 L 49.26,27.23 L 49.82,26.62 Z"/>
+    <path id="w017" d="M 25.81,28.11 L 30.93,28.11"/>
+    <path id="w018" d="M 30.93,28.11 L 34.66,28.11"/>
+    <path id="w019" d="M 34.66,28.11 L 38.51,28.11"/>
+    <path id="w020" d="M 15.58,44 L 16.88,39.54 L 18.97,36.85 L 20.93,35.31 L 21.9,34.84 L 24.32,32.89 L 25.25,32.77 L 31.42,32.77 L 32.24,32.79 L 34.64,33.92 L 37.96,35.55 L 54.08,35.46 L 55.25,34.64"/>
+    <path id="w021" d="M 8.25,35.25 L 20.93,35.31"/>
+    <path id="w022" d="M 37.96,35.55 L 40.52,38.65 L 41.04,40.19 L 42.16,44"/>
+    <path id="w023" d="M 8.25,38.79 L 9.61,39.52 L 10.02,39.52 L 11.1,38.65 L 11.82,38.5 L 12.96,39.42 L 13.62,39.52 L 14.81,38.6 L 15.42,38.5 L 16.88,39.54"/>
+    <path id="w024" d="M 41.04,40.19 L 42.11,40.4 L 43.6,39.42 L 44.17,39.37 L 45.3,40.19 L 46.17,40.4 L 47.66,39.42 L 48.23,39.37 L 49.46,40.24 L 50.24,40.4 L 51.73,39.42 L 52.29,39.37 L 53.53,40.24 L 55.25,40.84"/>
+  </g>
+  <g id="guide" inkscape:groupmode="layer" inkscape:label="guide" fill="none" stroke="#d0006a" stroke-width="0.1" stroke-dasharray="1.2,0.8" pointer-events="none">
+    <rect x="0" y="0" width="63.5" height="88.9" rx="3.175" ry="3.175"/>
+  </g>
+</svg>

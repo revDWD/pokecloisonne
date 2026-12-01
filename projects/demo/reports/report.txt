@@ -2,8 +2,8 @@ MANUFACTURABILITY SUMMARY - "demo"   (heuristic scores, 0-100, built from the me
   VERDICT: GO WITH CARE - transfer risk 45/100: expect to set about 11 of 24 wires by hand after the first press
            also: 5 high-severity hotspot(s): H1 kink cluster; H2 short legs; H3 kink cluster
   manufacturing         78  B   (higher = better)
-      because: transfer risk 45/100 (11 of 24 wires at 50 or more); forming effort 34/100 (hardest: wire15 54, wire7
-               52, wire12 45); 0.8 mm of wire runs parallel closer than min-gap 1.10
+      because: transfer risk 45/100 (11 of 24 wires at 50 or more); forming effort 34/100 (hardest: wire16 54, wire8
+               52, wire13 45); 0.8 mm of wire runs parallel closer than min-gap 1.10
   artistic fidelity     85  A   (higher = better)
       because: 25 drawn feature(s) dropped or altered (short path x19, small cell x3, thin loop x2, gap x1); 95 % of
                the drawn line kept, weighted by priority class (plain length: 82 %, 272 of 332 mm); 3 small cell(s)
@@ -14,26 +14,26 @@ MANUFACTURABILITY SUMMARY - "demo"   (heuristic scores, 0-100, built from the me
       because: complexity 41/100; forming effort 34/100 (33 bends, 12 kinks, 15 short legs); transfer risk 45/100 (11
                wires likely to need setting by hand, 8 tweezers-only)
   HARDEST WIRES (fabrication difficulty 0-100; all 24 ranked in manufacturing_report.md)
-    wire15   54 hard      closed loop  14.9 mm  short legs between bends 15, small piece 10, kinks 8
-    wire7    52 hard      closed loop  12.7 mm  small piece 12, short legs between bends 11, kinks 10
-    wire12   45 hard      bent          6.7 mm  short legs between bends 14, small piece 11, transfer risk 7
-    wire2    42 hard      closed loop  24.4 mm  kinks 9, short legs between bends 9, transfer risk 7
-    wire22   24 moderate  bent         10.1 mm  kinks 5, many bends 4, short legs between bends 3
+    wire16   54 hard      closed loop  14.9 mm  short legs between bends 15, small piece 10, kinks 8
+    wire8    52 hard      closed loop  12.7 mm  small piece 12, short legs between bends 11, kinks 10
+    wire13   45 hard      bent          6.7 mm  short legs between bends 14, small piece 11, transfer risk 7
+    wire3    42 hard      closed loop  24.4 mm  kinks 9, short legs between bends 9, transfer risk 7
+    wire23   24 moderate  bent         10.1 mm  kinks 5, many bends 4, short legs between bends 3
   TOP RISK HOTSPOTS (14 found; numbers match heatmap.png; x, y in card mm)
     H1  severity 60  kink cluster, top centre of the art window at (27.9, 72.1): 3 kinks, 2 short legs, 1 tweezers-only wire, 5 junctions within 4 mm
-        fix: round these corners: re-run with --smooth, or redraw wire7 with bends of radius >= 0.8 mm and legs >= 1.5
+        fix: round these corners: re-run with --smooth, or redraw wire8 with bends of radius >= 0.8 mm and legs >= 1.5
              mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
     H2  severity 57  short legs, centre of the art window at (39.6, 66.6): 5 short legs, 1 tweezers-only wire, 1 kink within 4 mm
-        fix: round these corners: re-run with --smooth, or redraw wire12 with bends of radius >= 0.8 mm and legs >=
+        fix: round these corners: re-run with --smooth, or redraw wire13 with bends of radius >= 0.8 mm and legs >=
              1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
     H3  severity 46  kink cluster, top left of the art window at (19.8, 71.7): 2 kinks, 1 long sprung loop, 1 leaning straight wire within 4 mm
-        fix: round these corners: re-run with --smooth, or redraw wire2 with bends of radius >= 0.8 mm and legs >= 1.5
+        fix: round these corners: re-run with --smooth, or redraw wire3 with bends of radius >= 0.8 mm and legs >= 1.5
              mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
     H4  severity 46  short legs, middle right of the art window at (48.8, 60.7): 4 short legs, 1 kink within 4 mm
-        fix: round these corners: re-run with --smooth, or redraw wire15 with bends of radius >= 0.8 mm and legs >=
+        fix: round these corners: re-run with --smooth, or redraw wire16 with bends of radius >= 0.8 mm and legs >=
              1.5 mm; if this is a signature feature, mark it as keep and raise its detail (draw it larger)
     H5  severity 43  tweezers-only wire, centre of the art window at (34.5, 60.6): 2 tweezers-only wires, 1 leaning straight wire within 4 mm
-        fix: merge wire17 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature
+        fix: merge wire18 into the wire it butts (draw them as one bent wire), or drop it; if it is a signature
              detail, mark as keep and raise detail so it is longer than 5 mm
   See heatmap.png, difficulty.png, manufacturing_report.md and assembly_guide.md.
 
@@ -77,7 +77,7 @@ CUT LIST SUMMARY (full table in cut_list.txt; wire IDs are drawn on preview.png 
   cut length = formed length - 0.24 mm for each end that butts a frame or another wire (27 butted ends)
   loading order: 1) window and middle frame loops  2) wires that others butt against / free-standing  3) stems  4) the outer (perimeter) loop last
   straight - will lean; add a slight bow or support with tweezers: 14 wires, 95.1 mm total
-      wire0 (4.8), wire4 (3.2), wire5 (3.6), wire6 (9.4), wire8 (3.5), wire9 (14.1), wire10 (14.1), wire11 (3.5), wire13 (4.0), wire14 (9.4), wire16 (5.1), wire17 (3.7), wire18 (3.9), wire20 (12.7)
+      wire1 (4.8), wire5 (3.2), wire6 (3.6), wire7 (9.4), wire9 (3.5), wire10 (14.1), wire11 (14.1), wire12 (3.5), wire14 (4.0), wire15 (9.4), wire17 (5.1), wire18 (3.7), wire19 (3.9), wire21 (12.7)
 
 DROPPED / CHANGED GEOMETRY (30 items; shown faint red in preview.png)
   by type: gap x1, short path x19, small cell x3, spur x5, thin loop x2
@@ -122,9 +122,9 @@ HAND-FORMING DIFFICULTY (heuristic estimate, not a measurement)
   33 bends > 35 deg, 12 kinks, 12 legs shorter than 1.5 mm between bends
   rough bench time for the art wires: 29-55 min (0.5 min/wire + 15 s/bend + 30 s/kink or short leg)
   hardest wires:
-    wire15  hard     score 23.4  len  14.9 mm   8 bends   2 kinks  5 short legs  closed  near (50.7, 61.2)
-    wire7   hard     score 17.3  len  12.7 mm   4 bends   4 kinks  2 short legs  closed  near (28.2, 70.8)
-    wire12  hard     score 15.2  len   6.7 mm   5 bends   1 kinks  4 short legs  open  near (38.2, 66.7)
-    wire2   hard     score 14.6  len  24.4 mm   5 bends   3 kinks  1 short legs  closed  near (17.3, 73.8)
-    wire23  moderate score  6.4  len  16.1 mm   6 bends   0 kinks  0 short legs  open  near (47.9, 49.0)
-    wire22  moderate score  6.3  len  10.1 mm   4 bends   1 kinks  0 short legs  open  near (12.4, 49.8)
+    wire16  hard     score 23.4  len  14.9 mm   8 bends   2 kinks  5 short legs  closed  near (50.7, 61.2)
+    wire8   hard     score 17.3  len  12.7 mm   4 bends   4 kinks  2 short legs  closed  near (28.2, 70.8)
+    wire13  hard     score 15.2  len   6.7 mm   5 bends   1 kinks  4 short legs  open  near (38.2, 66.7)
+    wire3   hard     score 14.6  len  24.4 mm   5 bends   3 kinks  1 short legs  closed  near (17.3, 73.8)
+    wire24  moderate score  6.4  len  16.1 mm   6 bends   0 kinks  0 short legs  open  near (47.9, 49.0)
+    wire23  moderate score  6.3  len  10.1 mm   4 bends   1 kinks  0 short legs  open  near (12.4, 49.8)

@@ -7034,20 +7034,6 @@ solid OpenSCAD_Model
       vertex 37.1569 49.6569 0.389999
     endloop
   endfacet
-  facet normal -0.997861 0.0653646 0
-    outer loop
-      vertex 39.4316 42.9558 0.389999
-      vertex 39.5 44 2.4
-      vertex 39.5 44 0.389999
-    endloop
-  endfacet
-  facet normal -0.997861 0.0653646 0
-    outer loop
-      vertex 39.5 44 2.4
-      vertex 39.4316 42.9558 0.389999
-      vertex 39.4316 42.9558 2.4
-    endloop
-  endfacet
   facet normal 0.195124 -0.980779 0
     outer loop
       vertex 29.4294 51.7274 0.389999
@@ -7102,6 +7088,20 @@ solid OpenSCAD_Model
       vertex 29.4294 51.7274 2.4
       vertex 28.4385 51.391 0.389999
       vertex 29.4294 51.7274 0.389999
+    endloop
+  endfacet
+  facet normal -0.997861 0.0653646 0
+    outer loop
+      vertex 39.4316 42.9558 0.389999
+      vertex 39.5 44 2.4
+      vertex 39.5 44 0.389999
+    endloop
+  endfacet
+  facet normal -0.997861 0.0653646 0
+    outer loop
+      vertex 39.5 44 2.4
+      vertex 39.4316 42.9558 0.389999
+      vertex 39.4316 42.9558 2.4
     endloop
   endfacet
   facet normal -0.195124 0.980779 0
@@ -13189,20 +13189,6 @@ solid OpenSCAD_Model
   endfacet
   facet normal 1 -0 0
     outer loop
-      vertex 0 13.6 11
-      vertex 0 21.6 7.77667
-      vertex 0 21.6 11
-    endloop
-  endfacet
-  facet normal 1 0 0
-    outer loop
-      vertex 0 21.6 7.77667
-      vertex 0 13.6 11
-      vertex 0 13.6 7.77667
-    endloop
-  endfacet
-  facet normal 1 -0 0
-    outer loop
       vertex 0 66.4 11
       vertex 0 74.4 7.77667
       vertex 0 74.4 11
@@ -13213,6 +13199,20 @@ solid OpenSCAD_Model
       vertex 0 74.4 7.77667
       vertex 0 66.4 11
       vertex 0 66.4 7.77667
+    endloop
+  endfacet
+  facet normal 1 -0 0
+    outer loop
+      vertex 0 13.6 11
+      vertex 0 21.6 7.77667
+      vertex 0 21.6 11
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0 21.6 7.77667
+      vertex 0 13.6 11
+      vertex 0 13.6 7.77667
     endloop
   endfacet
   facet normal 0.698289 -0.715816 0
