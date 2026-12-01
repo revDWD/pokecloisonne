@@ -123,22 +123,30 @@ OpenSCAD must be installed for `build` (Linux: `apt-get install openscad`; PNG p
 
 ## 6. Current state (update this section when it changes)
 
-- Revision: **2.1**. Software-checked; **not yet run on Windows or the bench**.
-- Direction changed on 2026-11-30: the tool works on curated outlines and fails on ordinary
-  artwork. Next development is milestone M1 then M2 in `docs/DESIGN_DIRECTION.md`, pending the
-  owner's go-ahead and answers to its section 10.
-- Still open: the owner's validation round 2 (checklist in `docs/VALIDATION_LOG.md`). Expect a
-  report covering mandrel sizes, inverted transfer yield, flame preservation, and whether the
-  difficulty report matched reality.
-- **M1 (project packages, stable ids, design graph) is implemented on branch `m1-project-packages`,
-  software-checked only.** Outputs now go to `projects/NAME/` (`--project NAME`; `make` does it by
-  default; `--out DIR` still writes the flat folder). Wires have permanent ids (`w001`, shown as
-  wire 1; numbers start at 1 now, they started at 0), frames `f_outer` / `f_middle` / `f_window`.
-  `design.json` is a derived view of the pattern: the Pattern is still the source of truth.
-  Not done from M1 in `docs/DESIGN_DIRECTION.md`: the design graph as source of truth (needs the edit
-  operations of M3) and the filled-colour preview (dropped by the owner's "wires only" decision).
-- Known debt and the next architectural step (an edit-operation module on the design graph):
-  `docs/ROADMAP.md`.
+Paused by the owner on 2026-11-30 with everything merged to `main`. Pick up from here.
+
+- **Revision 3 (M1 + M2) is merged.** Software-checked on original test art only.
+  - M1: outputs go to `projects/NAME/` (`make ART NAME` does it by default; `--out DIR` still
+    writes the flat folder); permanent wire ids (`w001`, shown as wire 1); `design.json` is a
+    derived cell / wall view, the Pattern is still the source of truth.
+  - M2: the artwork route (`cloisonne/interpret/`). One card image in; it finds the
+    illustration panel, separates the subject, drops texture and captions, keeps eyes, and
+    writes `auto_outline.png` and `interpretation.png`. See `docs/ARTWORK_INTERPRETER.md`.
+- **Never yet run on a real card scan.** The owner's sample images were too small (about
+  200 px wide; the illustration needs to be about 600 px wide or more). The first real-card
+  `interpretation.png` and `preview.png` are the most valuable next input. Known weak spots:
+  spiky shapes, subjects close to the background colour, busy painted backgrounds, photos
+  taken at an angle.
+- **Bench validation round 2 is still open** (checklist in `docs/VALIDATION_LOG.md`): corrected
+  mandrels, inverted transfer, flush outer loop, whether the difficulty report matches reality.
+- **Windows:** pattern generation and review ran on the owner's machine at Rev 2.1. The Python
+  STL build driver, project mode and the artwork route have not been reported on Windows.
+- **Next milestones** (`docs/DESIGN_DIRECTION.md` section 9): M3 edit operations on the design
+  graph, then M4 a browser-renderable review. No website until the owner asks.
+- **Standing decisions** (`docs/DESIGN_DIRECTION.md` section 10): one card image is the only
+  input; wires only, no colour plan; captions dropped; difficulty ceiling 75; free and private,
+  nothing uploaded, no hosted models; optional local `rembg` only.
+- The owner prefers sub-agent work to be delegated to less expensive models where possible.
 - No licence chosen and no CI yet.
 
 ## 7. Commits

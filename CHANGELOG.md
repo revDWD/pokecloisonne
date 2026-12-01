@@ -2,7 +2,7 @@
 
 Revisions are tied to physical validation rounds (see `docs/VALIDATION_LOG.md`).
 
-## Rev 3 in progress - M2: artwork interpreter
+## Rev 3 — M2: artwork interpreter (merged 2026-11-30)
 
 - New package `cloisonne/interpret/`: colour artwork (or a whole trading-card photo) is turned into the simplified
   outline a person would draw, then goes through the unchanged skeleton -> graph -> `generate_pattern` pipeline.
@@ -17,7 +17,7 @@ Revisions are tied to physical validation rounds (see `docs/VALIDATION_LOG.md`).
 - Optional local `rembg` (small u2netp model) is auto-detected, never required; nothing is sent anywhere.
 - Original test art with ground truth in `tests/art/make_artwork.py`; scoring in `tests/test_interpret.py`.
 
-## Rev 3 in progress — M1: project packages, stable ids, design graph
+## Rev 3 — M1: project packages, stable ids, design graph (merged 2026-11-30)
 
 Software-checked only; not run on Windows or the bench. Geometry is unchanged: for the demo and two
 traces `pattern_data.scad`, `laser_blank.svg` and every wire are byte-identical to Rev 2.1.
