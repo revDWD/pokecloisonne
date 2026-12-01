@@ -18,6 +18,7 @@
 | [reviews/qa_review_rev2.md](reviews/qa_review_rev2.md) | Independent design review of Rev 2 | Same |
 | [reviews/transfer_review.md](reviews/transfer_review.md) | Transfer mechanics analysis, experiment plan | You are working on transfer yield |
 | [reviews/frame_review.md](reviews/frame_review.md) | Frame geometry correction, measurement sheet | You are touching frames or card size |
+| [research/interpreter_options.md](research/interpreter_options.md) | Survey of free subject-separation and segmentation models (largely unverified) | Before adding a model-backed step |
 | [research/wire_glue_printer_research.md](research/wire_glue_printer_research.md) | Sourced numbers for wire, glue, FDM limits | You need a number and its source |
 
 Reviews and design documents are snapshots. They are kept as written and may describe

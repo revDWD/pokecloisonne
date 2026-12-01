@@ -91,7 +91,7 @@ def test_scad_cut_list_and_report_text():
     outer = [l for l in cut.split('\n') if 'frame0 outer' in l]
     assert outer and 'OUTSIDE 63.50 x 88.90 mm (2.500 x 3.500 in)' in outer[0], outer
     assert 'OUTSIDE 56.06 x 81.46 mm (2.207 x 3.207 in)' in cut and 'OUTSIDE 47.28 x 36.28 mm' in cut
-    assert cut.index('frame2 window') < cut.index('frame1 middle') < cut.index('wire0') < cut.index('frame0 outer')
+    assert cut.index('frame2 window') < cut.index('frame1 middle') < cut.index('wire1') < cut.index('frame0 outer')
     rep = review.report_text(pat, rev)
     assert 'frames derived from the card outline and the wire thickness' in rep
     assert 'perimeter: outer face flush with the blank edge' in rep and 'inset: wire centre-line 3.861 mm' in rep

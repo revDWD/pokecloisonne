@@ -61,12 +61,59 @@ def inset_arg(s):
         raise argparse.ArgumentTypeError('expected a number of mm, or "none"')
 
 
+# >>> M1 project packages
+def add_project_options(p):
+    g = p.add_argument_group('project package')
+    g.add_argument('--project', default=None, metavar='NAME',
+                   help='write / read the project folder <projects-root>/NAME (source/ svg/ previews/ reports/ '
+                        'manufacturing/ stls/ and project.json) instead of one flat --out folder')
+    g.add_argument('--projects-root', default=None, type=Path, metavar='DIR',
+                   help='where projects live (default <install>/projects)')
+
+
+def output_target(a, name, default_project=False):
+    """--out DIR (flat, the old layout) or --project NAME (projects/NAME/) -> project.Layout."""
+    from .model import CloisonneError
+    from .project import Layout, project_dir
+    if a.project and a.out:
+        raise CloisonneError('error: give --project NAME or --out DIR, not both')
+    if a.project:
+        return Layout.for_project(project_dir(a.project, a.projects_root))
+    if a.out:
+        return Layout.flat(a.out)
+    if default_project:
+        return Layout.for_project(project_dir(name, a.projects_root))
+    raise CloisonneError('error: give --project NAME (writes projects/NAME/) or --out DIR (one flat folder)')
+
+
+def stored_pattern(layout):
+    """The Pattern already stored in this output (to carry wire ids over), or None."""
+    from .model import Pattern
+    import json
+    f = layout.path('pattern.json')
+    try:
+        return Pattern.from_dict(json.loads(f.read_text(encoding='utf-8'))) if f.is_file() else None
+    except Exception:
+        return None
+
+
+def project_source(layout, a, src, kind, name=None):
+    """Project mode: copy the input into source/ and return the project.json "input" entry."""
+    from . import project
+    layout.make_dirs()
+    rel = project.add_source(layout.root, src, 'source-art', name=name)
+    return dict(file=rel, kind=kind)
+# <<< M1 project packages
+
+
 def add_common(p, tol_default, make=False):
     if make:
-        p.add_argument('--out', default=None, type=Path, help='output directory (default <install>/patterns/NAME)')
+        p.add_argument('--out', default=None, type=Path,
+                       help='write one flat folder here instead of the project projects/NAME/ (the old layout)')
     else:
-        p.add_argument('--out', required=True, type=Path, help='output directory')
+        p.add_argument('--out', default=None, type=Path, help='output directory (flat layout); or use --project NAME')
         p.add_argument('--name', default=None, help='pattern_name written to pattern_data.scad')
+    add_project_options(p)
     p.add_argument('--zip', action='store_true', help='also write NAME_package.zip (every file listed in manifest.json)')
     p.add_argument('--card-w', type=float, default=None, help='card (blank) width mm (default 63.5 = 2.5 in, or the SVG size)')
     p.add_argument('--card-h', type=float, default=None, help='card (blank) height mm (default 88.9 = 3.5 in, or the SVG size)')
@@ -194,10 +241,13 @@ def build_parser():
                        description='Export the fixture STLs. With PATTERN_DIR the pattern-dependent parts are '
                                    'named <pattern_name>_<part>.stl; without it the placeholder pattern in cad/ is used.')
     b.add_argument('pattern', nargs='?', default=None, metavar='PATTERN_DIR',
-                   help='folder holding pattern_data.scad (or that file, or a name under <install>/patterns)')
+                   help='a project folder, a folder holding pattern_data.scad (or that file), or a name under '
+                        '<install>/projects or <install>/patterns')
+    add_project_options(b)
     add_build_options(b)
     m = sub.add_parser('make', help='one command: trace ART, show the preview, build the STLs',
-                       description='trace ART into <install>/patterns/NAME, open preview.png, then build the STLs.')
+                       description='trace ART into the project <install>/projects/NAME (or a flat --out folder), open preview.png, '
+                                   'then build the STLs into the project\'s stls/.')
     m.add_argument('image', type=Path, metavar='ART', help='line-art image (dark lines on light; extension optional)')
     m.add_argument('name', nargs='?', default=None, metavar='NAME', help='short name for the card (default: the file name)')
     m.add_argument('art_box_pos', nargs='?', default=None, type=art_box_arg, metavar='X0,Y0,X1,Y1',
@@ -208,6 +258,8 @@ def build_parser():
     add_trace_options(m)
     add_build_options(m)
     add_common(m, 0.15, make=True)
+    pj = sub.add_parser('projects', help='list the projects: name, date, wires, verdict')
+    pj.add_argument('--projects-root', default=None, type=Path, metavar='DIR', help='default <install>/projects')
     dr = sub.add_parser('doctor', help='check that Python, the packages and OpenSCAD are ready')
     dr.add_argument('--openscad', default=None, metavar='PATH')
     dr.add_argument('--stl-dir', type=Path, default=None)
@@ -277,14 +329,26 @@ def open_file(path):
 
 def run_build(a, pattern):
     """Shared by `build` and `make`: run the OpenSCAD driver, print progress and the summary,
-    record the STLs in the pattern's manifest.  Returns the exit code."""
-    from . import cad, package
+    record the STLs in the pattern's manifest (flat) or project.json (project).  Returns the exit code."""
+    from . import cad, package, project
     kw = {} if a.timeout is None else dict(timeout=a.timeout)
-    rep = cad.build(pattern, stl_dir=a.stl_dir, only=a.only, openscad=a.openscad, progress=print,
+    stl_dir = a.stl_dir
+    root = None
+    if pattern is not None:                              # M1: a project folder builds into its own stls/
+        f = cad.resolve_pattern_file(pattern)
+        if f.parent.name == 'manufacturing' and project.is_project(f.parent.parent):
+            root = f.parent.parent
+            pattern = f
+            stl_dir = stl_dir or root / 'stls'
+    rep = cad.build(pattern, stl_dir=stl_dir, only=a.only, openscad=a.openscad, progress=print,
                     all_parts=a.all_parts, **kw)
     print()
     print(cad.summary_table(rep))
-    if rep.pattern_file is not None:
+    if root is not None:
+        project.record(root, 'build', build=rep)
+        if getattr(a, 'zip', False):
+            project.make_zip(root)
+    elif rep.pattern_file is not None:
         pdir = Path(rep.pattern_file).parent
         if package.add_build(pdir, rep) is not None and getattr(a, 'zip', False):
             package.make_zip(pdir)
@@ -304,15 +368,23 @@ def list_parts():
 # --------------------------------------------------------------------------
 # commands
 # --------------------------------------------------------------------------
-def cmd_trace(a, out=None, name=None):
-    from . import pipeline
+def cmd_trace(a, out=None, name=None, layout=None, command='trace'):
+    from . import pipeline, project
     from .review import report_text
     need_tracer()
-    params = params_from_args(a, name or a.name or a.image.stem)
+    L = layout or output_target(a, a.image.stem)
+    params = params_from_args(a, name or a.name or a.project or a.image.stem)
+    run, ref = None, None
+    if L.project:                                        # M1: copy the inputs into source/, keep wire ids across re-traces
+        run = dict(command=command, input=project_source(L, a, a.image, 'image'))
+        if a.priority_mask:
+            project.add_source(L.root, a.priority_mask, 'source-mask', name='mask_' + Path(a.priority_mask).name)
+        ref = stored_pattern(L)
     raw = pipeline.analyse(a.image, params)
     if raw.art_box_auto:
         print('auto-detected art box (px): %d,%d,%d,%d   (override with --art-box X0,Y0,X1,Y1)' % raw.art_box)
-    res = pipeline.run_from_raw(raw, params, out or a.out, laser=a.laser, make_zip=a.zip)
+    res = pipeline.run_from_raw(raw, params, L.root, laser=a.laser, make_zip=a.zip, layout=L if L.project else None,
+                                run=run, reference=ref)
     print(report_text(res.pattern, res.review))
     return res
 
@@ -321,9 +393,15 @@ def cmd_from_svg(a):
     from . import pipeline
     from .review import report_text
     need_tracer()
-    params = params_from_args(a, a.name or a.svg.parent.name or a.svg.stem)
+    L = output_target(a, a.svg.stem)
+    params = params_from_args(a, a.name or a.project or (a.svg.parent.name if not L.project else None) or a.svg.stem)
+    run, ref = None, stored_pattern(L)                   # M1: wires keep their ids (SVG path ids, then pattern.json)
+    if L.project:
+        inside = os.path.abspath(str(a.svg)).startswith(os.path.abspath(str(L.root)) + os.sep)
+        run = dict(command='from-svg', input=None if inside else project_source(L, a, a.svg, 'svg'))
     raw = pipeline.load_svg(a.svg)
-    res = pipeline.run_from_raw(raw, params, a.out, laser=a.laser, make_zip=a.zip)
+    res = pipeline.run_from_raw(raw, params, L.root, laser=a.laser, make_zip=a.zip, layout=L if L.project else None,
+                                run=run, reference=ref)
     print(report_text(res.pattern, res.review))
     return 0
 
@@ -337,33 +415,37 @@ def cmd_demo(a):
     from .analysis import analyse_image, detect_art_box, save_png
     from .demo import demo_checks, make_demo_image
     from .review import report_text
-    params = params_from_args(a, a.name or 'demo').resolved()
-    a.out.mkdir(parents=True, exist_ok=True)
+    L = output_target(a, 'demo')
+    params = params_from_args(a, a.name or a.project or 'demo').resolved()
+    L.make_dirs()
     img, box = make_demo_image(params.card_size, params.window)
-    save_png(a.out / 'demo_outline.png', img)
+    png = (L.root / 'source' if L.project else L.root) / 'demo_outline.png'
+    save_png(png, img)
+    run = dict(command='demo', input=dict(file='source/demo_outline.png', kind='demo')) if L.project else None
     params = replace(params, art_box=list(box))
     thr = cv2.threshold(img, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[0]
     auto_box = detect_art_box((img <= thr).astype(np.uint8))
     raw = analyse_image(img, params, 'demo_outline.png')
-    res = pipeline.run_from_raw(raw, params, a.out, laser=a.laser, make_zip=a.zip)
+    res = pipeline.run_from_raw(raw, params, L.root, laser=a.laser, make_zip=a.zip, layout=L if L.project else None,
+                                run=run, reference=stored_pattern(L) if L.project else None)
     print(report_text(res.pattern, res.review))
     print('demo art box (px): %d,%d,%d,%d' % box)
     return demo_checks(res.pattern, res.review, list(box), auto_box)
 
 
 def cmd_make(a):
-    from . import cad
     from .model import sanitize_name
     name = sanitize_name(a.name or a.image.stem).replace(' ', '_')
-    out = a.out or (cad.PATTERNS_DIR / name)
+    L = output_target(a, name, default_project=True)     # M1: projects/NAME/ unless --out is given
     if a.art_box is None and a.art_box_pos is not None:
         a.art_box = a.art_box_pos
-    cmd_trace(a, out=out, name=name)
-    out = Path(os.path.abspath(str(out)))
-    print('Pattern "%s" written to %s' % (name, out))
-    print('Look at preview.png (wire numbers, red = dropped) and report.txt before printing anything.')
+    cmd_trace(a, name=name, layout=L, command='make')
+    out = Path(os.path.abspath(str(L.root)))
+    print('%s "%s" written to %s' % ('Project' if L.project else 'Pattern', name, out))
+    print('Look at %s (wire numbers, red = dropped) and %s before printing anything.'
+          % (L.path('preview.png').relative_to(L.root).as_posix(), L.path('report.txt').relative_to(L.root).as_posix()))
     if not a.no_open:
-        open_file(out / 'preview.png')
+        open_file(L.path('preview.png'))
     if a.no_build:
         print('Not building (--no-build). When the pattern is right:  "%s" "%s" build "%s"'
               % (sys.executable, Path(os.path.abspath(sys.argv[0])), out))
@@ -374,6 +456,21 @@ def cmd_make(a):
         except EOFError:
             pass
     return run_build(a, out)
+
+
+def cmd_projects(a):
+    from . import project
+    rows = project.list_projects(a.projects_root)
+    root = a.projects_root or project.default_projects_root()
+    if not rows:
+        print('no projects in %s  (make one with: %s make ART NAME)' % (root, PROG))
+        return 0
+    print('%-24s %-10s %6s  %-10s %s' % ('project', 'updated', 'wires', 'verdict', 'folder'))
+    for d, doc in rows:
+        s = doc.get('summary') or {}
+        print('%-24s %-10s %6s  %-10s %s' % (doc.get('name', d.name)[:24], (doc.get('updated') or '')[:10],
+                                             s.get('wires', '-'), s.get('verdict', '-'), d.name))
+    return 0
 
 
 def cmd_doctor(a):
@@ -401,8 +498,10 @@ def add_review_parser(sub):
                                    'manufacturing_report.md, assembly_guide.md, heatmap.png and difficulty.png. '
                                    'The pattern files (SVG, SCAD, cut list) are not touched. '
                                    'With --compare, print a before / after table of every score instead.')
-    r.add_argument('pattern', type=Path, metavar='PATTERN_DIR', help='folder written by trace / from-svg / make '
-                                                                    '(or its pattern.json / master_pattern.svg)')
+    r.add_argument('pattern', type=Path, nargs='?', default=None, metavar='PATTERN_DIR',
+                   help='a project folder, or a folder written by trace / from-svg / make (or its pattern.json / '
+                        'master_pattern.svg)')
+    add_project_options(r)
     r.add_argument('--compare', type=Path, default=None, metavar='OTHER_DIR',
                    help='the earlier version: print OTHER_DIR (before) against PATTERN_DIR (after); writes nothing')
     r.add_argument('--from', dest='origin', choices=('auto', 'json', 'svg'), default='auto',
@@ -433,6 +532,14 @@ def cmd_review(a):
         cal, _src = scoring.load_calibration(overrides=over)
     except KeyError as e:
         raise CloisonneError('error: %s' % e.args[0])
+    if a.project:
+        from .project import project_dir
+        a.pattern = project_dir(a.project, a.projects_root)
+    if a.pattern is not None and not a.pattern.exists():
+        from .project import resolve
+        a.pattern = resolve(str(a.pattern), a.projects_root) or a.pattern
+    if a.pattern is None:
+        raise CloisonneError('error: give PATTERN_DIR (a project or pattern folder) or --project NAME')
     pat, origin = package.load_pattern_dir(a.pattern, a.origin)
     rev = review_pattern(pat, calibration=over)
     mfg = rev.manufacturability
@@ -452,18 +559,30 @@ def cmd_review(a):
         return 0
     print('\n'.join(mfgreport.summary_lines(pat, rev)[:-3]))
     pdir = a.pattern if a.pattern.is_dir() else a.pattern.parent
+    from . import project
+    if a.pattern.name == project.PROJECT_FILE:
+        pdir = a.pattern.parent
+    proot = pdir if project.is_project(pdir) else None
     out = a.out or pdir
     if origin == 'svg':
         print('note: reviewed master_pattern.svg (it is newer than pattern.json, or --from svg). The other files in '
               'this folder still describe the old pattern;')
-        print('      rebuild them with:  %s from-svg "%s" --out "%s"' % (PROG, pdir / 'master_pattern.svg', pdir))
+        if proot is not None:
+            print('      rebuild them with:  %s from-svg "%s" --project "%s"' % (PROG, proot / 'svg' / 'master_pattern.svg', proot.name))
+        else:
+            print('      rebuild them with:  %s from-svg "%s" --out "%s"' % (PROG, pdir / 'master_pattern.svg', pdir))
         if a.out is None:
             return 0
     if a.no_write:
         return 0
-    package.write_review(out, pat, rev)
-    package.refresh_manifest(out, pat, rev)
-    print('wrote report.txt, report.json, manufacturing_report.md, assembly_guide.md, heatmap.png, difficulty.png to %s' % out)
+    if proot is not None and a.out is None:             # M1 project: files go to their folders, project.json is updated
+        package.write_review(out, pat, rev, layout=project.Layout.for_project(proot))
+        project.record(proot, 'review', pat, rev)
+    else:
+        package.write_review(out, pat, rev)
+        package.refresh_manifest(out, pat, rev)
+    print('wrote report.txt, report.json, design.json, manufacturing_report.md, assembly_guide.md, heatmap.png, '
+          'difficulty.png to %s' % out)
     return 0
 
 
@@ -516,7 +635,16 @@ def main(argv=None):
         if a.cmd == 'build':
             if a.list_parts:
                 return list_parts()
-            return run_build(a, a.pattern)
+            target = a.pattern
+            if a.project:
+                from .project import project_dir
+                target = project_dir(a.project, a.projects_root)
+            elif target is not None and a.projects_root is not None:
+                from .project import resolve
+                target = resolve(target, a.projects_root) or target
+            return run_build(a, target)
+        if a.cmd == 'projects':
+            return cmd_projects(a)
         if a.cmd == 'make':
             return cmd_make(a)
         if a.cmd == 'doctor':

@@ -173,11 +173,12 @@ Manufacturing work continues alongside, driven by bench results: the round 2 val
 | Question | Decision | Consequence |
 |---|---|---|
 | Go ahead with M1 then M2? | Yes | Both started |
-| Reference pairs | The owner supplied four more **source artworks** (card scans), not hand outlines. They are test inputs, not scored references; the one true pair remains the first card and its outline | Reference-pair scoring is built against original test art; more hand outlines are still welcome |
-| Complexity target | **75**, read as about 75 art wires per card | Default `--max-wires 75`. To be confirmed: wires or minutes |
+| Input | **One image of the card, nothing else.** No hand outline; supplying one for the first test was a mistake that hid the real problem | The tool must find the illustration panel on a whole-card image itself. Reference-pair scoring (section 6) is dropped; the interpreter is scored on original test art whose ideal outline is known from its generator, then judged by the owner on previews |
+| Complexity target | **Assembly difficulty score of 75 or less** (the 0-100 heuristic from the review) | Default `--max-difficulty 75` on the artwork route. The owner's first two patterns scored 42 and 47, so this rarely binds. The score is uncalibrated |
 | Caption boxes and text | Dropped by default | `--keep-captions` to override |
 | Colour | **Wires only** | Stage 6 (colour plan) and the filled preview are dropped from the plan. Colour is still used internally to find cell boundaries |
-| Model-backed interpreter | Open to it if more accurate, **must be free** | Prefer open-weight models that run locally or in the browser; hosted free tiers only as an option. Options in `research/interpreter_options.md` |
+| Model-backed interpreter | **Free and private are essential.** Nothing is uploaded anywhere | Order: (1) rule-based interpreter; (2) optional local `rembg` for subject separation, used automatically if installed; later, the same kind of model in the visitor's browser. Hosted APIs are excluded. Options surveyed in `research/interpreter_options.md` (many details unverified) |
+| Reference art found online | Not used | A silhouette from another drawing does not match the card's pose, and it is someone else's artwork. A user-supplied outline or subject mask remains an optional override |
 
 Practical note on the supplied scans: they are about 200 x 270 pixels, which puts the art
 window at roughly 3.5 pixels per millimetre. Interpretation needs about 12 px/mm or more

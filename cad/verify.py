@@ -2,13 +2,19 @@
 """Checks the exported STLs (probe coordinates assume the default 63.5 x 88.9 card, 64.0 x 89.0 pocket and Rev 2.1 frames): watertight, sizes, and point probes that prove mirroring, groove
 depth/width and datum-pad positions. Needs numpy + trimesh. Run after `cmp.py build`.
   verify.py                      STLs without prefix, pattern = cad/pattern_data.scad (the placeholder)
-  verify.py NAME [PATTERN_DIR]   stl/NAME_*.stl; pattern = PATTERN_DIR/pattern_data.scad, default
+  verify.py NAME [PROJECT_DIR]   projects/NAME/stls/NAME_*.stl and its manufacturing/pattern_data.scad (M1 projects; the
+                                 default for NAME is ../projects/NAME when it exists)
+  verify.py NAME [PATTERN_DIR]   old flat layout: stl/NAME_*.stl; pattern = PATTERN_DIR/pattern_data.scad, default
                                  ../patterns/NAME/ (build no longer copies the pattern into cad/)"""
 import trimesh, numpy as np, re, json, glob, os, sys
 _argv=[os.path.abspath(a) if i>1 else a for i,a in enumerate(sys.argv)]   # PATTERN_DIR is relative to where you ran it
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 _stl=os.environ.get('CLOISONNE_STL_DIR')   # optional: ABSOLUTE path of an STL folder to check instead of ../stl
-STL=_stl if _stl else '../stl'
+# M1: a project folder (has project.json) holds its STLs in stls/ and its pattern in manufacturing/
+_proj=None
+if len(_argv)>2 and os.path.isfile(os.path.join(_argv[2],'project.json')): _proj=_argv[2]
+elif len(_argv)>1 and os.path.isfile(os.path.join('..','projects',_argv[1],'project.json')): _proj=os.path.abspath(os.path.join('..','projects',_argv[1]))
+STL=_stl if _stl else (os.path.join(_proj,'stls') if _proj else '../stl')
 PRE = sys.argv[1]+'_' if len(sys.argv)>1 else ''   # optional pattern-name prefix, e.g.  verify.py demo
 class M:
     def __init__(s,f):
@@ -32,7 +38,8 @@ for f in sorted(glob.glob(STL+'/*.stl')):
     bad+=not ok
     print('%-26s watertight=%s bodies=%d size=%s vol=%.1f cm3'%(os.path.basename(f),ok,m.body_count,m.extents.round(2).tolist(),m.volume/1000))
 PAT='pattern_data.scad'
-if len(_argv)>2: PAT=_argv[2] if _argv[2].lower().endswith('.scad') else os.path.join(_argv[2],'pattern_data.scad')
+if _proj: PAT=os.path.join(_proj,'manufacturing','pattern_data.scad')
+elif len(_argv)>2: PAT=_argv[2] if _argv[2].lower().endswith('.scad') else os.path.join(_argv[2],'pattern_data.scad')
 elif len(_argv)>1 and os.path.isfile(os.path.join('..','patterns',_argv[1],'pattern_data.scad')): PAT=os.path.join('..','patterns',_argv[1],'pattern_data.scad')
 print('pattern file:',os.path.abspath(PAT))
 src=open(PAT).read()

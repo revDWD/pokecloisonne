@@ -482,14 +482,16 @@ class BuildReport:
 
 def resolve_pattern_file(pattern):
     """A pattern directory, a pattern_data.scad, or a bare pattern name -> the .scad file.
-    Relative names are tried against the current folder, then <install>/patterns/, then the
-    install folder."""
+    Relative names are tried against the current folder, then <install>/projects/, <install>/patterns/,
+    then the install folder.  A project folder (it has project.json) gives manufacturing/pattern_data.scad."""
     p = Path(pattern)
     tried = []
-    bases = [Path()] if p.is_absolute() else [Path.cwd(), PATTERNS_DIR, ROOT]
+    bases = [Path()] if p.is_absolute() else [Path.cwd(), ROOT / 'projects', PATTERNS_DIR, ROOT]
     for base in bases:
         c = Path(os.path.abspath(str(base / p)))
         f = c if c.suffix.lower() == '.scad' else c / 'pattern_data.scad'
+        if not f.is_file() and (c / 'project.json').is_file():        # M1 project folder
+            f = c / 'manufacturing' / 'pattern_data.scad'
         if str(f) not in tried:
             tried.append(str(f))
         if f.is_file():
