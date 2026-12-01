@@ -38,6 +38,19 @@ To check and record:
 - [ ] Flame preservation on the real pattern with `--keep`
 - [ ] Is the manufacturability report right about which wires were hard? Bench time for calibration
 
+## Pattern tests with Rev 2.1 (2026-11-30, software only)
+
+| Test | Input | Outcome |
+|---|---|---|
+| Card character, re-run with keep / ignore regions | Hand-made outline | 27 wires, 319 mm; 77 % of line kept (89 % weighted); both flames kept as closed outlines; corner clutter and art-box border removed; thin lands down from 55 to 2. Verdict FIX FIRST: one pinch in the mouth flame where two stretches of outline touch |
+| Slug illustration | Ordinary colour artwork, art box auto-detected | 17 wires, 208 mm; 50 % of line kept; 143 spurs, 73 kinks; eyes lost; caption box traced as the largest closed loop; subject small in the window |
+
+Conclusion drawn by the owner: the system is tuned to curated outlines; artwork
+interpretation is the real problem. Recorded in `DESIGN_DIRECTION.md`.
+
+Windows note: both runs completed on the owner's machine, so pattern generation and review
+work there. Whether the STL build ran is not yet reported.
+
 ## How to add an entry
 
 Date, revision, what was printed (STL names), settings that differ from the README, what

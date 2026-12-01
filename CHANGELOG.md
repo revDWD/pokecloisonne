@@ -2,6 +2,12 @@
 
 Revisions are tied to physical validation rounds (see `docs/VALIDATION_LOG.md`).
 
+## Direction — 2026-11-30
+
+- Goal restated as "artwork into a cloisonné design". Primary effort moves to artwork
+  interpretation, feature classification, user-guided editing and project packages. Plan and
+  milestones in `docs/DESIGN_DIRECTION.md`. No code change in this entry.
+
 ## Rev 2.1 — frame geometry correction (2026-11-29)
 
 Found by printing the Rev 1 mandrels: the outer and middle loops were too small.

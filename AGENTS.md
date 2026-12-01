@@ -11,6 +11,9 @@ matter, and how to work without breaking what has been proven on the bench.
   generates 3D-printable fixtures (OpenSCAD -> STL) that form and place the wire.
 - The owner builds real cards with it and reports physical results; development follows those.
 - **The Master Pattern is the product.** Fixtures are downstream of a good pattern.
+- **The goal is "artwork into a cloisonné design", not "line art into geometry".** Artwork
+  interpretation and user-guided editing are the primary effort from Rev 3 on. Read
+  [docs/DESIGN_DIRECTION.md](docs/DESIGN_DIRECTION.md) before planning any work.
 - Long-term it becomes a hosted service with an interactive pattern editor. **Do not build the
   website yet**; do keep modules separable.
 
@@ -21,7 +24,8 @@ matter, and how to work without breaking what has been proven on the bench.
 | How a card is made, fixtures, print settings | [README.md](README.md) |
 | Why things are the way they are; decisions; open questions | [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) |
 | What has been physically tested, and the next test checklist | [docs/VALIDATION_LOG.md](docs/VALIDATION_LOG.md) |
-| Priorities, technical debt, platform direction | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| **Current direction: artwork interpretation, design graph, editing, project packages, milestones** | [docs/DESIGN_DIRECTION.md](docs/DESIGN_DIRECTION.md) |
+| Technical debt, service boundaries, hosting evaluation | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Modules, data contracts, CAD build mechanism | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Every command-line flag | [tools/README.md](tools/README.md) |
 | What changed in each revision | [CHANGELOG.md](CHANGELOG.md) |
@@ -117,7 +121,10 @@ OpenSCAD must be installed for `build` (Linux: `apt-get install openscad`; PNG p
 ## 6. Current state (update this section when it changes)
 
 - Revision: **2.1**. Software-checked; **not yet run on Windows or the bench**.
-- Next: the owner's validation round 2 (checklist in `docs/VALIDATION_LOG.md`). Expect a
+- Direction changed on 2026-11-30: the tool works on curated outlines and fails on ordinary
+  artwork. Next development is milestone M1 then M2 in `docs/DESIGN_DIRECTION.md`, pending the
+  owner's go-ahead and answers to its section 10.
+- Still open: the owner's validation round 2 (checklist in `docs/VALIDATION_LOG.md`). Expect a
   report covering mandrel sizes, inverted transfer yield, flame preservation, and whether the
   difficulty report matched reality.
 - Known debt and the next architectural step (stable IDs, then an edit-operation module):

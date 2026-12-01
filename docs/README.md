@@ -9,6 +9,7 @@
 | [../CHANGELOG.md](../CHANGELOG.md) | Revision history | You need to know what changed and why |
 | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Goals, philosophy, decisions and their reasons, open questions | You need the "why" |
 | [VALIDATION_LOG.md](VALIDATION_LOG.md) | Every physical test result and what it changed | Before changing anything that was bench-validated |
+| [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) | **Current direction**: why the tool fails on artwork, the design-graph model, the interpretation pipeline, project packages, milestones | Before planning any work |
 | [ROADMAP.md](ROADMAP.md) | Near-term priorities and the platform direction (services, editor, hosting) | You are planning work |
 | [../tools/README.md](../tools/README.md) | Command-line reference for `cmp.py` | You need a flag |
 | [design/SPEC_v1-v3.md](design/SPEC_v1-v3.md) | Original engineering spec. **Historical**: its frame sizes and card size were wrong | You are tracing a decision back |
