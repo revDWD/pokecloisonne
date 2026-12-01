@@ -352,3 +352,67 @@ def analyse(src, params, source_name=None):
     if source_name is None and not isinstance(src, (bytes, bytearray, memoryview)):
         source_name = Path(src).name
     return analyse_image(load_image(src), params, source_name or 'image', mask)
+
+
+# ==========================================================================
+# M2: entry point for a PREPARED wall mask (the artwork interpreter's output)
+# --------------------------------------------------------------------------
+# Everything above is the line-art route and is unchanged.  The artwork interpreter
+# (cloisonne/interpret/) produces the mask a person would have drawn by hand; it then takes the
+# same skeleton -> polylines -> generate_pattern path as a traced outline.
+# ==========================================================================
+def analyse_prepared(wall_mask, crop_box, params, regions=(), source_name='image', grey=None,
+                     notes=(), warnings=(), dropped=()):
+    """Prepared wall mask -> RawGeometry in card mm.
+
+    wall_mask   bool / uint8 array at source-image resolution, thin centre lines of the walls
+    crop_box    (x0, y0, x1, y1) source px: the rectangle mapped into the art window (aspect preserved,
+                centred, params.margin clear)
+    params      PatternParams (card.window, margin, snap, frame_snap, keep_regions / ignore_regions)
+    regions     [{'kind': 'keep'|'ignore', 'pts': Nx2 source px, 'source': str}] from the interpreter
+    grey        optional uint8 greyscale source (for the preview's third panel)
+    notes / warnings / dropped   carried into the Pattern
+    """
+    from . import priority as prio
+    P = params.resolved()
+    raw = RawGeometry()
+    raw.notes += list(notes)
+    raw.warnings += list(warnings)
+    raw.dropped += list(dropped)
+    H, W = wall_mask.shape[:2]
+    x0, y0, x1, y1 = [int(round(v)) for v in crop_box]
+    x0, x1 = sorted((max(0, x0), min(W, x1)))
+    y0, y1 = sorted((max(0, y0), min(H, y1)))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        raise CloisonneError('error: the crop rectangle of the interpreted artwork is empty')
+    mask = (np.asarray(wall_mask)[y0:y1, x0:x1] > 0).astype(np.uint8)
+    wx, wy, ww, wh = P.window
+    bw, bh = x1 - x0, y1 - y0
+    sc = min((ww - 2 * P.margin) / bw, (wh - 2 * P.margin) / bh)
+    ox = wx + (ww - bw * sc) / 2
+    oy = wy + wh - (wh - bh * sc) / 2
+    gap = max((ww - bw * sc) / 2, (wh - bh * sc) / 2)
+    raw.frame_snap_hint = min(gap, 3.0) + P.snap
+
+    def to_mm(p):
+        p = np.asarray(p, float).reshape(-1, 2)
+        return np.column_stack([ox + (p[:, 0] + 0.5) * sc, oy - (p[:, 1] + 0.5) * sc])
+
+    px_mm = lambda p: np.column_stack([ox + (np.asarray(p, float).reshape(-1, 2)[:, 0] - x0) * sc,
+                                       oy - (np.asarray(p, float).reshape(-1, 2)[:, 1] - y0) * sc])
+    polys, dots = skeleton_polylines(mask.astype(bool))
+    raw.notes.append('artwork route: interpreted wall mask %dx%d px mapped at %.4f mm/px (%.1f px/mm)' % (bw, bh, sc, 1 / sc))
+    if 1 / sc < 8:
+        raw.warnings.append('image too small: %.1f px/mm in the art window (at least 8 needed; the art window should be at least '
+                            '~600 px wide)' % (1 / sc))
+    raw.regions = prio.regions_to_mm([dict(unit='px', pts=r['pts']) for r in regions if r['kind'] == 'keep'], 'keep', px_mm, 'interpreter')
+    raw.regions += prio.regions_to_mm([dict(unit='px', pts=r['pts']) for r in regions if r['kind'] == 'ignore'], 'ignore', px_mm, 'interpreter')
+    raw.regions += prio.regions_to_mm(P.keep_regions, 'keep', px_mm) + prio.regions_to_mm(P.ignore_regions, 'ignore', px_mm)
+    raw.art_rect = (ox, oy - bh * sc, ox + bw * sc, oy)
+    raw.polylines = [to_mm(p) for p in polys]
+    raw.art_box = (x0, y0, x1, y1)
+    raw.mm_per_px = float(sc)
+    if grey is not None:
+        raw.image = dict(crop=np.asarray(grey)[y0:y1, x0:x1], extent=(ox, ox + bw * sc, oy - bh * sc, oy), box=(x0, y0, x1, y1), auto=False)
+    raw.source = 'interpreted artwork %s  crop %s' % (source_name, ','.join(str(v) for v in (x0, y0, x1, y1)))
+    return raw

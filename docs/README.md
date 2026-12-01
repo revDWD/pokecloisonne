@@ -8,6 +8,7 @@
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | Setup, tests, commit and review rules | You are landing a change |
 | [../CHANGELOG.md](../CHANGELOG.md) | Revision history | You need to know what changed and why |
 | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Goals, philosophy, decisions and their reasons, open questions | You need the "why" |
+| [ARTWORK_INTERPRETER.md](ARTWORK_INTERPRETER.md) | The M2 artwork route: stages, parameters, what it gets wrong, how to correct it | You trace colour artwork or a whole card |
 | [VALIDATION_LOG.md](VALIDATION_LOG.md) | Every physical test result and what it changed | Before changing anything that was bench-validated |
 | [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) | **Current direction**: why the tool fails on artwork, the design-graph model, the interpretation pipeline, project packages, milestones | Before planning any work |
 | [ROADMAP.md](ROADMAP.md) | Near-term priorities and the platform direction (services, editor, hosting) | You are planning work |
