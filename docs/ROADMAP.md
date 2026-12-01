@@ -1,5 +1,10 @@
 # Roadmap
 
+> **Direction update, 2026-11-30.** Primary effort has moved to artwork interpretation and
+> user-guided editing. [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) sets the milestones and
+> takes precedence over the ordering below. Track A's bench validation continues alongside;
+> Track B's service boundaries and hosting evaluation still apply.
+
 Two tracks. Track A is the current priority. Track B is direction, not a work order: **no web
 application is to be built yet**, but new code should move toward it.
 

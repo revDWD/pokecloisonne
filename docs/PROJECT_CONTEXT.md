@@ -14,6 +14,14 @@ The hard part of the craft was forming the wire artwork accurately and placing i
 removes most of that by generating a **Cloisonné Master Pattern** from the art and printing
 fixtures from it.
 
+## The goal, restated (2026-11-30)
+
+Convert **artwork** into a cloisonné design, not line art into geometry. The first pattern
+test succeeded because its input was a hand-made outline that had already made the artistic
+decisions; a test on ordinary colour artwork did not. Deciding which boundaries become wire,
+which details become colour and which disappear is the hard problem, and the user must be able
+to guide it. See [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md).
+
 ## Philosophy
 
 1. **The Master Pattern is the product.** Fixtures and STLs are downstream of a good pattern.
